@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как подключить магнитный свет к умному дому | FILWERK</title>
+<meta name="description" content="Хаб ZigBee, светильники с регулировкой 3000–6000 К и сценарии на каждый день.">
+<link rel="canonical" href="https://filwerk.ru/blog/umnyy-dom">
+<link rel="preload" href="../../fonts/involve-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../../fonts/involve-500.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=cb6df2a3">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr__bar">
+    <div class="hdr__panel">
+      <a class="logo" href="../../"><span class="logo__text">FILWERK</span></a>
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav" aria-label="Основное меню">
+        <div class="nav__item nav__item--mega">
+          <a class="nav__link" href="../../katalog" data-mega-toggle aria-expanded="false" aria-controls="megaMenu">Каталог<svg class="nav__chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5"/></svg></a>
+        </div>
+        <a class="nav__link" href="../../dostavka-i-oplata">Доставка и оплата</a>
+        <a class="nav__link" href="../../o-kompanii">О компании</a>
+        <div class="nav__item nav__item--mega nav__item--collab">
+          <button class="nav__link nav__link--btn" type="button" data-collab-toggle aria-expanded="false" aria-controls="collabMenu">Сотрудничество<svg class="nav__chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5"/></svg></button>
+          <div class="nav__sub">
+            <a class="nav__sub-link" href="../../dlya-potolshchikov">Потолочным компаниям</a>
+            <a class="nav__sub-link" href="../../dlya-dizaynerov">Дизайнерам интерьера</a>
+          </div>
+          <div class="mega mega--collab" data-collab id="collabMenu">
+      <div class="mega__in">
+        <ul class="mega__rail">
+        <li><a class="collab__item is-active" href="../../dlya-potolshchikov"><span>Потолочным компаниям</span><svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></a></li>
+        <li><a class="collab__item" href="../../dlya-dizaynerov"><span>Дизайнерам интерьера</span><svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></a></li>
+        </ul>
+        <div class="mega__panels"></div>
+      </div>
+    </div>
+        </div>
+        <a class="nav__link" href="../../blog">Блог</a>
+        <a class="nav__link" href="../../kontakty">Контакты</a>
+      </nav>
+      <div class="hdr__tools">
+        <a class="pill-ico" href="https://t.me/svetdomu_bot" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 4 3.6 10.8c-.6.2-.6.9 0 1.1l4.6 1.6 1.7 5.2c.2.6.9.7 1.3.2l2.3-2.6 4.6 3.4c.5.4 1.2.1 1.4-.5L23 5.1c.2-.8-.5-1.4-1.3-1.1Z"/><path d="m8.2 13.5 8.9-6.6"/></svg>
+        </a>
+        <a class="pill-ico pill-cart" href="../../korzina" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2l2.2 9.2a2 2 0 0 0 2 1.6h6.4a2 2 0 0 0 2-1.5L20 9H6.6"/><circle cx="10" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+          <span class="pill-cart__count" data-cart-count>0</span>
+        </a>
+      </div>
+      <a class="pill-cta" href="../../podbor">Калькулятор комплекта</a>
+    </div>
+    <div class="mega" data-mega id="megaMenu">
+      <div class="mega__in">
+        <ul class="mega__rail">
+        <li><a class="mega__rail-item is-active" href="../../katalog/magnitnye-treki" data-mega-cat="tracks"><span>Магнитные треки</span><i>3</i><svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></a></li>
+        <li><a class="mega__rail-item" href="../../katalog/svetilniki" data-mega-cat="spotlights"><span>Светильники для магнитного трека</span><i>20</i><svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></a></li>
+        <li><a class="mega__rail-item" href="../../katalog/bloki-pitaniya" data-mega-cat="power"><span>Блоки питания</span><i>2</i><svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></a></li>
+        <li><a class="mega__rail-item" href="../../katalog/komplektuyushchie" data-mega-cat="parts"><span>Комплектующие</span><i>7</i><svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></a></li>
+        </ul>
+        <div class="mega__panels">
+      <div class="mega__panel is-active" data-panel="tracks">
+        <div class="mega__cols">
+          <div class="mega__col"><span class="mega__col-head">По монтажу</span><a class="mega__link" href="../../katalog/magnitnye-treki?type=t-natyazhnoy">Натяжной потолок</a><a class="mega__link" href="../../katalog/magnitnye-treki?type=t-gkl">Гипсокартон</a><a class="mega__link" href="../../katalog/magnitnye-treki?type=t-nakladnoy">Накладной</a></div>
+          <div class="mega__col"><span class="mega__col-head">Товары</span><a class="mega__link" href="../../tovar/trek-magnitnyy-natyazhnoy"><b>Магнитный трек для натяжного потолка</b><span>2 750&nbsp;₽ за метр</span></a><a class="mega__link" href="../../tovar/trek-magnitnyy-nakladnoy-2m"><b>Накладной магнитный трек</b><span>3 300&nbsp;₽ за метр</span></a><a class="mega__link" href="../../tovar/trek-magnitnyy-gkl-2m"><b>Магнитный трек для ГКЛ встраиваемый</b><span>3 300&nbsp;₽ за метр</span></a></div>
+        </div>
+        <a class="mega__panel-all" href="../../katalog/magnitnye-treki">Все треки<i>→</i></a>
+      </div>
+      <div class="mega__panel" data-panel="spotlights">
+        <div class="mega__cols">
+          <div class="mega__col"><span class="mega__col-head">Статичные 4000 К</span><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-4000&form=form-lineynye">Линейные</a><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-4000&form=form-povorotnye">Поворотные</a><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-4000&form=form-s-linzami">С линзами</a><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-4000&form=form-podvesnye">Подвесные</a><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-4000&form=form-uglovye">Угловые</a><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-4000&form=form-gu10">Точечные GU10</a></div>
+          <div class="mega__col"><span class="mega__col-head">Статичные 3000 К</span><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-3000&form=form-lineynye">Линейные</a><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-3000&form=form-povorotnye">Поворотные</a><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-3000&form=form-s-linzami">С линзами</a><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-3000&form=form-podvesnye">Подвесные</a><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-3000&form=form-uglovye">Угловые</a><a class="mega__link" href="../../katalog/svetilniki?kind=staticheskie&temp=temp-3000&form=form-gu10">Точечные GU10</a></div>
+          <div class="mega__col"><span class="mega__col-head">Управляемые Zigbee</span><a class="mega__link" href="../../katalog/svetilniki?kind=upravlyaemye&form=form-lineynye">Линейные</a><a class="mega__link" href="../../katalog/svetilniki?kind=upravlyaemye&form=form-povorotnye">Поворотные</a><a class="mega__link" href="../../katalog/svetilniki?kind=upravlyaemye&form=form-s-linzami">С линзами</a><a class="mega__link" href="../../katalog/svetilniki?kind=upravlyaemye&form=form-podvesnye">Подвесные</a><a class="mega__link" href="../../katalog/svetilniki?kind=upravlyaemye&form=form-uglovye">Угловые</a></div>
+        </div>
+        <a class="mega__panel-all" href="../../katalog/svetilniki">Все светильники<i>→</i></a>
+      </div>
+      <div class="mega__panel" data-panel="power">
+        <div class="mega__cols">
+          <div class="mega__col"><span class="mega__col-head">По типу</span><a class="mega__link" href="../../katalog/bloki-pitaniya?kind=p-vstraivaemye">Встраиваемые</a><a class="mega__link" href="../../katalog/bloki-pitaniya?kind=p-vynosnye">Выносные</a></div>
+          <div class="mega__col"><span class="mega__col-head">Товары</span><a class="mega__link" href="../../tovar/blok-pitaniya-vstraivaemyy"><b>Блок питания встраиваемый в магнитный трек</b><span>1 700&nbsp;₽</span></a><a class="mega__link" href="../../tovar/blok-pitaniya-vneshniy-48v"><b>Блок питания внешний 48V</b><span>1 990&nbsp;₽</span></a></div>
+        </div>
+        <a class="mega__panel-all" href="../../katalog/bloki-pitaniya">Все блоки питания<i>→</i></a>
+      </div>
+      <div class="mega__panel" data-panel="parts">
+        <div class="mega__cols">
+          <div class="mega__col"><span class="mega__col-head">По назначению</span><a class="mega__link" href="../../katalog/komplektuyushchie?kind=k-elektricheskie">Электрические коннекторы</a><a class="mega__link" href="../../katalog/komplektuyushchie?kind=k-mehanicheskie">Механические коннекторы</a><a class="mega__link" href="../../katalog/komplektuyushchie?kind=umnyy-dom">Устройства умного дома</a></div>
+          <div class="mega__col"><span class="mega__col-head">Товары</span><a class="mega__link" href="../../tovar/konnektor-gibkiy"><b>Коннектор гибкий для магнитного трека</b><span>390&nbsp;₽</span></a><a class="mega__link" href="../../tovar/konnektor-pryamoy"><b>Коннектор прямой для магнитного трека</b><span>390&nbsp;₽</span></a><a class="mega__link" href="../../tovar/komplekt-soediniteley-uglovyh"><b>Комплект соединителей угловых</b><span>350&nbsp;₽</span></a><a class="mega__link" href="../../tovar/komplekt-soediniteley-pryamyh"><b>Комплект соединителей прямых</b><span>350&nbsp;₽</span></a><a class="mega__link" href="../../tovar/konnektor-vvod"><b>Коннектор (ввод) для магнитного трека</b><span>390&nbsp;₽</span></a></div>
+        </div>
+        <a class="mega__panel-all" href="../../katalog/komplektuyushchie">Все комплектующие<i>→</i></a>
+      </div>
+        </div>
+      </div>
+      <div class="mega__foot">
+        <a href="../../katalog">Весь каталог: 32 позиции<i>→</i></a>
+        <a href="../../podbor">Не знаете, что выбрать? Калькулятор комплекта</a>
+        <span class="mega__foot-note">Доставка СДЭК по РФ и СНГ</span>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<section class="sec art">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="../../">Главная</a><i>/</i><a href="../../blog">Блог</a><i>/</i><span>Как подключить магнитный свет к умному дому</span></nav>
+    <h1 class="page-h1">Как подключить магнитный свет к умному дому</h1>
+    <p class="sec__lead">Хаб ZigBee, светильники с регулировкой 3000–6000 К и сценарии на каждый день.</p>
+    <div class="post-cover"><img src="../../img/blog/umnyy-dom.jpg" alt="Как подключить магнитный свет к умному дому"></div>
+
+    <div class="art-grid">
+      <div class="art-body">
+        <div class="art-facts"><div><b>1 990 ₽</b><span>хаб ZigBee</span></div><div><b>3000–6000 К</b><span>регулировка света</span></div><div><b>1 сеть</b><span>все светильники</span></div></div>
+        <p>Магнитный трек можно связать с умным домом. Для этого нужны светильники с регулировкой и хаб, который соединит их с сетью.</p>
+      <h2>Что понадобится</h2>
+      <ul class="ticks">
+        <li>Светильники с поддержкой управления: у нас это модели с температурой 3000–6000 К.</li>
+        <li>Хаб ZigBee: 1 990 ₽. Подключается к роутеру и собирает устройства в одну сеть.</li>
+        <li>Приложение или голосовой помощник: Алиса и другие.</li>
+      </ul>
+      <h2>Как подключить</h2>
+      <ol class="pick__steps">
+        <li>Ставите хаб и добавляете его в приложение.</li>
+        <li>Добавляете светильники в сеть хаба.</li>
+        <li>Собираете сценарии: утро, вечер, уборка, кино.</li>
+      </ol>
+      <h2>Что дают сценарии</h2>
+      <p>Утром холодный свет помогает проснуться, вечером тёплый не мешает засыпать. Один сценарий меняет всю комнату сразу, без выключателей.</p>
+      <h2>Если сеть пропала</h2>
+      <p>Светильники продолжают работать от выключателя, управление по сети возвращается вместе с интернетом.</p>
+        
+      </div>
+      <aside class="art-side">
+        <div class="art-side__card">
+          <b>Нужен комплект?</b>
+          <p>Пришлите план или фото комнаты: соберём состав и назовём цену до оплаты.</p>
+          <a class="btn btn--primary" href="../../podbor" data-podbor-open>Калькулятор комплекта</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="art-more">
+      <span class="art-more__head">Читайте также</span>
+      <div class="art-more__grid">
+        <a href="../../blog/skolko-svetilnikov">
+          <span class="post__img"><img src="../../img/blog/skolko-svetilnikov.jpg" alt="Сколько светильников нужно на комнату" loading="lazy"></span>
+          <b>Сколько светильников нужно на комнату</b>
+        </a>
+        <a href="../../blog/48-ili-220">
+          <span class="post__img"><img src="../../img/blog/48-ili-220.jpg" alt="48 В или 220 В: что выбрать для магнитного трека" loading="lazy"></span>
+          <b>48 В или 220 В: что выбрать для магнитного трека</b>
+        </a>
+        <a href="../../blog/chto-dokupit">
+          <span class="post__img"><img src="../../img/blog/chto-dokupit.jpg" alt="Что докупить к магнитному треку: полный список" loading="lazy"></span>
+          <b>Что докупить к магнитному треку: полный список</b>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec cta-sec">
+  <div class="wrap cta-bar">
+    <div>
+      <h2 class="h2">Не хотите самостоятельно рассчитывать освещение?</h2>
+      <p class="sec__lead">Воспользуйтесь конструктором освещения: укажите параметры пространства и получите предварительную комплектацию с перечнем оборудования и стоимостью.</p>
+    </div>
+    <a class="btn btn--primary" href="../../podbor">Калькулятор комплекта</a>
+  </div>
+</section>
+</main>
+<div class="modal modal--wide" data-podbor-modal>
+  <div class="modal__overlay" data-podbor-close></div>
+  <div class="modal__panel modal__panel--wide" role="dialog" aria-modal="true" aria-labelledby="podborTitle">
+    <button class="modal__close" type="button" data-podbor-close aria-label="Закрыть">
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+    </button>
+    <h2 class="modal__title" id="podborTitle">Калькулятор комплекта</h2>
+    <p class="modal__lead">Форма конструкции, длины сторон, монтаж и блок питания. На выходе — состав комплекта с ценами и предварительная стоимость.</p>
+    <div class="q-host" data-quiz="full" data-quiz-lazy></div>
+    <p class="quiz-note">Не хотите отвечать на вопросы? <button class="link link--call" type="button" data-call>Оставьте контакты</button>, перезвоним и соберём комплект за вас.</p>
+  </div>
+</div>
+<div class="modal" data-call-modal>
+  <div class="modal__overlay" data-call-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="callTitle">
+    <button class="modal__close" type="button" data-call-close aria-label="Закрыть">
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+    </button>
+    <h2 class="modal__title" id="callTitle">Поможем подобрать освещение</h2>
+    <p class="modal__lead">Оставьте контактные данные и выберите удобный способ связи. Специалист ответит на ваши вопросы, поможет разобраться в комплектации и подобрать оборудование.</p>
+    <form action="/spasibo" method="post" novalidate>
+      <label class="field"><span>Ваше имя</span><input type="text" name="name" placeholder="Как к вам обращаться?" required></label>
+      <fieldset class="cm">
+        <legend class="cm__label">Как вам удобнее связаться с нами?</legend>
+        <div class="cm__opts">
+          <label class="cm__opt"><input type="radio" name="contactMethod" value="phone" checked><span>Телефонный звонок</span></label>
+          <label class="cm__opt"><input type="radio" name="contactMethod" value="telegram"><span>Telegram</span></label>
+          <label class="cm__opt"><input type="radio" name="contactMethod" value="whatsapp"><span>WhatsApp</span></label>
+          <label class="cm__opt"><input type="radio" name="contactMethod" value="max"><span>MAX</span></label>
+        </div>
+      </fieldset>
+      <label class="field"><span data-cm-label>Номер телефона</span>
+        <input type="tel" name="contactValue" data-cm-input placeholder="+7 (___) ___-__-__" required>
+      </label>
+      <label class="agree"><input type="checkbox" name="consent" value="да" required><i></i><span>Даю согласие на обработку персональных данных</span></label>
+      <button class="btn btn--primary form__btn" type="submit">Получить консультацию</button>
+      <p class="form__after">Свяжемся с вами в рабочее время.</p>
+    </form>
+  </div>
+</div>
+<section class="sec sec--surface" id="kontakty">
+  <div class="wrap">
+    <h2 class="h2">Связаться напрямую</h2>
+    <p class="sec__lead">Нужен счёт для юрлица или быстрый ответ по вашему проекту? Выбирайте удобный канал: отвечаем в мессенджерах, по телефону и в Ozon.</p>
+    <div class="contacts">
+      <div class="contacts__card contacts__card--static">
+        <span class="contacts__head">Телефон</span>
+        <span class="contacts__val">+7 (___) ___-__-__</span>
+        <span class="contacts__note">Принимаем звонки днём</span>
+      </div>
+      <a class="contacts__card" href="https://t.me/svetdomu_bot" target="_blank" rel="noopener">
+        <span class="contacts__head">Telegram</span>
+        <span class="contacts__val">@svetdomu_bot</span>
+        <span class="contacts__note">Комплект, счёт, статус доставки</span>
+      </a>
+      <div class="contacts__card contacts__card--static">
+        <span class="contacts__head">WhatsApp</span>
+        <span class="contacts__val">+7 (___) ___-__-__</span>
+        <span class="contacts__note">Переписка, файлы, фото</span>
+      </div>
+      <div class="contacts__card contacts__card--static">
+        <span class="contacts__head">MAX</span>
+        <span class="contacts__val">Номер уточняется</span>
+        <span class="contacts__note">Мессенджер MAX</span>
+      </div>
+      <a class="contacts__card" href="https://vk.me/svetdomu" target="_blank" rel="noopener">
+        <span class="contacts__head">ВКонтакте</span>
+        <span class="contacts__val">vk.me/svetdomu</span>
+        <span class="contacts__note">Если удобнее писать здесь</span>
+      </a>
+      <a class="contacts__card" href="https://www.ozon.ru/seller/svet-vashemu-domu/" target="_blank" rel="noopener">
+        <span class="contacts__head">Магазин Ozon</span>
+        <span class="contacts__val">4,9 из 5</span>
+        <span class="contacts__note">3 218 отзывов и 12 200 заказов</span>
+      </a>
+      <div class="contacts__card contacts__card--static">
+        <span class="contacts__head">Заявка на связь</span>
+        <span class="contacts__val">Оставьте контакт</span>
+        <span class="contacts__note">Перезвоним или напишем</span>
+        <button class="contacts__btn" type="button" data-call>Оставить заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__col">
+      <span class="logo__text">FILWERK</span>
+      <p>FILWERK: системы магнитного трека на 48 вольт, светильники и комплектующие с онлайн-подбором под параметры вашего пространства.</p>
+      <a class="ftr__cta" href="../../podbor">Калькулятор комплекта</a>
+      <button class="ftr__call" type="button" data-call>Заказать звонок</button>
+      <div class="ftr__soc">
+        <a href="https://t.me/svetdomu_bot" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://vk.me/svetdomu" target="_blank" rel="noopener">ВКонтакте</a>
+        <a href="https://www.ozon.ru/seller/svet-vashemu-domu/" target="_blank" rel="noopener">Ozon</a>
+      </div>
+    </div>
+    <div class="ftr__col">
+      <span class="ftr__head">Каталог</span>
+      <a href="../../katalog/magnitnye-treki">Магнитные треки</a>
+      <a href="../../katalog/svetilniki">Светильники</a>
+      <a href="../../katalog/bloki-pitaniya">Блоки питания</a>
+      <a href="../../katalog/komplektuyushchie">Комплектующие</a>
+      <a href="../../katalog/svetilniki?kind=staticheskie&form=form-gu10">Точечные GU10</a>
+    </div>
+    <div class="ftr__col">
+      <span class="ftr__head">Покупателям</span>
+      <a href="../../podbor">Калькулятор комплекта</a>
+      <a href="../../korzina">Корзина</a>
+      <a href="../../dostavka-i-oplata">Доставка и оплата</a>
+      <a href="../../garantia">Гарантия и возврат</a>
+      <a href="../../#otzyvy">Отзывы</a>
+      <a href="../../blog">Блог</a>
+      <a href="../../o-kompanii">О компании</a>
+    </div>
+    <div class="ftr__col ftr__col--req">
+      <span class="ftr__head">Реквизиты</span>
+      <p>ИП Филатов Константин Андреевич<br>ИНН 580902551025<br>ОГРНИП 322583500022271</p>
+      <p class="ftr__small">Цены на сайте не являются публичной офертой. <a href="../../politika-konfidencialnosti">Политика обработки персональных данных</a>.</p>
+    </div>
+  </div>
+</footer>
+<script>window.__SITE_BASE = '../../';</script>
+<script src="../../main.js?v=e6fcfea4" defer></script>
+<script src="../../quiz.js?v=0cb40456" defer></script>
+<script src="../../cart.js?v=d9c9934e" defer></script>
+</body>
+</html>

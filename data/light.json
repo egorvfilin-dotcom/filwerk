@@ -1,0 +1,117 @@
+{
+ "spoty": [
+  {
+   "slug": "spot-povorotnyy-4000k-10w",
+   "name": "Спот, 4000 К, 10 Вт",
+   "full": "Спот для магнитного трека, 4000 K, арт. 434",
+   "price": 1450,
+   "sku": "434",
+   "img": "/img/p/spot-povorotnyy-4000k-10w-1.jpg",
+   "url": "/tovar/spot-povorotnyy-4000k-10w"
+  },
+  {
+   "slug": "spot-povorotnyy-3000k",
+   "name": "Спот, 3000 К, 10 Вт",
+   "full": "Спот для магнитного трека, 3000 K",
+   "price": 1450,
+   "sku": "",
+   "img": "/img/p/spot-povorotnyy-3000k-1.jpg",
+   "url": "/tovar/spot-povorotnyy-3000k"
+  },
+  {
+   "slug": "spot-povorotnyy-3000-6000k",
+   "name": "Спот, 3000–6000 К, 10 Вт",
+   "full": "Спот для магнитного трека, 3000–6000 K",
+   "price": 1900,
+   "sku": "",
+   "img": "/img/p/spot-povorotnyy-3000-6000k-1.jpg",
+   "url": "/tovar/spot-povorotnyy-3000-6000k"
+  },
+  {
+   "slug": "spot-povorotnyy-4000k-9w",
+   "name": "Спот, 4000 К, 9 Вт",
+   "full": "Спот для магнитного трека, 4000 K, арт. 438",
+   "price": 1600,
+   "sku": "438",
+   "img": "/img/p/spot-povorotnyy-4000k-9w-1.jpg",
+   "url": "/tovar/spot-povorotnyy-4000k-9w"
+  }
+ ],
+ "tochki": [
+  {
+   "slug": "svetilnik-gu10-chernyy-model-801",
+   "name": "Точечный GU10, чёрный · арт. 801",
+   "full": "Встраиваемый точечный светильник GU10 черный, арт. 801",
+   "price": 350,
+   "sku": "801",
+   "img": "/img/p/svetilnik-gu10-chernyy-model-801-1.jpg",
+   "url": "/tovar/svetilnik-gu10-chernyy-model-801"
+  },
+  {
+   "slug": "svetilnik-gu10-belyy-model-800",
+   "name": "Точечный GU10, белый · арт. 800",
+   "full": "Встраиваемый точечный светильник GU10 белый, арт. 800",
+   "price": 350,
+   "sku": "800",
+   "img": "/img/p/svetilnik-gu10-belyy-model-800-1.jpg",
+   "url": "/tovar/svetilnik-gu10-belyy-model-800"
+  },
+  {
+   "slug": "svetilnik-gu10-chernyy-model-779",
+   "name": "Точечный GU10, чёрный · арт. 779",
+   "full": "Встраиваемый точечный светильник GU10 черный, арт. 779",
+   "price": 350,
+   "sku": "779",
+   "img": "/img/p/svetilnik-gu10-chernyy-model-779-1.jpg",
+   "url": "/tovar/svetilnik-gu10-chernyy-model-779"
+  },
+  {
+   "slug": "svetilnik-gu10-belyy-model-778",
+   "name": "Точечный GU10, белый · арт. 778",
+   "full": "Встраиваемый точечный светильник GU10 белый, арт. 778",
+   "price": 350,
+   "sku": "778",
+   "img": "/img/p/svetilnik-gu10-belyy-model-778-1.jpg",
+   "url": "/tovar/svetilnik-gu10-belyy-model-778"
+  },
+  {
+   "slug": "svetilnik-gu10-belyy-chernyy",
+   "name": "Точечный GU10, белый + чёрный · арт. 802",
+   "full": "Встраиваемый точечный светильник GU10 белый + черный",
+   "price": 350,
+   "sku": "802",
+   "img": "/img/p/svetilnik-gu10-belyy-chernyy-1.jpg",
+   "url": "/tovar/svetilnik-gu10-belyy-chernyy"
+  }
+ ],
+ "img": {
+  "trek_nat": "/img/p/trek-magnitnyy-natyazhnoy-1.jpg",
+  "trek_gkl": "/img/p/trek-magnitnyy-gkl-2m-1.jpg",
+  "trek_nak": "/img/p/trek-magnitnyy-nakladnoy-2m-1.jpg",
+  "psu_in": "/img/p/blok-pitaniya-vstraivaemyy-1.jpg",
+  "psu_out": "/img/p/blok-pitaniya-vneshniy-48v-1.jpg",
+  "lamp": "/img/p/svetilnik-rasseyannyy-povorotnyy-4000k-model-780-1.jpg",
+  "sku": {
+   "422": "/img/p/konnektor-gibkiy-1.jpg",
+   "417": "/img/p/trek-magnitnyy-nakladnoy-2m-1.jpg",
+   "418": "/img/p/trek-magnitnyy-gkl-2m-1.jpg",
+   "602": "/img/p/svetilnik-linzy-vniz-4000k-1.jpg",
+   "434": "/img/p/spot-povorotnyy-4000k-10w-1.jpg",
+   "421": "/img/p/konnektor-pryamoy-1.jpg",
+   "604": "/img/p/svetilnik-linzy-povorotnyy-4000k-1.jpg",
+   "780": "/img/p/svetilnik-rasseyannyy-povorotnyy-4000k-model-780-1.jpg",
+   "791": "/img/p/komplekt-soediniteley-uglovyh-1.jpg",
+   "790": "/img/p/komplekt-soediniteley-pryamyh-1.jpg",
+   "777": "/img/p/svetilnik-rasseyannyy-povorotnyy-4000k-model-777-1.jpg",
+   "438": "/img/p/spot-povorotnyy-4000k-9w-1.jpg",
+   "420": "/img/p/konnektor-vvod-1.jpg",
+   "586": "/img/p/svetilnik-uglovoy-4000k-1.jpg",
+   "792": "/img/p/ugol-90-1.jpg",
+   "801": "/img/p/svetilnik-gu10-chernyy-model-801-1.jpg",
+   "800": "/img/p/svetilnik-gu10-belyy-model-800-1.jpg",
+   "779": "/img/p/svetilnik-gu10-chernyy-model-779-1.jpg",
+   "778": "/img/p/svetilnik-gu10-belyy-model-778-1.jpg",
+   "802": "/img/p/svetilnik-gu10-belyy-chernyy-1.jpg"
+  }
+ }
+}

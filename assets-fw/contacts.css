@@ -1,0 +1,36 @@
+.reach-page main .prose{max-width:none}
+.reach-page .channels{margin-top:42px}
+.reach-page .channels h2,.reach-page .cta-bar h2{font-size:clamp(28px,2.4vw,48px);line-height:1.1;margin:0 0 24px;letter-spacing:-.045em;font-weight:350}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.reach-page .delivery__item{position:relative;padding:clamp(20px,2vw,40px);border-radius:var(--edge);background:var(--cream);color:var(--dark)}
+.reach-page .delivery__item h3{font-size:clamp(23px,1.9vw,38px);font-weight:400;letter-spacing:-.04em;margin:0 0 16px}
+.reach-page .delivery__item p{margin:0;line-height:1.35;font-size:clamp(15px,1.1vw,22px)}
+.reach-page .delivery__item p:last-child{opacity:.72;margin-top:6px}
+.methods a:after{content:'↗';position:absolute;inset:0;text-align:right;padding:20px;font-size:24px}
+.methods .delivery__item:has(a):hover{background:#ffdea4;color:#171614}
+.reach-page .delivery__item:nth-child(n+4){background:none;color:inherit}
+.reach-page .cta-bar{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.reach-page .cta-bar h2{margin-bottom:10px}
+.reach-page .cta-sec{padding:42px 0}
+.reach-page .split,.reach-page .duo{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.contact-b .channels{margin:0;background:var(--cream);color:var(--dark);padding:3vw;border-radius:var(--edge)}
+.contact-b .methods{grid-template-columns:1fr 1fr;gap:32px 22px}
+.contact-b .delivery__item,.contact-c .delivery__item{padding:0;background:none;color:inherit}
+.contact-b .delivery__item h3,.contact-c .delivery__item h3{margin-bottom:6px}
+.contact-b .methods a:after,.contact-c .methods a:after{padding:0 5px}
+.reach-page:is(.contact-b,.contact-c) .methods .delivery__item:has(a):hover{background:none;color:inherit;text-decoration:underline}
+.contact-c .duo .interior{min-height:26vw}
+.contact-c .methods{row-gap:36px}
+.contact-c .methods .delivery__item{max-width:90%}
+.reach-page .jump{display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+@media(max-width:850px){
+.reach-page .split,.reach-page .duo,.reach-page .methods{grid-template-columns:1fr;gap:16px}
+.reach-page .copy-intro{gap:18px}
+.reach-page .copy-intro h1{font-size:clamp(32px,8.5vw,48px)}
+.reach-page .channels{margin-top:26px}
+.contact-b .channels{padding:24px}
+.contact-b .methods,.contact-c .methods{gap:28px}
+.contact-c .duo .interior{min-height:210px}
+.reach-page .cta-bar{align-items:start;flex-direction:column}
+.reach-page .jump{font-size:15px;padding:14px}
+}

@@ -1,0 +1,34 @@
+.d #pochemu{position:relative;display:block;pointer-events:auto;padding:4vw var(--pad) 7vw;scroll-margin-top:70px;font:400 clamp(15px,1.14vw,23px)/1.44 OnestVariable,O,sans-serif}
+.service-scene{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(20px,2vw,48px);background:#352c24;display:flex;align-items:end;min-height:44vw;padding:3vw}
+#pochemu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% center;opacity:1;transform:none;transition:opacity .7s;z-index:-2}
+#pochemu img.out{opacity:0}
+.service-scene:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 25%,#140f0bde);z-index:-1}
+#pochemu .service-scene{min-height:clamp(290px,25vw,620px);justify-content:space-between;gap:3vw}
+#pochemu img{object-position:center 39%}
+.service-scene:after{background:linear-gradient(transparent,#100b06dc)}
+#pochemu h2{max-width:14em;color:#fffdf7;margin:0;font:350 clamp(34px,3.55vw,86px)/1.05 OnestVariable,O;letter-spacing:-.052em;text-wrap:balance}
+#pochemu p{margin:0;color:var(--muted);letter-spacing:-.012em}
+#pochemu .service-scene p{max-width:26em;color:white;text-wrap:pretty}
+.service-list{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw 3.6vw;margin-top:3vw}
+.service-list article{min-width:0}
+.service-list article:nth-child(n+4){border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:2.4vw}
+#pochemu svg{display:block;width:clamp(34px,2.8vw,60px);height:auto;stroke-width:1.45;color:#90632c;margin-bottom:1.2vw}
+.on #pochemu svg{color:#ffd69e}
+#pochemu h3{margin:0 0 .53em;font:350 clamp(22px,1.9vw,44px)/1.12 OnestVariable,O;letter-spacing:-.037em;text-wrap:balance}
+@media(max-width:1000px){
+ .service-list{grid-template-columns:1fr 1fr;gap:26px 4vw;margin-top:30px}
+ .service-list article:nth-child(n+3){border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:24px}
+ #pochemu svg{margin-bottom:14px}
+ #pochemu .service-scene{flex-direction:column;justify-content:end;align-items:start;gap:14px;min-height:365px;padding:26px}
+ #pochemu .service-scene p{max-width:34em}
+}
+@media(max-width:660px){
+ .d #pochemu{padding-block:36px 56px}
+ #pochemu .service-scene{padding:6vw;min-height:390px}
+ #pochemu h2{font-size:clamp(26px,7vw,38px)}
+ .service-list{display:block;margin:0}
+ .service-list article{display:grid;grid-template-columns:32px 1fr;gap:10px 15px;padding:24px 0}
+ .service-list article+article{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+ #pochemu svg{width:30px;grid-row:span 2;margin:0}
+ #pochemu h3{margin:0;font-size:clamp(19px,5vw,25px);overflow-wrap:anywhere}
+}

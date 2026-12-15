@@ -27,7 +27,7 @@ function money(n) {
 let CATALOG = {};
 
 function loadCatalog() {
-  return fetch((window.__SITE_BASE || '/') + 'data/cart-products.json')
+  return fetch((window.__SITE_BASE || '/') + 'data/cart-products.json?v=fw1215')
     .then((r) => (r.ok ? r.json() : []))
     .then((list) => {
       list.forEach((p) => { CATALOG[p.slug] = p; });
@@ -73,7 +73,7 @@ function renderCartPage() {
       '<div class="cart-row" data-product="' + slug + '" data-name="' + p.name + '" data-price="' + p.price + '" data-unit="' + p.unit + '" data-img="' + p.img + '">' +
         '<div class="cart-row__img">' + (p.img ? '<img src="' + p.img + '" alt="">' : '') + '</div>' +
         '<div class="cart-row__info">' +
-          '<a class="cart-row__name" href="/tovar/' + slug + '">' + p.name + '</a>' +
+          '<a class="cart-row__name" href="/filwerk/tovar/' + slug + '">' + p.name + '</a>' +
           '<span class="cart-row__unit">' + money(p.price) + (p.unit ? ' ' + p.unit : '') + '</span>' +
         '</div>' +
         '<div class="qty qty--sm">' +
@@ -97,7 +97,7 @@ function renderStrip() {
   const data = cartRead();
   const slugs = Object.keys(data);
   if (!slugs.length) {
-    strip.innerHTML = '<p class="cart-strip__empty">Корзина пуста. <a class="link" href="/katalog">Открыть каталог</a> или <a class="link" href="/podbor">собрать комплект с нами</a>.</p>';
+    strip.innerHTML = '<p class="cart-strip__empty">Корзина пуста. <a class="link" href="/filwerk/katalog">Открыть каталог</a> или <a class="link" href="/filwerk/podbor">собрать комплект с нами</a>.</p>';
     return;
   }
   let total = 0;

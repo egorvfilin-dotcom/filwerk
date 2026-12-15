@@ -1,0 +1,215 @@
+@media(min-width:1024px){body{font:500 clamp(13.3px,0.9975vw,19px) M,sans-serif}
+a,button{font:inherit}
+h1{font-size:3.5275vw}
+p{font-size:clamp(14.25px,1.102vw,20.9px)}
+.links a{font-size:clamp(14.25px,1.083vw,21.85px)}.arrows button{font:22.8px Arial}
+footer b{font-size:2em}
+.b h1{font-size:min(4.42vw,6.8svh)}
+.c h1{font-size:3.4425vw}
+.c p{font-size:clamp(13.3px,0.969vw,19px)}
+@media(max-width:1050px){.c h1{font-size:3.06vw}.links a{font-size:13.3px}
+}
+@media(max-width:820px){#menu,.c #menu{font-size:12.35px}
+h1,.c h1,.b h1{font-size:min(6.9275vw,47.6px)}
+p,.c p,.b p{font-size:13.3px}
+#rooms button{font-size:13.3px}
+footer{font-size:11.4px}footer b{font-size:1.65em}
+.compare{font-size:11.4px}
+}
+@media(max-width:365px){.links a{font-size:12.35px}}
+@media(prefers-reduced-motion:reduce){}
+@media(max-width:820px){h1,.c h1,.b h1{font-size:min(6.545vw,47.6px)}.b h1{font-size:min(6.2475vw,47.6px)}}
+
+/* Б + В */
+.d h1{font-size:3.468vw}
+.d p{font-size:clamp(13.3px,1.026vw,19.95px)}
+.d .links a{font-size:clamp(13.3px,0.9975vw,19.95px)}
+@media(min-width:821px) and (max-width:1150px){.d h1{font-size:3.1875vw}
+}
+@media(max-width:820px){
+.d h1{font-size:min(5.95vw,44.2px)}
+.d #rooms button{font-size:12.35px}
+}
+@media(max-width:360px){.d .links a{font-size:12.35px}}
+@media(max-width:820px){
+.d .temperature{font-size:12.35px}
+}
+
+.d .bag span{font-size:10.45px}
+.d .families button,.d .collection{font:350 clamp(19.55px,1.785vw,37.4px)/1.08 OnestVariable,O,sans-serif}
+.d .groups button{font-size:clamp(12.35px,0.95vw,19px)}
+.d .sublist a{font-size:clamp(14.25px,1.0925vw,22.8px)}
+@media(min-width:1051px) and (max-width:1220px){
+.d header{font-size:12.35px}
+}
+@media(max-width:1050px){
+.d .families button,.d .links-panel>a:not(.calculate),.d aside .partners{font:350 clamp(17px,3.995vw,23.8px) OnestVariable,O,sans-serif}
+}
+@media(max-width:600px){
+}
+@media(max-width:355px){
+}
+@media(max-width:600px){
+}
+@media(min-width:1051px) and (max-width:1240px){
+}
+
+.d footer b{font:350 clamp(22.1px,2.04vw,40.8px) OnestVariable,O}
+.d :is(#podbor,.modal) p{font:400 clamp(14.25px,1.064vw,19px)/1.44 OnestVariable,O}
+#calc-head,.modal__title,.q__title{font:350 clamp(32.3px,3.23vw,69.7px)/1.04 OnestVariable,O}
+#podbor .calc-help{font-size:14.25px}
+.q__step{font-size:13.3px}
+.q__title,.modal__title{font-size:clamp(23.8px,2.0825vw,46.75px)}
+.q__opt,.qbuild__chip,.cm__opt span{font-size:clamp(13.3px,0.988vw,19px)}
+.q__opt.is-active:after{font:12.35px/17.1px Arial}
+.q__next:after{font:19px/1 Arial}
+.q__field:not(.q__field--text){font-size:26.6px}
+.q input,.modal input{font:inherit}
+.qbuild__label,.cm__label{font-size:16.15px}
+.qbuild__shape .q__shape-name{font-size:12.35px}
+.qbuild__field span,.modal .field span{font-size:12.35px}
+.qbuild__field input,.modal .field input,.q__field--text input{font-size:16.15px}
+#podbor .q :is(.qbuild__hint,.q__res-note,.q__spot-hint),.modal .form__after{font-size:13.3px}
+.q__res-sum{font-size:clamp(19px,1.615vw,32.3px)}
+#podbor .q :is(.q__res-sub,.q__res-group-head){font-size:17.1px}
+.q__res-notes{font-size:14.25px}
+.q__card-body{font-size:13.3px}
+.agree{font-size:13.3px}
+.d .modal .form__after{font-size:13.3px}
+@media(max-width:1120px){
+}
+@media(max-width:820px){
+ .d footer span{font-size:11.4px}
+}
+@media(max-width:560px){
+ #calc-head{font-size:8.55vw}
+ .q__title,.modal__title{font-size:22.1px}
+ .q__reset{font-size:12.35px}
+ .q__res-row{font-size:13.3px}
+ .q__res-sum{font-size:16.15px}
+ .q__card-body{font-size:12.35px}
+}
+@media print{
+}
+@media(max-width:820px){
+}
+@media(max-width:560px){
+}
+@media print{}
+
+#beam-heading{font:350 clamp(30.6px,3.4vw,73.1px)/1.04 OnestVariable,O,sans-serif}
+.beam-intro p{font-size:clamp(14.25px,1.064vw,20.9px)}
+.beam-number{font-size:13.3px}
+.beam-title{font-size:clamp(18.7px,1.785vw,40.8px)}
+.beam-copy{font-size:clamp(13.3px,0.988vw,19.95px)}
+@media(min-width:821px) and (max-width:1090px){
+}
+@media(max-width:820px){
+ #beam-heading{font-size:clamp(25.5px,7.225vw,39.1px)}
+ .beam-caption .beam-title{font-size:clamp(20.4px,5.61vw,27.2px)}
+ .beam-caption .beam-copy{font-size:14.25px}
+}
+@media(min-width:480px) and (max-width:820px){}
+@media(max-width:359px){}
+@media(min-width:821px){
+}
+@media(max-width:820px){
+}
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+}
+@media(max-width:820px) and (max-height:740px){
+}
+
+.d #primer{font:400 clamp(14.25px,1.083vw,21.85px)/1.4 OnestVariable,O,sans-serif}
+#primer h2,#primer h3,.quote-total strong{font:350 clamp(29.75px,3.23vw,69.7px)/1.04 OnestVariable,O}
+#primer p{font-size:inherit}
+.gallery-info{font-size:clamp(12.35px,0.95vw,17.1px)}
+.gallery-info button{font:21.85px Arial}
+#primer h3{font-size:clamp(23.8px,2.04vw,42.5px)}
+.breakdown button span{font-size:.82em}
+.quote-total strong{font-size:clamp(27.2px,2.55vw,57.8px)}
+#primer .quote p{font-size:clamp(12.35px,0.95vw,18.05px)}
+@media(max-width:1050px){
+}
+@media(max-width:820px){
+ #primer h2{font-size:clamp(25.5px,6.885vw,39.1px)}
+ #primer h3{font-size:22.1px}
+ .quote-total span{font-size:13.3px}
+}
+@media(max-width:370px){.quote-total strong{font-size:23.8px}}
+
+.d #kategorii{font:400 clamp(14.25px,1.083vw,21.85px)/1.4 OnestVariable,O,sans-serif}
+#kategorii h2{font:350 clamp(28.9px,3.23vw,69.7px)/1.04 OnestVariable,O}
+.range-grid a{font:350 clamp(17.85px,1.785vw,40.8px)/1.09 OnestVariable,O}
+.range-grid a:first-child{font-size:clamp(23.8px,2.55vw,54.4px)}
+.range-grid small{font:400 clamp(13.3px,1.026vw,22.8px)/1.25 OnestVariable,O}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+}
+@media(max-width:1000px){
+}
+@media(max-width:760px){
+ .range-grid a:nth-child(n){font-size:clamp(14.45px,3.995vw,23.8px)}
+ .range-grid a:first-child{font-size:5.95vw}
+ .range-grid small{font-size:clamp(11.4px,3.135vw,17.1px)}
+}
+@media(min-width:761px){
+}
+
+.d #pochemu{font:400 clamp(14.25px,1.083vw,21.85px)/1.44 OnestVariable,O,sans-serif}
+#pochemu h2{font:350 clamp(28.9px,3.0175vw,73.1px)/1.05 OnestVariable,O}
+#pochemu h3{font:350 clamp(18.7px,1.615vw,37.4px)/1.12 OnestVariable,O}
+@media(max-width:1000px){
+}
+@media(max-width:660px){
+ #pochemu h2{font-size:clamp(22.1px,5.95vw,32.3px)}
+ #pochemu h3{font-size:clamp(16.15px,4.25vw,21.25px)}
+}
+
+.d #kak-oformit{font:400 clamp(14.25px,1.083vw,21.85px)/1.44 OnestVariable,O,sans-serif}
+#order-title{font:350 clamp(25.5px,min(3.0175vw,5.1svh),68px)/1.04 OnestVariable,O}
+.order-clock button{font:400 clamp(15.2px,1.2825vw,27.55px)/1 OnestVariable,O}
+.order-time{font-size:clamp(12.35px,0.95vw,18.05px)}
+@media(prefers-reduced-motion:no-preference){
+}
+#kak-oformit h3{font:350 clamp(18.7px,1.615vw,37.4px)/1.12 OnestVariable,O}
+@media(max-width:660px){#kak-oformit h3{font-size:clamp(16.15px,4.25vw,21.25px)}}
+@media(max-width:720px){
+ #order-title{font-size:clamp(20.4px,5.61vw,30.6px)}
+}
+@media(max-height:680px){
+}
+@media(prefers-reduced-motion:reduce),(max-height:490px){
+}
+
+#home-end{font:400 clamp(14.25px,1.045vw,20.9px)/1.45 OnestVariable,O}
+#home-end h2{font:350 clamp(26.35px,3.0175vw,73.1px)/1.05 OnestVariable,O}
+#home-end .about__sub{font-size:1.28em}
+.about__nums dt{font-size:3.995vw}
+.rev-card__name{font-size:1.22em}
+.rev-card__src{font-size:.94em}
+.story-nav button{font-size:22.8px}
+.faq__item summary{font:350 clamp(16.15px,1.36vw,30.6px)/1.18 OnestVariable,O}
+.faq__item summary:after{font-size:1.4em}
+#zayavka :is(.field input,textarea){font:inherit}
+.file span:before{font-size:1.3em}
+@media(max-width:980px){
+}
+@media(max-width:760px){
+#home-end h2{font-size:clamp(22.95px,5.95vw,33.15px)}
+.about__nums dt{font-size:6.8vw}.about__nums dd{font-size:13.3px}
+.ftr__in{font-size:13.3px}
+}
+@media(max-width:760px){}
+#home-end .contact-intro h2{font-size:clamp(30.6px,4.4625vw,96.9px)}
+#home-end .contact-intro p{font-size:clamp(15.2px,1.197vw,24.7px)}
+.contacts__btn:after{font-size:1.35em}
+.contacts .contacts__head{font:350 clamp(16.15px,1.36vw,28.9px)/1.2 OnestVariable,O}
+.contacts__val{font-size:clamp(12.35px,0.988vw,19.95px)}
+@media(max-width:980px){}
+@media(max-width:760px){
+ .contact-actions{font-size:13.3px}
+ .contacts .contacts__head{font-size:16.15px}
+}
+@media(prefers-reduced-motion:reduce){}
+
+.prod__sku{font-size:12px}.prod__price i{font-size:.75em}.d .intro p{font-size:clamp(15px,1.026vw,20px)}[data-intro]{font-size:clamp(15px,1.083vw,22px)}}

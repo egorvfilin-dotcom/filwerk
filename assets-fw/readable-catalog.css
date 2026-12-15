@@ -1,0 +1,72 @@
+@media(min-width:1024px){body{font:500 clamp(13.3px,0.9975vw,19px) M,sans-serif}
+a,button{font:inherit}
+h1{font:350 3.468vw/1.04 Onest}
+.tnode{font-size:clamp(13.3px,1.064vw,20.9px)}
+main i{font-size:.82em}.tnode.parent{font-size:.9em}
+.prod{font-size:clamp(13.6px,1.054vw,21.25px)}
+.prod__sku{font-size:11.4px}
+.prod__price{font-size:1.12em}
+@media(max-width:950px){
+h1{font-size:5.61vw}
+.hero label{font-size:11.4px}
+.tnode{font-size:12.35px}
+.prod{font-size:11.9px}
+.prod__sku{font-size:9.5px}
+}
+@media(max-width:600px){#menu{font-size:11.4px}.hero a{font-size:11.4px}}
+@media(max-width:365px){}
+@media(prefers-reduced-motion:reduce){}
+[data-intro]{font-size:clamp(14.25px,1.083vw,21.85px)}
+[data-intro] .cat-hero__lead{font-size:1.5em}
+@media(max-width:850px){[data-intro]{font-size:13.3px}[data-intro] .cat-hero__lead{font-size:18.05px}}
+
+.prod__price{font-size:1.24em}
+.prod__price i{font-size:.68em}
+.vc .prod__name{font-size:1.15em}
+@media(max-width:950px){
+}
+@media(max-width:600px){
+.prod{font-size:clamp(10.2px,3.0175vw,13.6px)}
+.prod__sku{font-size:9.5px}
+}
+
+#home-end{font:400 clamp(14.25px,1.045vw,20.9px)/1.45 OnestVariable,O}
+#home-end h2{font:350 clamp(26.35px,3.0175vw,73.1px)/1.05 OnestVariable,O}
+#home-end .about__sub{font-size:1.28em}
+.about__nums dt{font-size:3.995vw}
+.rev-card__name{font-size:1.22em}
+.rev-card__src{font-size:.94em}
+.story-nav button{font-size:22.8px}
+.faq__item summary{font:350 clamp(16.15px,1.36vw,30.6px)/1.18 OnestVariable,O}
+.faq__item summary:after{font-size:1.4em}
+#zayavka :is(.field input,textarea){font:inherit}
+.file span:before{font-size:1.3em}
+@media(max-width:980px){
+}
+@media(max-width:760px){
+#home-end h2{font-size:clamp(22.95px,5.95vw,33.15px)}
+.about__nums dt{font-size:6.8vw}.about__nums dd{font-size:13.3px}
+.ftr__in{font-size:13.3px}
+}
+@media(max-width:760px){}
+#home-end .contact-intro h2{font-size:clamp(30.6px,4.4625vw,96.9px)}
+#home-end .contact-intro p{font-size:clamp(15.2px,1.197vw,24.7px)}
+.contacts__btn:after{font-size:1.35em}
+.contacts .contacts__head{font:350 clamp(16.15px,1.36vw,28.9px)/1.2 OnestVariable,O}
+.contacts__val{font-size:clamp(12.35px,0.988vw,19.95px)}
+@media(max-width:980px){}
+@media(max-width:760px){
+ .contact-actions{font-size:13.3px}
+ .contacts .contacts__head{font-size:16.15px}
+}
+@media(prefers-reduced-motion:reduce){}
+
+.pick-note p{font:350 clamp(20.4px,2.295vw,56.1px)/1.08 Onest}
+.pick-note a:after{font-size:1.25em}
+.modal{font:400 15.2px/1.4 Onest}
+.modal .modal__title{font:350 clamp(20.4px,1.7vw,34px)/1.08 Onest}
+@media(max-width:850px){
+.pick-note a{font-size:13.3px}
+}
+
+.prod__sku{font-size:12px}.prod__price i{font-size:.75em}.d .intro p{font-size:clamp(15px,1.026vw,20px)}[data-intro]{font-size:clamp(15px,1.083vw,22px)}}

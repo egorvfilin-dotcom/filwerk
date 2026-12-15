@@ -1,0 +1,15 @@
+@media(max-width:820px){
+.d .intro p{font-size:15px;line-height:1.4}
+#home-end .contact-intro p{font-size:16px}
+.d #primer .quote p,.d .beam-intro p,.d .beam-caption .beam-copy,.d #home-end .ftr__in{font-size:15px}
+.d .range-grid small{font-size:14px}
+.vb [data-intro]{font-size:15px;line-height:1.42}
+.vb [data-intro] .cat-hero__lead{font-size:18px;line-height:1.22}
+.vb .prod__sku{font-size:11px}
+.vb .prod__price i{font-size:.76em}
+.vb .contacts__val,.vb .ftr__in{font-size:14px}
+}
+@media(max-width:600px){
+.vb .tnode,.vb .fchip{font-size:14px}
+.vb .tnode i{font-size:12px}
+}

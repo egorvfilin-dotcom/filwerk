@@ -7,8 +7,16 @@
 .finish main .btn--primary{background:var(--ink);color:var(--paper);font-weight:500;min-height:54px;padding:14px 22px;border-radius:14px;text-align:center;line-height:1.24}
 .finish main .btn--primary:hover{color:#191917;background:#ffdea4}
 .finish main .cta-bar,.finish .podbor-head,.finish main .form,.finish main .prose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw;align-items:start}
-.finish main .cta-bar{grid-template-columns:1fr auto;align-items:center;margin-top:3vw;padding:3vw;border-radius:var(--edge);background:var(--cream)}
-.finish main .cta-bar p{margin-bottom:0}
+.finish main .cta-bar{grid-template-columns:1fr auto;align-items:center;margin-top:3vw;padding:clamp(26px,2.6vw,56px);border-radius:var(--edge);background:#fff;color:#21211f}
+.finish.on main .cta-bar{background:#242421;color:#fffdf7}
+.finish main .cta-bar .h2{max-width:none;color:inherit;font-weight:400;letter-spacing:-.04em}
+.finish main .cta-bar .sec__lead{margin:12px 0 0;color:#504e48;max-width:54ch;line-height:1.45}
+.finish.on main .cta-bar .sec__lead{color:#d5d2c9}
+.finish main .cta-bar .btn--primary{background:#232320;color:#fffdf7;border-radius:40px;padding-inline:24px;font-size:16px}
+.finish.on main .cta-bar .btn--primary{background:#ffe5bd;color:#191917}
+.finish main .cta-bar .btn--primary:after{content:'↗';font:20px/1 Arial}
+.finish main .cta-bar .btn--primary:hover{color:#191917;background:#ffcf88}
+@media(max-width:600px){.finish main .cta-bar .btn--primary{width:100%;padding-inline:12px}}
 .finish .podbor-head{align-items:center;margin:2.5vw 0}
 .picker-page .podbor-head__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5vw}
 .picker-page .pcard{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;align-content:start}

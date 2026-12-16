@@ -205,6 +205,7 @@ window.filMenu = {
     }
   ],
   "nav": [
+    {"title": "Подбор", "url": "/filwerk/podbor/", "links": []},
     {
       "title": "Доставка и оплата",
       "url": "/filwerk/dostavka-i-oplata/",

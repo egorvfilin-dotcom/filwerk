@@ -1,3 +1,4 @@
+header #menu{border-radius:50px}
 header .inner-nav{gap:1.55vw;white-space:nowrap;display:flex}
 header .inner-nav a,header .partners,header .nav-toggle{min-height:44px}
 header .nav-toggle{display:none}

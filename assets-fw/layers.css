@@ -1,0 +1,26 @@
+@media screen and (prefers-reduced-motion:no-preference){
+ .d .layer-run{
+  --stop:min(64px,calc(100svh - var(--extent)));
+  --hold:min(var(--extent),calc(100svh - 64px));
+  position:relative;isolation:isolate;display:flow-root;
+  margin-bottom:calc(-1 * var(--hold));
+  pointer-events:none
+ }
+ .d .layer-run::after{content:"";display:block;height:var(--hold)}
+ .d .layer-run>:is(main,#kategorii),#home-end .layer-run>.layer-face{
+  position:sticky;top:var(--stop);isolation:isolate;pointer-events:auto
+ }
+ .d .layer-arrival{
+  position:relative;
+  background-color:var(--paper);border-radius:clamp(30px,3.8vw,72px) clamp(30px,3.8vw,72px) 0 0;
+  box-shadow:0 -18px 42px -18px #0005,inset 0 1px color-mix(in srgb,var(--ink) 9%,transparent);transition:background-color .55s
+ }
+ .d .layer-run>main{border-radius:var(--r)}
+ .d .layer-run>.layer-face::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;background:#100e0b;
+  opacity:var(--shade,0);pointer-events:none;z-index:2
+ }
+ .d .layer-run>#kategorii,#home-end .layer-run>.layer-face[id]{scroll-margin-top:calc(68px + var(--overlap,0px))}
+ body.d .layer-run:has(:focus-visible)>.layer-face{position:relative;top:0}
+ .d .layer-run:has(:focus-visible)>.layer-face::after{opacity:0}
+}

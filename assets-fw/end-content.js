@@ -11,7 +11,7 @@ async function loadHomeEnd(){
   const attr=node.hasAttribute('src')?'src':'href'
   const path=node.getAttribute(attr)
   if(path.startsWith('./#'))node.setAttribute(attr,path.slice(2))
-  else if(path==='./podbor')node.setAttribute(attr,'#podbor')
+  else if(path==='./podbor')node.setAttribute(attr,'/filwerk/podbor/')
   else if(path.startsWith('./'))node.setAttribute(attr,'/filwerk/'+path.slice(2))
  }
  const contacts=end.querySelector('#kontakty .wrap')

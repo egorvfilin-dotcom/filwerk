@@ -10,7 +10,7 @@ function setupNavigation(){
  const partner=nav.find(x=>x.links.length)
  const arrow='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
  const names=categories.map((c,i)=>i===1?'Светильники':c.title)
- const calculator='<a class="calculate" href="#podbor">Рассчитать комплект '+arrow+'</a>'
+ const calculator='<a class="calculate" href="/filwerk/podbor/">Рассчитать комплект '+arrow+'</a>'
  const viewAll='<a class="view-all" href="/filwerk/katalog/">Весь каталог '+arrow+'</a>'
  const navHTML=nav.map(x=>x.url?link(x):'<button class="partners" aria-expanded="false">'+x.title+'<svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></button>').join('')
  $('nav').innerHTML=navHTML
@@ -106,7 +106,7 @@ function setupNavigation(){
    panel.style.setProperty('--start',partners.offsetLeft+'px')
    panel.innerHTML=partner.links.map(link).join('')
   }else{
-   panel.innerHTML=navHTML+calculator
+   panel.innerHTML=navHTML
    const sub=$('aside .partners')
    sub.insertAdjacentHTML('afterend','<div class="collab" hidden>'+partner.links.map(link).join('')+'</div>')
    sub.onclick=()=>{const el=$('.collab');el.hidden=!el.hidden;sub.setAttribute('aria-expanded',!el.hidden)}

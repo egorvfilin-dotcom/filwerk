@@ -28,4 +28,4 @@ function setRoom(){
 light.addEventListener('click',setRoom)
 setRoom()
 
-import('./footer-fit.js')
+import('./footer-fit.js?v=661c40574434')

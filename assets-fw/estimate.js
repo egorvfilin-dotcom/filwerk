@@ -18,7 +18,7 @@ function estimate(){
  <div class="showroom">
  <div class="products05">${parts.map(([slug,title])=>'<img src="/filwerk/img/p/'+slug+'-1.jpg" alt="'+title+'" loading="lazy">').join('')}</div>
  <div class="gallery-info"><span id="part-id"></span><span id="part-name" aria-live="polite"></span>
- <button aria-label="Предыдущая позиция">←</button><button aria-label="Следующая позиция">→</button></div>
+ <button aria-label="Предыдущая позиция"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><button aria-label="Следующая позиция"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div>
  </div>
  <div class="quote"><h3>Пример комплектации для пространства 18 м²</h3>
  <div class="breakdown">${parts.map(([,title,qty,price],i)=>'<button><span>0'+(i+1)+'</span>'+title+'<strong>'+money(price*qty)+'</strong></button>').join('')}</div>

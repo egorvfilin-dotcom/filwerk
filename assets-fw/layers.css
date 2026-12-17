@@ -15,6 +15,11 @@
   background-color:var(--paper);border-radius:clamp(30px,3.8vw,72px) clamp(30px,3.8vw,72px) 0 0;
   box-shadow:0 -18px 42px -18px #0005,inset 0 1px color-mix(in srgb,var(--ink) 9%,transparent);transition:background-color .55s
  }
+ .d #podbor.layer-arrival{
+  --curve:calc(clamp(30px,3.8vw,72px)*var(--lift,0));
+  border-radius:var(--curve) var(--curve) 0 0;
+  box-shadow:0 -16px 38px -18px rgb(0 0 0 / calc(.28 * var(--lift,0)))
+ }
  .d .layer-run>main{border-radius:var(--r)}
  .d .layer-run>.layer-face::after{
   content:"";position:absolute;inset:0;border-radius:inherit;background:#100e0b;

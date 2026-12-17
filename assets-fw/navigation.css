@@ -1,6 +1,6 @@
-.d{padding-top:var(--head)}
-.d header{position:fixed;inset:0 0 auto;background:var(--paper);transition:height .35s,background .5s,box-shadow .3s;gap:clamp(16px,1.9vw,44px)}
-.d header.compact{height:64px;background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(22px);box-shadow:0 4px 24px #0001}
+.d{padding-top:0}
+.d header{position:sticky;top:0;background:var(--paper);transition:height .35s,background .5s,box-shadow .3s;gap:clamp(16px,1.9vw,44px)}
+.d header.compact{height:64px;margin-bottom:calc(var(--head) - 64px);background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(22px);box-shadow:0 4px 24px #0001}
 .d header.opened{background:var(--paper)}
 .d header nav{gap:1.55vw;white-space:nowrap}
 .d header .brand{margin-right:1.3vw}
@@ -83,7 +83,7 @@ html:has(.d .opened){overflow:hidden}
 .d #lamp i{width:44px}
 .d.on #lamp i:before{transform:translateX(15px)}
 .d #menu svg{display:none}
-.d header.compact{height:60px}
+.d header.compact{height:60px;margin-bottom:calc(var(--head) - 60px)}
 }
 @media(max-width:355px){
 .d header{gap:4px}

@@ -62,7 +62,7 @@ async function loadHomeEnd(){
   reviews.querySelector('.revs-track').classList.add('stories')
   const ctrl=reviews.querySelector('.revs-ctrl')
   ctrl.classList.add('story-nav')
-  ctrl.firstElementChild.after(document.createElement('output'))
+  ctrl.hidden=reviews.querySelectorAll('.rev-card').length<2
   reviews.querySelector('.revs-foot').before(ctrl)
  }
  for(const btn of end.querySelectorAll('[data-call]'))btn.onclick=()=>$('[data-call]').click()

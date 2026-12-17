@@ -11,8 +11,12 @@
    const shift=face.getBoundingClientRect().top-run.getBoundingClientRect().top
    return [Math.max(0,shift), Math.min(innerHeight-64,face.offsetHeight)]
   })
-  active.forEach(({face},i)=>{
+  active.forEach(({face,next},i)=>{
    const [offset,height]=values[i]
+   if(next.id==='podbor'){
+    const lift=Math.min(1,offset/88).toFixed(3)
+    if(next.style.getPropertyValue('--lift')!==lift)next.style.setProperty('--lift',lift)
+   }
    const shift=Math.round(offset)+'px'
    if(face.style.getPropertyValue('--overlap')!==shift)face.style.setProperty('--overlap',shift)
    const shade=(Math.min(1,offset/Math.max(1,height))*.23).toFixed(3)
@@ -31,6 +35,7 @@
    face.classList.toggle('layer-face',enabled)
    next.classList.toggle('layer-arrival',enabled)
    if(!enabled){
+    next.style.removeProperty('--lift')
     face.style.removeProperty('--shade')
     face.style.removeProperty('--overlap')
    }

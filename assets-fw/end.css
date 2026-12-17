@@ -26,11 +26,11 @@
 .story-nav button:hover{background:var(--ink);color:var(--paper)}
 #faq h2{position:sticky;top:110px;align-self:start}
 .faq__item{border-top:var(--line)}
-.faq__item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:1.1em 0;cursor:pointer;font:350 clamp(19px,1.6vw,36px)/1.18 OnestVariable,O;letter-spacing:-.032em}
+.faq__item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:1em 0;cursor:pointer;font:350 clamp(19px,1.6vw,36px)/1.18 OnestVariable,O;letter-spacing:-.032em}
 .faq__item summary::-webkit-details-marker{display:none}
 .faq__item summary:after{content:'+';transition:rotate .35s;font-size:1.4em}
 .faq__item[open] summary:after{rotate:45deg}
-.faq__item p{padding:0 6% 1.6em 0}
+#home-end #faq .faq__item p{max-width:none;padding:0 2.4em 1.6em 0;opacity:1;line-height:1.56;text-wrap:pretty}
 #home-end .form__text p{margin:1.5em 0;max-width:30em}
 #home-end .form__text:after{content:'';display:block;background:var(--plan) center/cover;aspect-ratio:1.65;border-radius:22px;margin-top:3vw}
 #zayavka .field{display:grid;gap:6px;margin-bottom:18px}
@@ -64,10 +64,10 @@
 .ftr__in{margin-bottom:36px;font-size:14px;gap:25px 10px}
 .ftr__col:first-child,.ftr__col:last-child{grid-column:span 2}
 }
-#home-end .certs:not(:has(a)),#home-end .cert--empty{display:none}
+
 #home-end .sec__more i{background:none;width:auto;padding:0}
 #home-end .sec__more i:before{display:none}
-#home-end .rev-card{position:relative;inset:auto;min-height:0;height:auto;color:inherit;background:none;border-radius:0}
+#home-end .rev-card{position:relative;inset:auto;min-height:0;height:auto;color:inherit;background:var(--card,var(--tile));border-radius:24px;padding:clamp(16px,1.55vw,34px)}
 #home-end .revs-head>div:first-child{display:grid;grid-template-columns:55% 40%;align-items:end;justify-content:space-between;margin-bottom:3vw}
 .revs-head h2{grid-row:span 2}
 #home-end .revs-metrics{align-self:start;margin-top:8px}
@@ -76,10 +76,10 @@
 #home-end .demo-note,#home-end .form__error{margin-top:12px}
 #home-end .form__error{color:var(--ink);margin-bottom:16px}
 @media(max-width:760px){#home-end .revs-head>div:first-child{display:block}#home-end .revs-head h2{margin-bottom:18px}}
-#podval .last-scene{position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100dvh;margin-inline:calc(-1 * var(--pad));display:flex;align-items:end;justify-content:center}
-#home-end .last-scene img{opacity:1;transform:none;object-position:50% 50%;mask-image:linear-gradient(transparent,rgba(0,0,0,.12) 9%,#000 46%);z-index:-2}
+#podval .last-scene{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:110px;margin-inline:calc(-1 * var(--pad));display:flex;align-items:end;justify-content:center}
+#home-end .last-scene img{opacity:1;transform:none;object-position:50% 50%;z-index:-2}
 .last-scene:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--paper) 60%,transparent));z-index:-1}
-.last-scene strong{font:600 20.4vw/.95 OnestVariable,O;letter-spacing:-.075em;padding-right:.075em;transform:translateY(22%);color:var(--ink);mask-image:linear-gradient(#000c 20%,#0006 85%)}
+.last-scene strong{font:600 min(20.4vw,36svh)/.95 OnestVariable,O;letter-spacing:-.075em;padding-right:.075em;transform:translateY(21%);color:var(--ink);mask-image:linear-gradient(#000c 20%,#0006 85%)}
 .d #podval{margin:0;border-bottom:0;padding-bottom:0}
 .d .compare{display:none}
 #home-end .ftr__call{text-decoration:underline;text-underline-offset:4px}
@@ -121,3 +121,97 @@
  .contacts .contacts__head{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){#kontakty:before,#kontakty:after{transition:none}}
+
+/* Company profile and reserved spaces for client documents */
+#home-end #o-kompanii{background:var(--paper);border-radius:0}
+#o-kompanii .about{display:grid;grid-template-columns:1.04fr 1fr;gap:6vw;align-items:center}
+#o-kompanii .about__text{display:flex;flex-direction:column;align-items:start;gap:1.15em}
+#home-end #o-kompanii h2{max-width:13em;font-size:clamp(34px,3.8vw,82px);margin-bottom:.24em}
+#home-end #o-kompanii p{max-width:54ch;opacity:1;line-height:1.55}
+#o-kompanii .sec__more{display:inline-flex;gap:14px;align-items:center;padding:14px 22px;background:var(--ink);color:var(--paper);border-radius:40px;margin-top:8px}
+#o-kompanii .about__side{background:var(--tile);border-radius:var(--r);padding:clamp(24px,3vw,60px)}
+#o-kompanii .about__nums{grid-template-columns:1fr 1fr;gap:2vw 1.6vw;border:0;margin:0;padding:0}
+#o-kompanii dt{font-size:clamp(34px,3.6vw,78px);white-space:nowrap;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#o-kompanii dd{max-width:19em;line-height:1.32}
+#o-kompanii .certs{display:grid;gap:16px;margin-top:clamp(30px,3.2vw,72px)}
+#o-kompanii .certs__head{font-size:1.23em;font-weight:450}
+#o-kompanii .certs__row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#o-kompanii .cert--empty{display:grid;place-content:center;justify-items:center;gap:12px;border-radius:14px;background:var(--paper);color:var(--muted);font-size:clamp(12px,.95vw,18px);aspect-ratio:1.18}
+#o-kompanii .cert--empty svg{width:32px;height:36px;stroke-width:1.25}
+#home-end .story-nav[hidden]{display:none}
+#home-end .rev-card__photo{aspect-ratio:1.38;border-radius:15px}
+#home-end .rev-card p{max-width:none;opacity:1}
+#home-end .story-nav svg{height:20px}
+#home-end #faq .wrap{grid-template-columns:29% 66%;align-items:start}
+#home-end #faq .faq{width:100%;min-width:0}
+#home-end #faq summary{font-size:clamp(20px,1.55vw,34px)}
+#home-end #faq p{font-size:clamp(16px,1.13vw,22px)}
+@media(max-width:900px){
+ #o-kompanii .about{grid-template-columns:1fr;gap:32px}
+ #o-kompanii .about__nums{gap:26px 12px}
+ #o-kompanii dt{font-size:clamp(28px,7vw,46px)}
+ #o-kompanii .about__side{padding:20px}
+ #o-kompanii .certs__row{gap:7px}
+ #o-kompanii .cert--empty{aspect-ratio:auto;padding:16px 0;font-size:clamp(10px,2.85vw,14px)}
+ #home-end #faq .wrap{display:flex;flex-direction:column;gap:22px}
+ #home-end #faq h2{position:static}
+ #home-end #faq .faq__item p{padding-right:0}
+ #home-end #faq summary{font-size:19px}
+}
+@media(max-width:365px){#o-kompanii .about__side{padding:14px}#o-kompanii dt{font-size:25px}}
+
+/* Fit the scene into the space left by the footer links. */
+#home-end #podval{display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:0;min-height:100vh;min-height:100dvh;border-top:0;padding-block:clamp(22px,4svh,64px) 0}
+#home-end #podval .ftr__in{flex:none;margin-bottom:clamp(10px,2svh,24px)}
+#home-end #podval .last-scene{flex:1 0 110px;min-height:110px}
+#podval .last-scene strong{position:absolute;bottom:0}
+#home-end #podval .last-scene img{object-position:center 55%;mask-image:linear-gradient(to bottom,
+ transparent, #00000007 8%, #0000001a 16%, #00000040 25%, #00000080 35%,
+ #000000bf 45%, #000000e5 54%, #000000f8 62%, #000 70%)}
+@media(max-width:980px){
+ #home-end #podval .ftr__in{font-size:14px;line-height:1.32;gap:18px 14px}
+ #home-end #podval .ftr__col{gap:6px;min-width:0}
+ #home-end #podval .ftr__head,#home-end #podval .logo__text{margin-bottom:3px;font-size:16px}
+ #home-end #podval p{font-size:inherit;line-height:inherit;max-width:none}
+}
+@media(max-width:760px){
+ #home-end #podval .ftr__col:first-child{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+ #home-end #podval .ftr__col:first-child :is(.logo__text,p,.logo){grid-column:1/-1}
+ #home-end #podval .ftr__col:first-child :is(a,button){justify-self:start}
+ #home-end #podval .ftr__in{grid-template-columns:1fr 1fr}
+ #home-end #podval .ftr__col:last-child{gap:5px}
+}
+@media(max-height:740px) and (max-width:980px){
+ #home-end #podval .ftr__in{gap:12px;font-size:13px}
+ #home-end #podval .ftr__col{gap:4px}
+ #home-end #podval .last-scene{min-height:76px;flex-basis:76px}
+}
+
+/* One focus cue per control, including radio buttons in dialogs. */
+body :is(.q__field,.qbuild__field,.modal .field,.cm label,.agree,.file):focus-within{outline:none!important}
+body :is(form,.q,.modal) :is(input,textarea,select):focus:not(.is-error){outline:none!important;box-shadow:none!important;border-color:currentColor}
+body :is(form,.q,.modal) :is(button,a):focus:not(:focus-visible){outline:none}
+body :is(form,.q,.modal) :is(input:not([type=radio],[type=checkbox],[type=file]),textarea,select):focus:not(.is-error){box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 42%,transparent)!important}
+body :is(.q__field,.qbuild__field):focus-within{border-color:currentColor;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 45%,transparent)}
+body :is(.q__field,.qbuild__field) input:focus:not(.is-error){box-shadow:none!important}
+body .cm__opt input:focus-visible+span,body .agree input:focus-visible+i,body label.file:has(input:focus-visible),body :is(form,.q,.modal) :is(button,a):focus-visible{outline:2px solid currentColor!important;outline-offset:3px}
+#podval details{width:100%}
+#podval summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:40px;list-style:none}
+#podval summary::-webkit-details-marker{display:none}
+#podval summary:after{content:'+';font-size:20px}
+#podval details[open] summary:after{content:'−'}
+#home-end #podval details a{display:block;padding:7px 0}
+#home-end #podval summary .ftr__head{margin:0}
+#podval .last-scene{container-type:size}
+#podval .last-scene strong{font-size:min(20.4vw,86cqh)}
+body .catalog-dialogs .modal .cm__opt:has(input:checked){border-color:currentColor}
+body .catalog-dialogs .modal .cm__opt input{accent-color:currentColor}
+body .catalog-dialogs .modal .cm__opt input:focus-visible{outline:none}
+body .catalog-dialogs .modal .cm__opt:has(input:focus-visible){outline:2px solid currentColor!important;outline-offset:3px}
+body .catalog-dialogs .modal .cm__opt input:focus-visible+span{outline:none!important}
+
+/* Keep the header's place in the document while it slides off screen. */
+body>header.scroll-menu{position:sticky;top:0;background-color:var(--paper);transition:transform .22s ease-out,background-color .4s,box-shadow .25s}
+body>header.scroll-menu.slid-away:not(.opened):not(:has([aria-expanded=true],:focus-visible)){transform:translateY(calc(-100% - 14px));pointer-events:none}
+body:not(.d):has(>header.scroll-menu) main [id]:target{scroll-margin-top:clamp(86px,11svh,124px)}
+@media(prefers-reduced-motion:reduce){body>header.scroll-menu{transition:none}}

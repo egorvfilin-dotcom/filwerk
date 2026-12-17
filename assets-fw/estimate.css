@@ -1,8 +1,9 @@
 .d #primer{display:block;position:relative;pointer-events:auto;padding:clamp(44px,4.4vw,108px) var(--pad) 5vw;scroll-margin-top:64px;font:400 clamp(15px,1.14vw,23px)/1.4 OnestVariable,O,sans-serif}
 .estimate-head,.quote-total,.gallery-info,.breakdown button{display:flex;align-items:center}
-.estimate-head{align-items:flex-end;justify-content:space-between;gap:5vw;margin-bottom:3.3vw}
+.estimate-head{display:block;margin-bottom:3vw}
+#primer .estimate-head p{margin:18px 0 0;width:100%;max-width:62em;text-wrap:pretty}
 #primer h2,#primer h3,.quote-total strong{font:350 clamp(35px,3.8vw,82px)/1.04 OnestVariable,O;letter-spacing:-.052em;text-wrap:balance;margin:0}
-#primer h2{max-width:16em}
+#primer h2{max-width:27em}
 #primer p{margin:0;color:var(--muted);max-width:26em;font-size:inherit;line-height:1.45;opacity:1}
 .estimate-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
 .showroom{isolation:isolate;overflow:hidden;border-radius:var(--r);position:relative;background:#efefeb;color:#191917;touch-action:pan-y pinch-zoom}
@@ -13,7 +14,8 @@
 .gallery-info{position:absolute;bottom:1.6vw;left:2vw;right:2vw;gap:9px;font-size:clamp(13px,1vw,18px)}
 #part-id{font-variant-numeric:tabular-nums;white-space:nowrap;color:#656562}
 #part-name{border-left:1px solid #2224;padding-left:1vw;margin:0 auto 0 .45vw}
-.gallery-info button{font:23px Arial;border-radius:50%;width:46px;height:46px;flex:none;border:1px solid #2224}
+.gallery-info button svg{width:20px;height:20px;display:block;stroke-width:1.6}
+.gallery-info button{display:grid;place-items:center;padding:0;gap:0;border-radius:50%;width:46px;height:46px;flex:none;border:1px solid #2224}
 .gallery-info button:hover{background:#191917;color:white}
 .quote{padding:1vw 0}
 #primer h3{font-size:clamp(28px,2.4vw,50px);max-width:16em;letter-spacing:-.042em}

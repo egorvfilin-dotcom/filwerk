@@ -19,7 +19,7 @@ function setRoom(){
 light.addEventListener('click',setRoom)
 setRoom()
 
-import('./footer-fit.js?v=7ed8ce488a2e')
+import('./footer-fit.js?v=571f93677469')
 
 const orderStrip=document.querySelector('[data-cart-strip]')
 new MutationObserver(()=>{

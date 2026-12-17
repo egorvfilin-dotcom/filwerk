@@ -59,7 +59,7 @@
 #home-end h2{font-size:clamp(27px,7vw,39px)}
 #faq h2{position:static}.about__nums{padding-top:26px;margin-top:30px}
 .about__nums dt{font-size:8vw}.about__nums dd{font-size:14px}
-.rev-card{flex-basis:100%}.stories{gap:16px;margin-block:24px}
+.rev-card{flex-basis:100%;scroll-snap-stop:always}.stories{gap:16px;margin-block:24px}
 #home-end .form__text:after{display:none}
 .ftr__in{margin-bottom:36px;font-size:14px;gap:25px 10px}
 .ftr__col:first-child,.ftr__col:last-child{grid-column:span 2}

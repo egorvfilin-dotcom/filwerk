@@ -136,7 +136,9 @@ if (burger && nav) {
       track.scrollTo({ left: maxScroll, behavior: 'smooth' });
       return;
     }
-    track.scrollBy({ left: dir * stepSize() * 2, behavior: 'smooth' });
+    const step = stepSize();
+    const count = step >= track.clientWidth ? 1 : 2;
+    track.scrollBy({ left: dir * step * count, behavior: 'smooth' });
   };
 
   if (prev) prev.addEventListener('click', () => go(-1));

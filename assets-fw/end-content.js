@@ -57,14 +57,8 @@ async function loadHomeEnd(){
  const foot=end.querySelector('footer')
  foot.id='podval'
  foot.insertAdjacentHTML('beforeend','<div class="last-scene"><strong>FILWERK</strong></div>')
- const reviews=end.querySelector('#otzyvy')
- if(reviews){
-  reviews.querySelector('.revs-track').classList.add('stories')
-  const ctrl=reviews.querySelector('.revs-ctrl')
-  ctrl.classList.add('story-nav')
-  ctrl.hidden=reviews.querySelectorAll('.rev-card').length<2
-  reviews.querySelector('.revs-foot').before(ctrl)
- }
+ const {prepareReviews}=await import('./store-reviews.js')
+ prepareReviews(end.querySelector('#otzyvy'))
  for(const btn of end.querySelectorAll('[data-call]'))btn.onclick=()=>$('[data-call]').click()
  const form=end.querySelector('form')
  form.addEventListener('submit',event=>event.preventDefault())

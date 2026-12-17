@@ -52,3 +52,18 @@ main{padding-bottom:48px}
 @media(max-width:900px){
  #details .buy__specs .specs{grid-template-columns:1fr 1fr;gap:12px}
 }
+
+/* Store reviews use the homepage gallery inside the product content column. */
+#reviews{--tile:#efeeea;--card:#fff;--muted:#615f5a;--line:1px solid color-mix(in srgb,currentColor 18%,transparent);margin-top:var(--section)}
+#reviews .rev-card{margin:0;min-width:0;overflow:hidden}
+#reviews .rev-card__photo img{display:block;width:100%;height:100%;object-fit:cover}
+#reviews h2{font-size:clamp(31px,3.55vw,86px);line-height:1.05;max-width:15em}
+#reviews p{margin:0;color:var(--muted);font-size:clamp(14px,1.08vw,21px);line-height:1.36}
+#reviews .revs-metrics{margin-top:8px}
+#reviews a:hover{text-decoration:underline;text-underline-offset:4px}
+.on #reviews{--tile:#30302d;--card:#242421;--muted:#c0beb8}
+@media(min-width:1024px){
+ #reviews{font-size:clamp(14.25px,1.045vw,20.9px)}
+ #reviews h2{font-size:clamp(26.35px,3.0175vw,73.1px)}
+ #reviews p{font-size:clamp(13.3px,1.026vw,19.95px)}
+}

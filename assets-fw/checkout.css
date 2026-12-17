@@ -35,7 +35,7 @@ main{font-size:clamp(15px,1.08vw,21px)}
 .form__error,.is-err{color:#c84a33}
 .on .form__error,.on .is-err{color:#ffad98}
 .field .is-error{border-color:#cf694a}
-main .form__btn:after{content:'↗';font-size:1.25em}
+main .form__btn:after{content:'↗\FE0E';font-variant-emoji:text;font-size:1.25em}
 .order-a .form__text,.order-c .form__text{padding:2.6vw;border-radius:var(--round);color:white;background:linear-gradient(95deg,#100e0be8,#100e0b50),var(--room) center/cover}
 .order-a .sec__lead,.order-c .sec__lead{opacity:.94}
 .order-a .form__list li:before,.order-c .form__list li:before{color:#ffda9d}

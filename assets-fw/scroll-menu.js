@@ -31,3 +31,20 @@ if(bar){
  window.addEventListener('scroll',update,{passive:true})
  window.addEventListener('pageshow',()=>{last=position();reveal()})
 }
+
+const cart=bar?.querySelector('a[aria-label^="Корзина"]')
+if(cart){
+ cart.classList.add('bag')
+ const badge=cart.querySelector('[data-cart-count]')||cart.appendChild(document.createElement('span'))
+ function count(){
+  let n=0
+  try{n=Object.values(JSON.parse(localStorage.getItem('filwerk_cart')||'{}')).reduce((a,v)=>a+Number(v||0),0)}catch{}
+  badge.hidden=!n
+  badge.classList.toggle('is-empty',!n)
+  badge.textContent=n
+  cart.setAttribute('aria-label',n?'Корзина, товаров '+n:'Корзина')
+ }
+ count()
+ for(const event of ['pageshow','storage'])window.addEventListener(event,count)
+ document.addEventListener('cart:change',count)
+}

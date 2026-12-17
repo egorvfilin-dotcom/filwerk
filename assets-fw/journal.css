@@ -9,7 +9,7 @@
 .journal .post__title{font:350 clamp(24px,2vw,42px)/1.09 OnestVariable,Onest;letter-spacing:-.045em;text-wrap:pretty;overflow-wrap:anywhere}
 .journal .post__lead{opacity:.78;line-height:1.42}
 .journal .post__tag{font-size:14px;letter-spacing:-.01em}
-.journal .post:after{content:'↗';display:grid;place-items:center;position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;background:#faf7ef;color:#191917;font-size:21px}
+.journal .post:after{content:'↗\FE0E';font-variant-emoji:text;display:grid;place-items:center;position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;background:#faf7ef;color:#191917;font-size:21px}
 .journal .post:hover:after{background:#ffdfaa}
 .journal-a .post:first-child{grid-column:1/-1;min-height:clamp(400px,32vw,700px);padding:3vw;justify-content:end;color:#fff;isolation:isolate;border-radius:var(--edge);overflow:hidden}
 .journal-a .post:first-child .post__img{position:absolute;inset:0;height:100%;z-index:-1}

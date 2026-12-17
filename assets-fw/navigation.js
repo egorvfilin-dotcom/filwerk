@@ -25,16 +25,6 @@ function setupNavigation(){
  burger.setAttribute('aria-controls',panel.id)
  partners.setAttribute('aria-controls',panel.id)
  cart.className='bag'
- cart.insertAdjacentHTML('beforeend','<span hidden></span>')
- function count(){
-  let n=0
-  try{n=Object.values(JSON.parse(localStorage.getItem('filwerk_cart')||'{}')).reduce((a,v)=>a+Number(v||0),0)}catch{}
-  $('.bag span').hidden=!n
-  $('.bag span').textContent=n
-  cart.setAttribute('aria-label',n?'Корзина, товаров '+n:'Корзина')
- }
- count()
- for(const event of ['pageshow','storage'])window.addEventListener(event,count)
  const compact=()=>header.classList.toggle('compact',scrollY>45)
  addEventListener('scroll',compact,{passive:true})
  compact()

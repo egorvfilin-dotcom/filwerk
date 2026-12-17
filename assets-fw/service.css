@@ -32,3 +32,34 @@
  #pochemu svg{width:30px;grid-row:span 2;margin:0}
  #pochemu h3{margin:0;font-size:clamp(19px,5vw,25px);overflow-wrap:anywhere}
 }
+
+/* Each card stays behind the next one until the list leaves the viewport. */
+#pochemu .service-list{
+ display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;
+ gap:var(--s2);margin-top:var(--s3);isolation:isolate
+}
+#pochemu .service-list article{
+ display:grid;grid-template-columns:auto 1fr;align-content:center;
+ gap:var(--s1) var(--s2);padding:var(--s3);border:0;
+ background:var(--tile,#fff);border-radius:var(--s3);box-shadow:0 -6px 24px #0000000a;
+}
+.on #pochemu .service-list article{background:#282826}
+#pochemu .service-list svg{grid-row:span 2;margin:0}
+#pochemu .service-list h3{margin:0}
+@media(min-width:901px){
+ .d #pochemu{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:start}
+ #pochemu .service-scene{flex-direction:column;align-items:start;justify-content:end;min-height:68svh;gap:var(--s3)}
+ #pochemu .service-list{margin:0}
+ #pochemu .service-list article{min-height:32svh;padding:var(--s4)}
+}
+@media(max-width:480px){
+ #pochemu .service-list article{padding:var(--s3) var(--s2);grid-template-columns:1fr}
+ #pochemu .service-list svg{margin-bottom:var(--s2)}
+}
+@media(prefers-reduced-motion:no-preference) and (min-height:560px){
+ #pochemu .service-list article{position:sticky;top:clamp(88px,13svh,128px)}
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:901px) and (min-height:560px){
+ #pochemu .service-scene{position:sticky;top:16svh}
+ #pochemu .service-list article{top:34svh}
+}

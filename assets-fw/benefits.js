@@ -203,7 +203,7 @@ function initBenefits(){
   if(!travel)return
   const progress=(offset-block.getBoundingClientRect().top)/travel
   // Allow extra travel for the diagonal 02 → 03.
-  const path=clamp((progress-.055)/.89)*3.36
+  const path=clamp(small.matches?progress/.95:(progress-.055)/.89)*3.36
   const next=path<1?path:path<2.36?1+(path-1)/1.36:path-.36
   if(Math.abs(next-scrollStep)<.0001)return
   scrollStep=next
@@ -214,10 +214,14 @@ function initBenefits(){
  function layout(){
   const view=document.documentElement.clientHeight
   const available=view-76
-  const enabled=!reduce.matches&&stage.offsetHeight<=available
+  // Use the fixed lamp and controls as the anchor, independent of caption length.
+  const scene=caption.getBoundingClientRect().top-stage.getBoundingClientRect().top
+  const enabled=!reduce.matches&&(small.matches?view>=500&&scene+200<view:stage.offsetHeight<=available)
   const top=Math.max(0,parseFloat(getComputedStyle(block).paddingTop))
   const fit=view-pin.offsetHeight-12
-  const pinTop=fit>=76?Math.min(64+top,fit):76-(pin.offsetHeight-stage.offsetHeight)
+  const pinTop=small.matches
+   ? Math.min(32,view-(stage.offsetTop+scene+232))
+   : fit>=76?Math.min(64+top,fit):76-(pin.offsetHeight-stage.offsetHeight)
   offset=pinTop-top
   travel=enabled?Math.round(Math.min(view*.6,560)*3.36):0
   block.style.setProperty('--beam-top',pinTop+'px')

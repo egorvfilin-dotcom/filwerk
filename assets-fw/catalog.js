@@ -87,7 +87,7 @@ const reveal=new IntersectionObserver(([entry])=>{
 })
 reveal.observe(end.querySelector('#kontakty'))
 function render(){
- const on=sessionStorage.filLight!=='off'
+ const on=sessionStorage.filLight==='on'
  document.body.classList.toggle('on',on)
  const prefix=on?['','n','c'][slider.value]:'d'
  roomPhoto.src='/filwerk/assets-fw/'+prefix+'2.jpg'

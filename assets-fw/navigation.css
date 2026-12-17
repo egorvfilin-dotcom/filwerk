@@ -11,7 +11,6 @@
 .d .partners svg{width:15px}
 .d .partners[aria-expanded=true] svg{transform:rotate(180deg)}
 .d .bag{position:relative;min-width:32px}
-.d .bag span{position:absolute;top:0;right:-7px;padding:3px 5px;min-width:18px;border-radius:20px;font-size:11px;text-align:center;background:var(--ink);color:var(--paper)}
 .d #burger,.d .back,.d .families img{display:none}
 .d [hidden]{display:none!important}
 .d .veil{position:fixed;inset:0;background:#1118;backdrop-filter:blur(7px);z-index:3;animation:shade .24s}
@@ -82,7 +81,6 @@ html:has(.d .opened){overflow:hidden}
 .d .bag{min-width:30px}
 .d #lamp i{width:44px}
 .d.on #lamp i:before{transform:translateX(15px)}
-.d #menu svg{display:none}
 .d header.compact{height:60px;margin-bottom:calc(var(--head) - 60px)}
 }
 @media(max-width:355px){

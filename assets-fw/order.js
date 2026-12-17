@@ -2,6 +2,15 @@ if(type==='d'){
  $('.compare').before($('#order-template').content.cloneNode(true))
  const root=$('#kak-oformit'),flow=root.querySelector('.order-flow')
  const steps=Array.from(flow.querySelectorAll('li')),clock=flow.querySelector('.order-clock')
+ // Clip the rotating dial in a stationary frame. Place ticks at equal angles.
+ const arc=document.createElement('div')
+ arc.className='order-arc'
+ clock.before(arc)
+ arc.append(clock)
+ const ticks=Array.from({length:180},(_,i)=>
+  '<path transform="rotate('+i*2+' 500 500)" d="M500 5v'+(i%3?20:30)+'" vector-effect="non-scaling-stroke"/>'
+ ).join('')
+ clock.insertAdjacentHTML('afterbegin','<svg class="order-ticks" viewBox="0 0 1000 1000" aria-hidden="true">'+ticks+'</svg>')
  const compact=matchMedia('(prefers-reduced-motion: reduce),(max-height:490px)')
  // Preview only. Replace with client-confirmed durations before publishing.
  const buttons=steps.map((step,i)=>{
@@ -29,13 +38,15 @@ if(type==='d'){
   const position=p*steps.length
   const index=Math.min(steps.length-1,Math.floor(position))
   const radius=clock.offsetWidth/2-6
-  const spacing=Math.min(36,Math.asin(Math.min(1,(innerWidth/2-31)/radius))*180/Math.PI)
+  const spacing=innerWidth<=720?42:36
   const turn=Math.min(steps.length-1,Math.max(0,position-.5))
   clock.style.setProperty('--radius',radius+'px')
   clock.style.setProperty('--turn',-turn*spacing+'deg')
   buttons.forEach((b,i)=>{
    b.style.setProperty('--position',i*spacing+'deg')
-   b.inert=Math.abs(Math.sin((i-turn)*spacing*Math.PI/180)*radius)>innerWidth/2-22
+   const angle=(i-turn)*spacing
+   b.inert=Math.abs(angle)>90||Math.abs(Math.sin(angle*Math.PI/180)*radius)>innerWidth/2-22
+   b.style.visibility=Math.abs(angle)>90?'hidden':''
   })
   if(index!==active){
    active=index

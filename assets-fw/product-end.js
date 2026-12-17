@@ -1,6 +1,5 @@
 const end=document.querySelector('#home-end')
-function setupContacts(){
- const contacts=end.querySelector('#kontakty .wrap')
+function setupContacts(contacts){
  const intro=document.createElement('div')
  intro.className='contact-intro'
  const lead=contacts.querySelector('.sec__lead')
@@ -34,12 +33,16 @@ function setupContacts(){
   const path=symbols[card.hostname]||symbols[head.textContent]||'M2 5h20v14H2ZM2 6l10 8L22 6'
   card.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>')
  }
+}
+function setupFooter(){
  const foot=end.querySelector('footer')
  foot.id='podval'
  import('./footer-fit.js')
  foot.insertAdjacentHTML('beforeend','<div class="last-scene"><strong>FILWERK</strong></div>')
 }
-setupContacts()
+const contactsBlock=end.querySelector('#kontakty')
+if(contactsBlock)setupContacts(contactsBlock.querySelector('.wrap'))
+setupFooter()
 const roomPhoto=new Image()
 roomPhoto.alt=''
 roomPhoto.loading='lazy'
@@ -47,7 +50,7 @@ end.querySelector('.last-scene').prepend(roomPhoto)
 const reveal=new IntersectionObserver(([entry])=>{
  if(entry.isIntersecting){entry.target.classList.add('lit');reveal.disconnect()}
 })
-reveal.observe(end.querySelector('#kontakty'))
+if(contactsBlock)reveal.observe(contactsBlock)
 
 function syncScene(){
  const level=sessionStorage.filLevel||0
@@ -58,3 +61,6 @@ function syncScene(){
 }
 light.addEventListener('click',syncScene)
 syncScene()
+
+const storeReviews=document.querySelector('#reviews [data-revs-track]')
+if(storeReviews)import('./store-reviews.js').then(({prepareReviews})=>prepareReviews(storeReviews.closest('#reviews')))

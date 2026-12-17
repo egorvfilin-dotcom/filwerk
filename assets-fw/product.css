@@ -32,7 +32,7 @@ dd{font-size:1.25em;letter-spacing:-.04em;margin:4px 0 0}
 .qty__input{font:inherit;width:2em;text-align:center;border:0;background:none;color:inherit;appearance:textfield}
 .qty__input::-webkit-inner-spin-button,.qty__input::-webkit-outer-spin-button{appearance:none}
 .buy__cta .btn{background:var(--ink);color:var(--paper);flex:1;font-weight:500;gap:16px}
-.buy__cta .btn:after{content:'↗';font-size:1.35em}
+.buy__cta .btn:after{content:'↗\FE0E';font-variant-emoji:text;font-size:1.35em}
 .buy__cta .btn:hover,.btn.is-added{background:#ffdfa9;color:#191917}
 .buy__ghost-link{text-decoration:underline;text-underline-offset:4px;font-size:.94em;justify-self:start}
 .a .buy__gallery{flex-direction:column;gap:clamp(14px,1.4vw,25px)}

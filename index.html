@@ -15,7 +15,7 @@
 <nav><a href="/filwerk/podbor/">Подбор</a><a href="/filwerk/o-kompanii/">О компании</a><a href="/filwerk/dostavka-i-oplata/">Доставка и оплата</a><a href="/filwerk/kontakty/">Контакты</a></nav>
 <button id="lamp" role="switch" aria-label="Включить свет"><span></span><i></i></button>
 <a href="/filwerk/korzina/" aria-label="Корзина"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg></a>
-<aside hidden><a href="/filwerk/katalog/">Весь каталог ↗</a><a href="/filwerk/katalog/magnitnye-treki/">Магнитные треки</a><a href="/filwerk/katalog/svetilniki/">Светильники</a><a href="/filwerk/katalog/bloki-pitaniya/">Блоки питания</a><a href="/filwerk/katalog/komplektuyushchie/">Комплектующие</a><div></div></aside>
+<aside hidden><a href="/filwerk/katalog/">Весь каталог</a><a href="/filwerk/katalog/magnitnye-treki/">Магнитные треки</a><a href="/filwerk/katalog/svetilniki/">Светильники</a><a href="/filwerk/katalog/bloki-pitaniya/">Блоки питания</a><a href="/filwerk/katalog/komplektuyushchie/">Комплектующие</a><div></div></aside>
 </header>
 <main>
 <section>
@@ -47,7 +47,7 @@ function expand(on){$('aside').hidden=!on;$('#menu').setAttribute('aria-expanded
 document.addEventListener('click',e=>expand(!!e.target.closest('#menu')&&$('aside').hidden))
 document.onkeydown=e=>{if(e.key=='Escape')expand(false)}
 }
-let room={a:0,b:1,c:2,d:0}[type],on=sessionStorage.filLight?sessionStorage.filLight=='on':type!='a'
+let room={a:0,b:1,c:2,d:0}[type],on=sessionStorage.filLight==='on'
 const photos={}
 const levels=[['',3000,'Тёплый'],['n',4000,'Нейтральный'],['c',6000,'Холодный']]
 const slider=$('#kelvin')

@@ -1,6 +1,6 @@
 const light=document.querySelector('#lamp')
 function syncLight(){
- const on=sessionStorage.filLight!=='off'
+ const on=sessionStorage.filLight==='on'
  document.body.classList.toggle('on',on)
  light.setAttribute('aria-checked',on)
  light.setAttribute('aria-label',light.firstElementChild.textContent=on?'Выключить свет':'Включить свет')

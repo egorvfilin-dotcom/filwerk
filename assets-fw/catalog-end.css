@@ -2,7 +2,7 @@
 .pick-note{margin-top:4vw;padding:clamp(28px,4vw,82px);display:flex;align-items:center;justify-content:space-between;gap:22px;border-radius:var(--radius);background:linear-gradient(90deg,#100f0ce8,#100f0c44),var(--plan) center 44%/cover;color:#fff}
 .pick-note p{font:350 clamp(24px,2.7vw,66px)/1.08 Onest;letter-spacing:-.045em;max-width:21em;margin:0;text-wrap:balance}
 .pick-note a{background:#fff;color:#191917;padding:1.2em 1.6em;border-radius:40px;flex:none}
-.pick-note a:after{content:'↗';font-size:1.25em}
+.pick-note a:after{content:'↗\FE0E';font-variant-emoji:text;font-size:1.25em}
 .pick-note a:hover{background:#ffe5bd}
 #home-end{--muted:color-mix(in srgb,var(--ink) 70%,transparent)}
 #podval{padding-bottom:0}

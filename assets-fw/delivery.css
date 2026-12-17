@@ -30,7 +30,7 @@
 .dv__text{margin:.8em 0 0;max-width:42em;opacity:.86;text-wrap:pretty}
 .dv__cta{margin:1.5em 0 0}
 .dv__cta a{background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:14px}
-.dv__cta a:after{content:'↗';font-size:1.25em}
+.dv__cta a:after{content:'↗\FE0E';font-variant-emoji:text;font-size:1.25em}
 .delivery main .note{font-size:max(14px,.9em);margin-top:2em}
 .ship-a .opening{grid-column:span 7;min-height:29vw}
 .ship-a .dv__card:first-child{grid-column:span 5;display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:center}

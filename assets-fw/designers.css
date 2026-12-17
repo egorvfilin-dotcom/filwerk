@@ -12,7 +12,7 @@
 .designers h1{font-size:clamp(40px,3.8vw,82px);max-width:14em;line-height:1.04;text-wrap:pretty}
 .copy-intro .sec__lead{max-width:34em;font-size:clamp(16px,1.17vw,24px);margin:0;line-height:1.4}
 .jump,.designers .form__btn{font-weight:500;min-height:54px;padding:14px 22px;background:var(--ink);color:var(--paper);border-radius:14px}
-.jump:after{content:'↗';font-size:1.25em;margin-left:10px}
+.jump:after{content:'↗\FE0E';font-variant-emoji:text;font-size:1.25em;margin-left:10px}
 .jump:hover,.designers .form__btn:hover{color:#191917;background:#ffdea4}
 .layout-a .interior,.layout-a .copy-intro{grid-area:1/1/2/-1}
 .layout-a .interior{min-height:clamp(460px,39vw,810px)}

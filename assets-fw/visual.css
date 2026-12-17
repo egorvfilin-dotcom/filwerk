@@ -152,3 +152,7 @@ h1{letter-spacing:-.05em}
 .d .temperature{min-height:46px;font-size:13px;width:calc(180px + 18vw)}
 #kelvin{width:100%;min-width:0}
 }
+
+/* Approved homepage hero */
+body.d main h1{font-family:M,sans-serif;letter-spacing:-.045em}
+body.d main .intro p{font-family:M,sans-serif;letter-spacing:-.02em}

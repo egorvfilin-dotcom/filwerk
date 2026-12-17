@@ -45,3 +45,10 @@ main{padding-bottom:48px}
 .product .buy__h1{overflow-wrap:anywhere}
 #related .prods:has(.prod:only-child){grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:950px){#related .prods:has(.prod:only-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Полные характеристики из МойСклада — отдельным блоком в #details */
+#details .buy__specs{grid-column:1/-1}
+#details .buy__specs .specs{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1vw 2.2vw;margin-top:1.1em}
+@media(max-width:900px){
+ #details .buy__specs .specs{grid-template-columns:1fr 1fr;gap:12px}
+}

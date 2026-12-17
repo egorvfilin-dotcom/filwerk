@@ -19,10 +19,10 @@ function setRoom(){
 light.addEventListener('click',setRoom)
 setRoom()
 
+import('./footer-fit.js')
+
 const orderStrip=document.querySelector('[data-cart-strip]')
 new MutationObserver(()=>{
  const link=orderStrip.querySelector('a[href="/katalog"]')
  if(link)link.href="readable-catalog.html"
 }).observe(orderStrip,{childList:true})
-
-import('./footer-fit.js')

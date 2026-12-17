@@ -61,6 +61,7 @@ h1{font-size:5.61vw}
 }
 @media(prefers-reduced-motion:reduce){}
 
+
 .pick-note p{font:350 clamp(20.4px,2.295vw,56.1px)/1.08 Onest}
 .pick-note a:after{font-size:1.25em}
 .modal{font:400 15.2px/1.4 Onest}

@@ -24,6 +24,7 @@ dd{font-size:1.25em;letter-spacing:-.04em;margin:4px 0 0}
 .buy__price{font-size:clamp(30px,2.55vw,52px);letter-spacing:-.05em;line-height:1.1;font-weight:450;margin-top:.5em}
 .buy__stock{font-size:.94em;display:flex;align-items:baseline;gap:9px}
 .buy__stock:before{content:'';flex:none;background:#80ad7a;border-radius:50%;width:8px;height:8px}
+.buy__stock--order:before{background:#c69a62}
 .buy__cta,.qty{display:flex;gap:12px}
 .qty,.buy__cta .btn{border-radius:15px;height:clamp(54px,4.2vw,80px);align-items:center}
 .qty{border:1px solid var(--line);gap:0}

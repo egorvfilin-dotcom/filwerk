@@ -35,6 +35,8 @@ footer{font-size:11.4px}footer b{font-size:1.65em}
 .d .temperature{font-size:12.35px}
 }
 
+/* Approved homepage hero */
+
 .d .bag span{font-size:10.45px}
 .d .families button,.d .collection{font:350 clamp(19.55px,1.785vw,37.4px)/1.08 OnestVariable,O,sans-serif}
 .d .groups button{font-size:clamp(12.35px,0.95vw,19px)}
@@ -124,7 +126,6 @@ footer{font-size:11.4px}footer b{font-size:1.65em}
 #primer h2,#primer h3,.quote-total strong{font:350 clamp(29.75px,3.23vw,69.7px)/1.04 OnestVariable,O}
 #primer p{font-size:inherit}
 .gallery-info{font-size:clamp(12.35px,0.95vw,17.1px)}
-.gallery-info button{font:21.85px Arial}
 #primer h3{font-size:clamp(23.8px,2.04vw,42.5px)}
 .breakdown button span{font-size:.82em}
 .quote-total strong{font-size:clamp(27.2px,2.55vw,57.8px)}
@@ -211,5 +212,9 @@ footer{font-size:11.4px}footer b{font-size:1.65em}
  .contacts .contacts__head{font-size:16.15px}
 }
 @media(prefers-reduced-motion:reduce){}
+
+
+@media screen and (prefers-reduced-motion:no-preference){
+}
 
 .prod__sku{font-size:12px}.prod__price i{font-size:.75em}.d .intro p{font-size:clamp(15px,1.026vw,20px)}[data-intro]{font-size:clamp(15px,1.083vw,22px)}}

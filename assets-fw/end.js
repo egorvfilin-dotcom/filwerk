@@ -1,7 +1,7 @@
 if(type==="d")loadHomeEnd().then(setupEnd).catch(console.error)
 function setupEnd(){
  const end=$('#home-end')
- import('./footer-fit.js?v=661c40574434')
+ import('./footer-fit.js?v=7ed8ce488a2e')
  for(const slot of end.querySelectorAll('#o-kompanii .cert--empty')){
   slot.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 32 36"><path d="M22 31H5V3h15l7 7v9M20 3v8h7M10 15h11M10 20h6"/><circle cx="23" cy="24" r="5"/><path d="M20 28v6l3-2 3 2v-6"/></svg>')
  }

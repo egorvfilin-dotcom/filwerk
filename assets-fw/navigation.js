@@ -1,4 +1,4 @@
-if(type==='d')import('./scroll-menu.js?v=661c40574434')
+if(type==='d')import('./scroll-menu.js?v=7ed8ce488a2e')
 if(type==='d') setupNavigation()
 function setupNavigation(){
  const {categories,nav}=window.filMenu

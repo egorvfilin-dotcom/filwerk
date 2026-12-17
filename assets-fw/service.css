@@ -41,9 +41,9 @@
 #pochemu .service-list article{
  display:grid;grid-template-columns:auto 1fr;align-content:center;
  gap:var(--s1) var(--s2);padding:var(--s3);border:0;
- background:var(--tile,#fff);border-radius:var(--s3);box-shadow:0 -6px 24px #0000000a;
+ background:var(--tile,#fff);border-radius:var(--s3);box-shadow:0 -6px 20px -8px rgb(34 28 18 / 22%),0 2px 6px #00000008;
 }
-.on #pochemu .service-list article{background:#282826}
+.on #pochemu .service-list article{background:#282826;box-shadow:0 -8px 24px -6px #0009,inset 0 1px #ffffff12}
 #pochemu .service-list svg{grid-row:span 2;margin:0}
 #pochemu .service-list h3{margin:0}
 @media(min-width:901px){
@@ -57,9 +57,24 @@
  #pochemu .service-list svg{margin-bottom:var(--s2)}
 }
 @media(prefers-reduced-motion:no-preference) and (min-height:560px){
- #pochemu .service-list article{position:sticky;top:clamp(88px,13svh,128px)}
+ #pochemu{--pin:clamp(104px,25svh,224px)}
+ #pochemu .service-list article{
+  position:sticky;top:calc(var(--pin) + var(--layer,0) * var(--s1));
+  box-shadow:0 -12px 24px -10px rgb(30 24 16 / 30%),0 -2px 5px #201a1010
+ }
+ #pochemu .service-list article:nth-child(2){--layer:1}
+ #pochemu .service-list article:nth-child(3){--layer:2}
+ #pochemu .service-list article:nth-child(4){--layer:3}
+ #pochemu .service-list article:nth-child(5){--layer:4}
+ #pochemu .service-list article:nth-child(6){--layer:5}
 }
 @media(prefers-reduced-motion:no-preference) and (min-width:901px) and (min-height:560px){
  #pochemu .service-scene{position:sticky;top:16svh}
- #pochemu .service-list article{top:34svh}
+ #pochemu .service-list{--pin:calc(34svh - 20px)}
+}
+
+@media(prefers-reduced-motion:no-preference) and (max-width:900px) and (min-height:560px){
+ #pochemu .service-scene{
+  position:sticky;top:calc(var(--pin) - var(--s3) - var(--scene-height, 100svh))
+ }
 }

@@ -215,3 +215,18 @@ body>header.scroll-menu{position:sticky;top:0;background-color:var(--paper);tran
 body>header.scroll-menu.slid-away:not(.opened):not(:has([aria-expanded=true],:focus-visible)){transform:translateY(calc(-100% - 14px));pointer-events:none}
 body:not(.d):has(>header.scroll-menu) main [id]:target{scroll-margin-top:clamp(86px,11svh,124px)}
 @media(prefers-reduced-motion:reduce){body>header.scroll-menu{transition:none}}
+
+/* Shared typography for storefront pages, including dynamically inserted content. */
+@font-face{font-family:FilwerkManrope;src:url(Manrope.ttf) format("truetype");font-display:swap}
+:root{--body-spacing:-.02em;--heading-spacing:-.045em}
+:is(h1,h2,h3,h4,h5,h6,legend,[role="heading"],.headline,.prod__name,.post__title,.modal__title,.q__title,.dv__title,.ab-card__title,.document-title,.ftr__head,.contacts__head,.beam-title){
+  --text-spacing:var(--heading-spacing)
+}
+:is(p,input,textarea,select,button,small,.prod__price){--text-spacing:var(--body-spacing)}
+/* Keep tracking on the lettering of the wordmarks. */
+body,body :where(*):not(svg,svg *){
+  font-family:FilwerkManrope,sans-serif!important
+}
+body,body :where(*):not(svg,svg *,.brand,.brand *,.logo__text,.last-scene strong){
+  letter-spacing:var(--text-spacing,var(--body-spacing))!important
+}

@@ -14,7 +14,6 @@
 .model img{object-fit:contain;mix-blend-mode:multiply;transition:transform .5s}
 .model:hover img{transform:scale(1.035)}
 .model span{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(18px,1.4vw,36px);line-height:1.16;letter-spacing:-.04em}
-.model span:after{content:'↗\FE0E';font-variant-emoji:text;display:grid;place-items:center;flex:none;width:2.2em;aspect-ratio:1;border:1px solid #1a1a1a40;border-radius:100%}
 .picker .model img{width:100%;height:clamp(252px,25vw,520px)}
 .models{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vw}
 .models .model{background:#f4f1ec;color:#1a1a1a;border-radius:var(--edge);padding:1.45vw;gap:1.5vw}

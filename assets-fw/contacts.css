@@ -6,9 +6,6 @@
 .reach-page .delivery__item h3{font-size:clamp(23px,1.9vw,38px);font-weight:400;letter-spacing:-.04em;margin:0 0 16px}
 .reach-page .delivery__item p{margin:0;line-height:1.35;font-size:clamp(15px,1.1vw,22px)}
 .reach-page .delivery__item p:last-child{opacity:.72;margin-top:6px}
-.methods a:after{content:'↗\FE0E';font-variant-emoji:text;position:absolute;inset:0;text-align:right;padding:20px;font-size:24px}
-.methods .delivery__item:has(a):hover{background:#ef9389;color:#1a1a1a}
-.reach-page .delivery__item:nth-child(n+4){background:none;color:inherit}
 .reach-page .cta-bar{display:flex;align-items:center;justify-content:space-between;gap:22px}
 .reach-page .cta-bar h2{margin-bottom:10px}
 .reach-page .cta-sec{padding:42px 0}

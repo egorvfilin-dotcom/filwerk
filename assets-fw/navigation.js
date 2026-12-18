@@ -1,5 +1,5 @@
 if(document.querySelector('header .inner-nav')||document.body.classList.contains('d')){
- import('./scroll-menu.js?v=d390b58b0c5a')
+ import('./scroll-menu.js?v=01d10d96d99a')
  setupNavigation()
 }
 function setupNavigation(){
@@ -37,7 +37,7 @@ function setupNavigation(){
  if(!inner)partners.setAttribute('aria-controls',panel.id)
 
  const compact=()=>header.classList.toggle('compact',scrollY>45)
- if(!inner){addEventListener('scroll',compact,{passive:true});compact()}
+ addEventListener('scroll',compact,{passive:true});compact()
  let current=null,category=1
  function close(restore=false){
   if(!current)return

@@ -373,15 +373,15 @@ body .cart{column-gap:var(--content-gap)}
  body>header:has(#menu),body>header:has(#menu) nav{gap:var(--s3)}
 }
 
-/* Mobile home sections share a 90px interval, split across their edges. */
-@media(max-width:760px){
- body.d{--section-edge:45px}
+/* The two section edges add up to 128px on desktop and 90px on mobile. */
+body.d{--section-edge:64px}
+@media(max-width:760px){body.d{--section-edge:45px}}
+
  body.d main{margin-bottom:var(--section-edge)}
  body.d :is(#podbor,#preimushchestva,#primer,#kategorii,#pochemu,#kak-oformit),
  body.d #home-end :is(#o-kompanii,#otzyvy,#faq,#zayavka,#kontakty){
   padding-block:var(--section-edge)
  }
- body.d #home-end #kontakty{--rail-top:18px}
+ @media(max-width:760px){body.d #home-end #kontakty{--rail-top:18px}}
  body.d #home-end #podval{padding-top:var(--section-edge)}
  body.d #kak-oformit .order-head{padding-top:0}
-}

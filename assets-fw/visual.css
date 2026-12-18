@@ -156,3 +156,18 @@ h1{letter-spacing:-.05em}
 /* Approved homepage hero */
 body.d main h1{font-family:M,sans-serif;letter-spacing:-.045em}
 body.d main .intro p{font-family:M,sans-serif;letter-spacing:-.02em}
+
+/* Keep all three rail runs in view on portrait screens. */
+.d #shots img{object-position:center top}
+@media(max-aspect-ratio: 6/5), (max-width:820px){
+ body.d main{min-height:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;background:#1a1a1a;border-radius:var(--r);overflow:hidden}
+ body.d main figure{position:relative;flex:1 0 auto;min-height:calc(63vw + 68px);background:#1a1a1a;border-radius:0}
+ body.d main section{order:1;align-self:stretch;position:relative}
+ .d #shots img{height:65vw;object-fit:cover;object-position:center top}
+ .d #shots img[src$="0.webp"]{object-position:left top}
+ .d #shots img[src$="1.webp"]{object-position:right top}
+ .d #shots:after{background:linear-gradient(transparent 35vw,#1a1a1a 65vw)}
+ body.d .controls{inset: auto 0 16px;justify-content:center;flex-direction:column;gap:8px}
+ body.d #rooms,body.d .temperature{background:#ffffff14}
+ body.d:not(.on) .temperature{display:none}
+}

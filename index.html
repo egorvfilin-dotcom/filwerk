@@ -1,14 +1,14 @@
 <!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Магнитные системы 48 В: соберите комплект под параметры пространства и узнайте предварительную стоимость. Проверим совместимость и комплектацию перед оплатой. Гарантия 2 года."><link rel="canonical" href="https://filwerk.ru/"><title>FILWERK — магнитное трековое освещение</title>
-<link rel="stylesheet" href="/filwerk/assets-fw/visual.css?v=d390b58b0c5a">
-<link rel="stylesheet" href="/filwerk/assets-fw/navigation.css?v=d390b58b0c5a">
-<link rel="stylesheet" href="/filwerk/assets-fw/calculator.css?v=d390b58b0c5a">
-<link rel="stylesheet" href="/filwerk/assets-fw/benefits.css?v=d390b58b0c5a">
-<link rel="stylesheet" href="/filwerk/assets-fw/estimate.css?v=d390b58b0c5a">
-<link rel="stylesheet" href="/filwerk/assets-fw/categories.css?v=d390b58b0c5a">
-<link rel="stylesheet" href="/filwerk/assets-fw/service.css?v=d390b58b0c5a">
-<link rel="stylesheet" href="/filwerk/assets-fw/order.css?v=d390b58b0c5a">
-<link rel="stylesheet" href="/filwerk/assets-fw/end.css?v=d390b58b0c5a">
-<link rel="stylesheet" href="/filwerk/assets-fw/readable-home.css?v=d390b58b0c5a"><link rel="stylesheet" href="/filwerk/assets-fw/readable-mobile.css?v=d390b58b0c5a"><link rel="stylesheet" href="/filwerk/assets-fw/layers.css?v=d390b58b0c5a"><link rel="stylesheet" href="/filwerk/assets-fw/brand.css?v=d390b58b0c5a"><body>
+<link rel="stylesheet" href="/filwerk/assets-fw/visual.css?v=01d10d96d99a">
+<link rel="stylesheet" href="/filwerk/assets-fw/navigation.css?v=01d10d96d99a">
+<link rel="stylesheet" href="/filwerk/assets-fw/calculator.css?v=01d10d96d99a">
+<link rel="stylesheet" href="/filwerk/assets-fw/benefits.css?v=01d10d96d99a">
+<link rel="stylesheet" href="/filwerk/assets-fw/estimate.css?v=01d10d96d99a">
+<link rel="stylesheet" href="/filwerk/assets-fw/categories.css?v=01d10d96d99a">
+<link rel="stylesheet" href="/filwerk/assets-fw/service.css?v=01d10d96d99a">
+<link rel="stylesheet" href="/filwerk/assets-fw/order.css?v=01d10d96d99a">
+<link rel="stylesheet" href="/filwerk/assets-fw/end.css?v=01d10d96d99a">
+<link rel="stylesheet" href="/filwerk/assets-fw/readable-home.css?v=01d10d96d99a"><link rel="stylesheet" href="/filwerk/assets-fw/readable-mobile.css?v=01d10d96d99a"><link rel="stylesheet" href="/filwerk/assets-fw/layers.css?v=01d10d96d99a"><link rel="stylesheet" href="/filwerk/assets-fw/brand.css?v=01d10d96d99a"><body>
 <header>
 <a class="brand" href="/filwerk/">FILWERK</a>
 <button id="menu" aria-expanded="false"><svg viewBox="0 0 20 20"><rect x="1.8" y="1.8" width="6.4" height="6.4" rx="1.85"/><rect x="11.8" y="1.8" width="6.4" height="6.4" rx="1.85"/><rect x="1.8" y="11.8" width="6.4" height="6.4" rx="1.85"/><rect x="11.8" y="11.8" width="6.4" height="6.4" rx="1.85"/></svg>Каталог</button>
@@ -24,7 +24,11 @@
 <div class="links"><a href="/filwerk/podbor/">Рассчитать комплект <svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="/filwerk/katalog/">В каталог</a></div></div>
 </section>
 <figure><div id="shots"></div>
-<div class="controls"><div id="rooms"><button>Гостиная</button><button>Кухня</button><button>Спальня</button></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<filter id="neutral-light" color-interpolation-filters="sRGB"><feColorMatrix values=".72 0 .28 0 0  .08 1 -.08 0 0  .47 0 .53 0 0  0 0 0 1 0"/></filter>
+<filter id="cool-light" color-interpolation-filters="sRGB"><feColorMatrix values=".48 0 .49 0 0  .16 .98 -.14 0 0  .86 0 .17 0 0  0 0 0 1 0"/></filter>
+</defs></svg>
+<div class="controls"><div id="rooms"><button>Линия</button><button>Угол</button><button>Контур</button></div>
 <div class="arrows"><button aria-label="Предыдущий интерьер">←</button><button aria-label="Следующий интерьер">→</button></div>
 <div class="temperature" title="Пример освещения для моделей с регулировкой температуры">
 <input id="kelvin" type="range" min="0" max="2" step="1" value="0" aria-label="Цветовая температура света">
@@ -62,17 +66,19 @@ function render(){
  slider.disabled=!on
  slider.setAttribute('aria-valuetext',label+' свет, '+temp+' К')
  $('.temperature label').textContent=temp+' К'
- const key=(on?prefix:'d')+room
+ const key='track-'+(on?'lit':'day')+room
  activeKey=key
  if(!photos[key]){
   const photo=photos[key]=new Image()
-  photo.alt=all('#rooms button')[room].textContent+(on?' вечером, '+temp+' К':' днём')
-  photo.src='/filwerk/assets-fw/'+key+'.jpg'
+  photo.src='/filwerk/assets-fw/'+key+'.webp'
   $('#shots').append(photo)
  }
+ const current=photos[key]
+ current.alt='Трек «'+all('#rooms button')[room].textContent+'» в кухне-гостиной, '+(on?temp+' К':'свет выключен')
+ current.style.filter=!on||!prefix?'none':prefix==='n'?'url(#neutral-light)':'url(#cool-light)'
  const show=()=>{
   if(activeKey!==key)return
-  all('#shots img').forEach(im=>im.classList.toggle('show',im===photos[key]))
+  all('#shots img').forEach(im=>{im.classList.toggle('show',im===current);im.setAttribute('aria-hidden',im!==current)})
  }
  if(photos[key].complete)show()
  else photos[key].onload=show
@@ -82,11 +88,11 @@ $('#lamp').onclick=()=>{on=!on;sessionStorage.filLight=on?'on':'off';render()}
 all('#rooms button').forEach((el,i)=>el.onclick=()=>{room=i;render()})
 all('.arrows button').forEach((el,i)=>el.onclick=()=>{room=(room+(i?1:2))%3;render()})
 render()
-window.onload=()=>(type==='d'?['n','c','','d']:['','d']).forEach(s=>[0,1,2].forEach(i=>{new Image().src='/filwerk/assets-fw/'+s+i+'.jpg'}))
+window.onload=()=>['track-lit','track-day'].forEach(s=>[0,1,2].forEach(i=>{new Image().src='/filwerk/assets-fw/'+s+i+'.webp'}))
 </script>
-<script src="/filwerk/assets-fw/menu-data.js?v=d390b58b0c5a"></script>
-<script src="/filwerk/assets-fw/menu-photos.js?v=d390b58b0c5a"></script>
-<script src="/filwerk/assets-fw/navigation.js?v=d390b58b0c5a"></script>
+<script src="/filwerk/assets-fw/menu-data.js?v=01d10d96d99a"></script>
+<script src="/filwerk/assets-fw/menu-photos.js?v=01d10d96d99a"></script>
+<script src="/filwerk/assets-fw/navigation.js?v=01d10d96d99a"></script>
 <template id="calculator">
 <div id="podbor" role="region" aria-labelledby="calc-head">
 <div class="calc-side"><div class="calc-intro">
@@ -134,8 +140,8 @@ if(type==='d'){
 
 }
 </script>
-<script src="/filwerk/quiz.js?v=d390b58b0c5a"></script>
-<script src="/filwerk/assets-fw/calculator.js?v=d390b58b0c5a"></script>
+<script src="/filwerk/quiz.js?v=01d10d96d99a"></script>
+<script src="/filwerk/assets-fw/calculator.js?v=01d10d96d99a"></script>
 <template id="beam-template">
 <section id="preimushchestva" aria-labelledby="beam-heading">
   <div class="beam-intro"><h2 id="beam-heading">Освещение, которое раскрывает ваш интерьер</h2><p>Магнитная трековая система позволяет управлять восприятием пространства, подчёркивать дизайнерские решения и адаптировать свет под изменения в интерьере.</p></div>
@@ -161,9 +167,9 @@ if(type==='d'){
   </div>
 </section>
 </template>
-<script src="/filwerk/assets-fw/benefits.js?v=d390b58b0c5a"></script>
-<script src="/filwerk/assets-fw/estimate.js?v=d390b58b0c5a"></script>
-<script src="/filwerk/assets-fw/categories.js?v=d390b58b0c5a"></script>
+<script src="/filwerk/assets-fw/benefits.js?v=01d10d96d99a"></script>
+<script src="/filwerk/assets-fw/estimate.js?v=01d10d96d99a"></script>
+<script src="/filwerk/assets-fw/categories.js?v=01d10d96d99a"></script>
 <template id="service-template">
 <section id="pochemu" aria-labelledby="service-title">
  <div class="service-scene"><h2 id="service-title">Продуманный подход к комплектации вашего освещения</h2><p>Помогаем выбрать оборудование под ваш интерьер, учитываем технические особенности проекта и сопровождаем на всех этапах покупки.</p></div>
@@ -177,7 +183,7 @@ if(type==='d'){
  </div>
 </section>
 </template>
-<script src="/filwerk/assets-fw/service.js?v=d390b58b0c5a"></script>
+<script src="/filwerk/assets-fw/service.js?v=01d10d96d99a"></script>
 <template id="order-template">
 <section id="kak-oformit" aria-labelledby="order-title">
  <div class="order-stage">
@@ -195,7 +201,7 @@ if(type==='d'){
  </div>
 </section>
 </template>
-<script src="/filwerk/assets-fw/order.js?v=d390b58b0c5a"></script>
+<script src="/filwerk/assets-fw/order.js?v=01d10d96d99a"></script>
 <template id="original-end"><section class="sec" id="o-kompanii">
   <div class="wrap about">
     <div class="about__text">
@@ -446,5 +452,5 @@ if(type==='d'){
       <p class="ftr__small">Цены на сайте не являются публичной офертой. <a href="./politika-konfidencialnosti">Политика обработки персональных данных</a>.</p>
     </div>
   </div>
-</footer></template><script src="/filwerk/assets-fw/end-content.js?v=d390b58b0c5a"></script><script src="/filwerk/assets-fw/end.js?v=d390b58b0c5a"></script><script src="/filwerk/assets-fw/layers.js?v=d390b58b0c5a"></script>
+</footer></template><script src="/filwerk/assets-fw/end-content.js?v=01d10d96d99a"></script><script src="/filwerk/assets-fw/end.js?v=01d10d96d99a"></script><script src="/filwerk/assets-fw/layers.js?v=01d10d96d99a"></script>
 </body></html>

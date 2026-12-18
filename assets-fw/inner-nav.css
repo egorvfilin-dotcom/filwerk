@@ -8,7 +8,7 @@ header .partners[aria-expanded=true] svg{transform:rotate(180deg)}
 header .partner-list{position:absolute;top:100%;left:-20px;display:grid;min-width:max-content;border-radius:18px;background:var(--paper);color:var(--ink);padding:10px 20px;box-shadow:0 12px 36px #0002}
 header .partner-list a{justify-content:flex-start}
 header .partner-list[hidden]{display:none}
-@media(min-width:1051px) and (max-width:1250px){header:has(.inner-nav){gap:1.45vw;font-size:13px}header .inner-nav{gap:1.15vw}}
+@media(min-width:1051px) and (max-width:1220px){header:has(.inner-nav){gap:1.45vw;font-size:13px}header .inner-nav{gap:1.15vw}}
 @media(max-width:1050px){
 header .nav-toggle{display:flex;width:29px;flex-shrink:0;justify-content:center}
 header .nav-toggle svg{width:24px}

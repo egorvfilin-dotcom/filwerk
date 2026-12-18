@@ -37,7 +37,7 @@ function setupContacts(contacts){
 function setupFooter(){
  const foot=end.querySelector('footer')
  foot.id='podval'
- import('./footer-fit.js?v=01d10d96d99a')
+ import('./footer-fit.js?v=ae44a714932a')
  foot.insertAdjacentHTML('beforeend','<div class="last-scene"><strong>FILWERK</strong></div>')
 }
 const contactsBlock=end.querySelector('#kontakty')
@@ -63,4 +63,4 @@ light.addEventListener('click',syncScene)
 syncScene()
 
 const storeReviews=document.querySelector('#reviews [data-revs-track]')
-if(storeReviews)import('./store-reviews.js?v=01d10d96d99a').then(({prepareReviews})=>prepareReviews(storeReviews.closest('#reviews')))
+if(storeReviews)import('./store-reviews.js?v=ae44a714932a').then(({prepareReviews})=>prepareReviews(storeReviews.closest('#reviews')))

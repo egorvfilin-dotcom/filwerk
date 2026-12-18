@@ -207,3 +207,8 @@ body.d main .intro p{font-family:M,sans-serif;letter-spacing:-.02em}
  body.d main section .intro p{line-height:1.2;margin-block:6px 8px!important}
  body.d main section .links a{font-size:12px}
 }
+
+@media(max-width:820px), (max-width:1050px) and (pointer:coarse){
+ body.d main #rooms,body.d:not(.on) main .controls{display:none}
+ body.d.on main .controls{justify-content:center}
+}

@@ -13,8 +13,8 @@ main>.note{margin-top:1.5em;font-size:clamp(13px,1vw,18px)}
 .prevs__item{display:flex;flex-direction:column;gap:1em;margin:0;border:1px solid var(--line);border-radius:var(--edge);padding:var(--space)}
 .prevs__photo{display:block;overflow:hidden;border-radius:calc(var(--edge)*.6);aspect-ratio:1.55}
 .prevs__photo img{width:100%;height:100%;object-fit:cover}
-.prevs__stars{color:#a46b28;letter-spacing:.13em}
-.on .prevs__stars{color:#ffd69e}
+.prevs__stars{color:#c0392b;letter-spacing:.13em}
+.on .prevs__stars{color:#ef9389}
 .prevs__text{margin:0 0 1em}
 .prevs__meta{margin-top:auto;font-size:.92em;line-height:1.65}
 .prevs__meta b{font-weight:500}
@@ -54,14 +54,14 @@ main{padding-bottom:48px}
 }
 
 /* Store reviews use the homepage gallery inside the product content column. */
-#reviews{--tile:#efeeea;--card:#fff;--muted:#615f5a;--line:1px solid color-mix(in srgb,currentColor 18%,transparent);margin-top:var(--section)}
+#reviews{--tile:#eae6df;--card:#fbf9f6;--muted:#5c5c5c;--line:1px solid color-mix(in srgb,currentColor 18%,transparent);margin-top:var(--section)}
 #reviews .rev-card{margin:0;min-width:0;overflow:hidden}
 #reviews .rev-card__photo img{display:block;width:100%;height:100%;object-fit:cover}
 #reviews h2{font-size:clamp(31px,3.55vw,86px);line-height:1.05;max-width:15em}
 #reviews p{margin:0;color:var(--muted);font-size:clamp(14px,1.08vw,21px);line-height:1.36}
 #reviews .revs-metrics{margin-top:8px}
 #reviews a:hover{text-decoration:underline;text-underline-offset:4px}
-.on #reviews{--tile:#30302d;--card:#242421;--muted:#c0beb8}
+.on #reviews{--tile:#292929;--card:#232323;--muted:#cbc8c4}
 @media(min-width:1024px){
  #reviews{font-size:clamp(14.25px,1.045vw,20.9px)}
  #reviews h2{font-size:clamp(26.35px,3.0175vw,73.1px)}

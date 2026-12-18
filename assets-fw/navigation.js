@@ -1,11 +1,21 @@
-if(type==='d')import('./scroll-menu.js?v=571f93677469')
-if(type==='d') setupNavigation()
+if(document.querySelector('header .inner-nav')||document.body.classList.contains('d')){
+ import('./scroll-menu.js?v=d390b58b0c5a')
+ setupNavigation()
+}
 function setupNavigation(){
  const {categories,nav}=window.filMenu
  const lamps=categories[1]
  lamps.links=lamps.links.filter(x=>window.menuPhotos[x.url])
  lamps.links.push({group:'GU10',title:'Точечные GU10',url:lamps.url+'?form=form-gu10'})
- const header=$('header'),menu=$('#menu'),cart=$('header a[href="/filwerk/korzina/"]'),panel=$('aside')
+ const header=document.querySelector('body > header')
+ const inner=!!header.querySelector('.inner-nav')
+ const panel=inner?document.createElement('aside'):header.querySelector('aside')
+ const menu=header.querySelector('#menu')
+ const $=s=>panel.querySelector(s)
+ const all=s=>[...document.querySelectorAll(s)]
+ header.classList.add('catalog-host')
+ panel.hidden=true
+ menu.setAttribute('aria-expanded','false')
  const mobile=matchMedia('(max-width: 1050px)')
  const link=({url,title})=>'<a href="'+url+'">'+title+'</a>'
  const partner=nav.find(x=>x.links.length)
@@ -14,20 +24,20 @@ function setupNavigation(){
  const calculator='<a class="calculate" href="/filwerk/podbor/">Рассчитать комплект '+arrow+'</a>'
  const viewAll='<a class="view-all" href="/filwerk/katalog/">Весь каталог '+arrow+'</a>'
  const navHTML=nav.map(x=>x.url?link(x):'<button class="partners" aria-expanded="false">'+x.title+'<svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></button>').join('')
- $('nav').innerHTML=navHTML
- header.insertAdjacentHTML('beforeend','<button id="burger" aria-label="Меню сайта" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>')
+ if(!inner)header.querySelector('nav').innerHTML=navHTML
+ if(!inner)header.insertAdjacentHTML('beforeend','<button id="burger" aria-label="Меню сайта" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>')
  header.append(panel)
  panel.addEventListener("click",e=>{if(e.target.closest(".calculate"))close()})
  header.insertAdjacentHTML('afterend','<div class="veil" hidden></div>')
- const burger=$('#burger'),partners=$('nav .partners'),veil=$('.veil')
+ const burger=header.querySelector('#burger,.nav-toggle'),partners=header.querySelector('nav .partners'),veil=header.nextElementSibling
+ burger.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>'
  panel.id='navigation-panel'
  menu.setAttribute('aria-controls',panel.id)
- burger.setAttribute('aria-controls',panel.id)
- partners.setAttribute('aria-controls',panel.id)
- cart.className='bag'
+ if(!inner)burger.setAttribute('aria-controls',panel.id)
+ if(!inner)partners.setAttribute('aria-controls',panel.id)
+
  const compact=()=>header.classList.toggle('compact',scrollY>45)
- addEventListener('scroll',compact,{passive:true})
- compact()
+ if(!inner){addEventListener('scroll',compact,{passive:true});compact()}
  let current=null,category=1
  function close(restore=false){
   if(!current)return
@@ -98,14 +108,22 @@ function setupNavigation(){
    panel.innerHTML=partner.links.map(link).join('')
   }else{
    panel.innerHTML=navHTML
-   const sub=$('aside .partners')
+   const sub=$('.partners')
    sub.insertAdjacentHTML('afterend','<div class="collab" hidden>'+partner.links.map(link).join('')+'</div>')
    sub.onclick=()=>{const el=$('.collab');el.hidden=!el.hidden;sub.setAttribute('aria-expanded',!el.hidden)}
   }
   if($('.dismiss'))$('.dismiss').onclick=()=>close(true)
   if(trigger.matches(':focus-visible'))panel.querySelector('button,a').focus({preventScroll:true})
  }
- for(const el of [menu,burger,partners])el.onclick=()=>open(el)
+ menu.onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey)return
+  event.preventDefault()
+  open(menu)
+ }
+ for(const el of [burger,partners]){
+  if(inner)el.addEventListener('click',()=>close())
+  else el.onclick=()=>open(el)
+ }
  veil.onclick=()=>close(true)
  document.addEventListener('keydown',e=>{
   if(!current)return

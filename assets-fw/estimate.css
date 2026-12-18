@@ -6,17 +6,17 @@
 #primer h2{max-width:27em}
 #primer p{margin:0;color:var(--muted);max-width:26em;font-size:inherit;line-height:1.45;opacity:1}
 .estimate-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
-.showroom{isolation:isolate;overflow:hidden;border-radius:var(--r);position:relative;background:#efefeb;color:#191917;touch-action:pan-y pinch-zoom}
+.showroom{isolation:isolate;overflow:hidden;border-radius:var(--r);position:relative;background:#eae6df;color:#1a1a1a;touch-action:pan-y pinch-zoom}
 .products05{position:absolute;inset:0;mix-blend-mode:multiply}
 .products05 img{object-fit:contain;inset:5% 10% 18%;width:80%;height:77%;transition:opacity .45s,transform .7s;transform:translateY(12px)}
 .products05 img:first-child{inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
 .products05 img.shown{opacity:1;transform:none}
 .gallery-info{position:absolute;bottom:1.6vw;left:2vw;right:2vw;gap:9px;font-size:clamp(13px,1vw,18px)}
-#part-id{font-variant-numeric:tabular-nums;white-space:nowrap;color:#656562}
+#part-id{font-variant-numeric:tabular-nums;white-space:nowrap;color:#5c5c5c}
 #part-name{border-left:1px solid #2224;padding-left:1vw;margin:0 auto 0 .45vw}
 .gallery-info button svg{width:20px;height:20px;display:block;stroke-width:1.6}
 .gallery-info button{display:grid;place-items:center;padding:0;gap:0;border-radius:50%;width:46px;height:46px;flex:none;border:1px solid #2224}
-.gallery-info button:hover{background:#191917;color:white}
+.gallery-info button:hover{background:#1a1a1a;color:white}
 .quote{padding:1vw 0}
 #primer h3{font-size:clamp(28px,2.4vw,50px);max-width:16em;letter-spacing:-.042em}
 .breakdown{margin:2vw 0;border-top:1px solid var(--hair)}

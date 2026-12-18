@@ -16,8 +16,8 @@
 .rev-card{flex:0 0 32.32%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:start;gap:10px}
 .rev-card__photo{position:relative;width:100%;aspect-ratio:1.15;overflow:hidden;border-radius:22px;margin-bottom:10px;background:var(--tile)}
 :is(#home-end,#reviews) .rev-card img{opacity:1;transform:none;object-position:center}
-.rev-card__stars{color:#ae7228;letter-spacing:.14em}
-.on .rev-card__stars{color:#ffcf90}
+.rev-card__stars{color:#c0392b;letter-spacing:.14em}
+.on .rev-card__stars{color:#ef9389}
 .rev-card__name{font-size:1.22em;font-weight:450}
 .rev-card__src{margin-top:auto;padding-top:8px;font-size:.94em}
 
@@ -87,8 +87,8 @@
 #kontakty:before,#kontakty:after{content:'';position:absolute;z-index:-1;transition:opacity 1s,box-shadow .8s,background-color .8s}
 #kontakty:before{inset:0;background:radial-gradient(ellipse 52% 95% at 50% 0%,color-mix(in srgb,var(--beam) 51%,transparent),transparent 90%);opacity:0}
 .on #kontakty.lit:before{opacity:1}
-#kontakty:after{top:var(--rail-top);left:28%;width:44%;height:4px;background:#96958e;border-radius:4px;box-shadow:0 -6px 0 3px #161614,0 6px 14px #0002}
-.on #kontakty.lit:after{background:#fff;box-shadow:0 -6px 0 3px #161614,0 1px 9px var(--beam),0 6px 28px 7px var(--beam)}
+#kontakty:after{top:var(--rail-top);left:28%;width:44%;height:4px;background:#96958e;border-radius:4px;box-shadow:0 -6px 0 3px #1a1a1a,0 6px 14px #0002}
+.on #kontakty.lit:after{background:#fff;box-shadow:0 -6px 0 3px #1a1a1a,0 1px 9px var(--beam),0 6px 28px 7px var(--beam)}
 #home-end .contact-intro h2{margin:auto;font-size:clamp(36px,5.25vw,114px)}
 #home-end .contact-intro p{max-width:31em;font-size:clamp(16px,1.26vw,26px);margin:1em auto 2em;text-wrap:balance;color:inherit;opacity:.85}
 .contact-actions,.contacts__card,.contacts__btn{display:flex;align-items:center;justify-content:center;gap:12px}
@@ -100,8 +100,8 @@
 .contacts .contacts__card{flex-direction:column;gap:7px;position:relative;padding:4px}
 .contacts .contacts__card+.contacts__card{border-left:var(--line)}
 #kontakty svg{display:block;width:22px;height:22px}
-#kontakty .contacts svg{color:var(--ray,#876032);width:28px;height:28px;margin-bottom:10px}
-.on #home-end #kontakty .contacts svg{color:var(--beam)}
+#kontakty .contacts svg{color:var(--ray,#c0392b);width:28px;height:28px;margin-bottom:10px}
+.on #home-end #kontakty .contacts svg{color:var(--ink)}
 .contacts .contacts__head{font:350 clamp(19px,1.6vw,34px)/1.2 OnestVariable,O;letter-spacing:-.04em}
 .contacts__val{font-size:clamp(13px,1.04vw,21px);opacity:.74}
 #home-end .contacts a:hover{text-decoration:none}
@@ -248,7 +248,6 @@ body,body :where(*):not(svg,svg *,.brand,.brand *,.logo__text,.last-scene strong
  body.on>header:has(#menu) #lamp i:before{transform:translateX(15px)}
  body>header:has(#menu) :is(.nav-toggle,#burger,[aria-label^="Корзина"]){display:flex;align-items:center;justify-content:center;min-width:30px;width:30px;height:44px;padding:0;position:relative}
  body>header:has(#menu) :is(.nav-toggle,#burger) svg{width:24px;height:24px;transform:none}
- body>header:has(#menu) .nav-toggle[aria-expanded=true] path{d:path("M5 5L19 19M5 19L19 5")}
  body>header:has(#menu) [aria-label^="Корзина"] svg{width:21px;height:21px}
  body>header:has(#menu) :is(.inner-nav.expanded,.links-panel){
   position:absolute;display:block;top:100%;left:2.6vw;right:auto;width:94.8vw;
@@ -372,4 +371,17 @@ body .cart{column-gap:var(--content-gap)}
 }
 @media(min-width:1280px){
  body>header:has(#menu),body>header:has(#menu) nav{gap:var(--s3)}
+}
+
+/* Mobile home sections share a 90px interval, split across their edges. */
+@media(max-width:760px){
+ body.d{--section-edge:45px}
+ body.d main{margin-bottom:var(--section-edge)}
+ body.d :is(#podbor,#preimushchestva,#primer,#kategorii,#pochemu,#kak-oformit),
+ body.d #home-end :is(#o-kompanii,#otzyvy,#faq,#zayavka,#kontakty){
+  padding-block:var(--section-edge)
+ }
+ body.d #home-end #kontakty{--rail-top:18px}
+ body.d #home-end #podval{padding-top:var(--section-edge)}
+ body.d #kak-oformit .order-head{padding-top:0}
 }

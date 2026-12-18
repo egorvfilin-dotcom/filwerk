@@ -1,20 +1,20 @@
 @font-face{font-family:OnestVariable;src:url(Onest-variable.ttf);font-weight:100 900}
 .pick-note{margin-top:4vw;padding:clamp(28px,4vw,82px);display:flex;align-items:center;justify-content:space-between;gap:22px;border-radius:var(--radius);background:linear-gradient(90deg,#100f0ce8,#100f0c44),var(--plan) center 44%/cover;color:#fff}
 .pick-note p{font:350 clamp(24px,2.7vw,66px)/1.08 Onest;letter-spacing:-.045em;max-width:21em;margin:0;text-wrap:balance}
-.pick-note a{background:#fff;color:#191917;padding:1.2em 1.6em;border-radius:40px;flex:none}
+.pick-note a{background:#fff;color:#1a1a1a;padding:1.2em 1.6em;border-radius:40px;flex:none}
 .pick-note a:after{content:'↗\FE0E';font-variant-emoji:text;font-size:1.25em}
-.pick-note a:hover{background:#ffe5bd}
+.pick-note a:hover{background:#f4f1ec}
 #home-end{--muted:color-mix(in srgb,var(--ink) 70%,transparent)}
 #podval{padding-bottom:0}
 #podval .last-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #podval a{text-align:left;display:inline}
 #home-end .ftr__small a{text-decoration:underline}
 body.modal-open{overflow:hidden}
-.modal{--font:Onest,sans-serif;--radius:14px;--accent:#875421;--accent-dark:#633c17;color:#191917;font:400 16px/1.4 Onest;letter-spacing:-.02em}
+.modal{--font:Onest,sans-serif;--radius:14px;--accent:#c0392b;--accent-dark:#a22f24;color:#1a1a1a;font:400 16px/1.4 Onest;letter-spacing:-.02em}
 .modal__panel{border-radius:22px}
 .modal__overlay{backdrop-filter:blur(8px)}
 .modal .modal__title{font:350 clamp(24px,2vw,40px)/1.08 Onest;letter-spacing:-.045em}
-.modal .btn--primary{background:#191917;color:white;border-radius:14px}
+.modal .btn--primary{background:#1a1a1a;color:white;border-radius:14px}
 .modal .btn--primary:hover{background:#44382e}
 .modal svg{width:auto;height:auto}
 @media(max-width:850px){

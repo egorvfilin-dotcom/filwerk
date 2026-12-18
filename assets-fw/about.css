@@ -86,8 +86,8 @@
 .about-d .intro{color:white;padding:3vw}
 .about-d h1{max-width:10em;text-wrap:balance;font-size:clamp(40px,4.2vw,86px)}
 .about-d .intro p{max-width:26em}
-.about-d .ab-nums{grid-area:1/2;grid-template-columns:1fr 1fr;align-content:space-between;align-items:start;padding:3vw 2.4vw;gap:2vw 1.4vw;border-radius:var(--edge);background:#efe8db;color:#25221e}
-.about-d:not(.on) .ab-nums{background:#292822;color:#faf8f2}
+.about-d .ab-nums{grid-area:1/2;grid-template-columns:1fr 1fr;align-content:space-between;align-items:start;padding:3vw 2.4vw;gap:2vw 1.4vw;border-radius:var(--edge);background:#eae6df;color:#1a1a1a}
+.about-d:not(.on) .ab-nums{background:#292929;color:#f4f1ec}
 .about-d .ab-nums b{font-size:clamp(30px,3vw,64px);margin-bottom:.24em;white-space:nowrap}
 .about-d .ab-nums span{display:block;max-width:11em;line-height:1.3}
 .about-d .ab-nums svg{display:block;width:clamp(26px,2.4vw,48px);height:auto;margin-bottom:1.6vw;stroke-width:1.3}

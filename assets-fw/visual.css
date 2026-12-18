@@ -1,7 +1,7 @@
 @font-face{font-family:M;src:url(Manrope.ttf)}@font-face{font-family:O;src:url(Onest.ttf)}@font-face{font-family:I;src:url(../fonts/involve-500.woff)}
 *{box-sizing:border-box}
-body{--paper:#f7f6f2;--ink:#191a18;--pad:4vw;--r:15px;margin:0;background:var(--paper);color:var(--ink);font:500 clamp(14px,1.05vw,20px) M,sans-serif;letter-spacing:-.025em;transition:background .6s,color .6s}
-.on{--paper:#191917;--ink:#fffdf7}
+body{--paper:#f4f1ec;--ink:#1a1a1a;--pad:4vw;--r:15px;margin:0;background:var(--paper);color:var(--ink);font:500 clamp(14px,1.05vw,20px) M,sans-serif;letter-spacing:-.025em;transition:background .6s,color .6s}
+.on{--paper:#1a1a1a;--ink:#f4f1ec}
 a,button{color:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:all .35s}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
 header,nav,#rooms,.links,.controls,.arrows,footer,.compare{display:flex;align-items:center}
@@ -13,7 +13,7 @@ nav{gap:2.1vw}nav a:hover,aside a:hover{opacity:.55}
 #lamp{margin-left:auto;height:44px}
 i{border-radius:50px;width:50px;padding:4px;background:#8887;display:block;transition:.5s}
 i:before{display:block;content:'';border-radius:100%;width:21px;height:21px;background:white;transition:.5s}
-.on i{background:#ffcf8899}.on i:before{transform:translateX(21px);background:#ffedc7;box-shadow:0 0 12px #ffc674}
+.on i{background:#c0392b}.on i:before{transform:translateX(21px);background:#f4f1ec;box-shadow:none}
 aside{position:absolute;top:93%;left:var(--pad);background:var(--paper);color:var(--ink);padding:22px;border-radius:18px;min-width:280px;box-shadow:0 15px 40px #1112;animation:up .35s}
 aside a{display:flex;justify-content:start;padding:9px}aside div{display:none}
 main{position:relative;display:grid;min-height:max(600px,87svh);margin:0 2vw;grid-template-columns:47% 53%}
@@ -28,7 +28,7 @@ p{font-size:clamp(15px,1.16vw,22px);line-height:1.42;max-width:28em;margin:2.1em
 .links a:first-child{background:var(--ink);color:var(--paper);border:none;gap:2.4vw}
 .links a:hover,#menu:hover{transform:translateY(-3px);box-shadow:0 6px 24px #0002}
 .links a:hover svg{transform:translate(3px,-3px)}
-figure{margin:0;isolation:isolate;position:relative;overflow:hidden;border-radius:var(--r);color:white;background:#7a6350}
+figure{margin:0;isolation:isolate;position:relative;overflow:hidden;border-radius:var(--r);color:white;background:#5c5c5c}
 #shots,#shots:after,img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 img{opacity:0;transition:opacity .8s,transform 1.25s;transform:scale(1.035);object-position:58% 50%}
 img.show{opacity:1;transform:none}
@@ -36,7 +36,7 @@ img.show{opacity:1;transform:none}
 .controls{position:absolute;bottom:2.3vw;left:2.3vw;right:2.3vw;justify-content:space-between}
 #rooms,.arrows button{padding:5px;background:#211e186b;backdrop-filter:blur(22px);border:1px solid #fff4;border-radius:50px}
 #rooms button{min-height:42px;padding:0 1.45vw;border-radius:50px}
-#rooms button[aria-pressed=true],.arrows button:hover{background:#fffffc;color:#181713}
+#rooms button[aria-pressed=true],.arrows button:hover{background:#f4f1ec;color:#1a1a1a}
 .arrows{gap:8px}.arrows button{width:51px;height:51px;font:24px Arial}
 footer{padding:40px var(--pad);gap:6vw;justify-content:center}
 footer b{display:block;font-weight:500;font-size:2em;letter-spacing:-.055em}
@@ -44,7 +44,7 @@ footer b{display:block;font-weight:500;font-size:2em;letter-spacing:-.055em}
 .compare a{padding:12px;border-radius:12px}.selected{background:var(--ink);color:var(--paper)}
 .b{font-family:I,sans-serif;--pad:4.6vw}
 .b header{position:absolute;width:100%;color:white;height:12svh;min-height:80px}
-.b #menu,.b .links a:first-child{background:white;color:#1c1b19}
+.b #menu,.b .links a:first-child{background:white;color:#1a1a1a}
 .b main{display:flex;min-height:max(690px,100svh);margin:0;color:white}
 .b figure{position:absolute;inset:0;border-radius:0 0 26px 26px}
 .b #shots:after{background:linear-gradient(#130f0a94,transparent 23%),linear-gradient(40deg,#100b07e6,transparent 73%),linear-gradient(transparent 74%,#0e0b075c)}
@@ -113,7 +113,7 @@ h1{letter-spacing:-.05em}
 .d p{font-size:clamp(14px,1.08vw,21px);margin:0 0 1.4em;opacity:.97;line-height:1.36}
 .d .links{pointer-events:auto}
 .d .links a{padding:0 1.45vw;height:clamp(48px,3.8vw,72px);font-size:clamp(14px,1.05vw,21px);white-space:nowrap;gap:1.35vw}
-.d .links a:first-child{color:#1c1b19;background:#fff}
+.d .links a:first-child{color:#1a1a1a;background:#fff}
 .d .links a+a{border-color:#fff8;background:#ffffff14;backdrop-filter:blur(10px)}
 .d .controls{left:var(--in);right:var(--in);bottom:auto;top:var(--in)}
 .d .arrows button,.d #rooms{background:#211b176e}

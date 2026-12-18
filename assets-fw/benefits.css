@@ -9,14 +9,14 @@
 .beam-intro p{margin:0;max-width:28em;font-size:clamp(15px,1.12vw,22px);line-height:1.43;color:var(--muted);opacity:1}
 .beam-stage{
  position:relative;isolation:isolate;border-radius:var(--r);overflow:hidden;
- --wall:#e6e3dd;--tone:#23231f;--sub:#565651;--spark:#282724;
+ --wall:#eae6df;--tone:#1a1a1a;--sub:#5c5c5c;--spark:#282724;
  background:radial-gradient(ellipse at 50% 7%,#fff7,transparent 65%),var(--wall);
  color:var(--tone);height:clamp(535px,40vw,800px);
  display:grid;grid-template-columns:30% 1fr 30%;grid-template-rows:1fr 1fr;
  gap:3.5vw 0;padding:4.6vw 3.8vw;transition:background-color .45s,color .45s;
 }
 .on .beam-stage{
- --wall:#21211f;--tone:#fffefa;--sub:#c0beb9;--spark:var(--lamp);
+ --wall:#232323;--tone:#f4f1ec;--sub:#cbc8c4;--spark:var(--lamp);
  background:radial-gradient(ellipse at 50% 8%,#ffffff18,transparent 63%),linear-gradient(180deg,#ffffff06,#0002),var(--wall)
 }
 .beam-stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}

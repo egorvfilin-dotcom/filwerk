@@ -1,5 +1,5 @@
-.d #kak-oformit{--ray:#93642c;display:block;position:relative;pointer-events:auto;height:calc(550svh - 66px);padding:0;scroll-margin-top:66px;font:400 clamp(15px,1.14vw,23px)/1.44 OnestVariable,O,sans-serif}
-.on.d #kak-oformit{--ray:var(--lamp-tone,#ffcf90)}
+.d #kak-oformit{--ray:#c0392b;display:block;position:relative;pointer-events:auto;height:calc(550svh - 66px);padding:0;scroll-margin-top:66px;font:400 clamp(15px,1.14vw,23px)/1.44 OnestVariable,O,sans-serif}
+.on.d #kak-oformit{--ray:#ef9389}
 #kak-oformit .order-head{text-align:center;padding:4svh var(--pad) 0}
 #order-title{margin:0 auto;max-width:15em;font:350 clamp(30px,min(3.55vw,6svh),80px)/1.04 OnestVariable,O;letter-spacing:-.052em;text-wrap:balance}
 #kak-oformit p{margin:1em auto 0;color:var(--muted);max-width:32em;text-wrap:pretty;letter-spacing:-.014em}

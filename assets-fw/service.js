@@ -2,7 +2,17 @@ if(type==='d'){
  $('.compare').before($('#service-template').content.cloneNode(true))
  const section=$('#pochemu'), scene=section.querySelector('.service-scene')
  // Keep the photo edge and the first card in the same position while stacking.
- new ResizeObserver(()=>section.style.setProperty('--scene-height',scene.offsetHeight+'px')).observe(scene)
+ const banner=document.createElement('div')
+ banner.className='service-banner'
+ scene.before(banner)
+ banner.append(scene)
+ const first=section.querySelector('.service-list article')
+ const sizes=new ResizeObserver(()=>{
+  section.style.setProperty('--scene-height',scene.offsetHeight+'px')
+  section.style.setProperty('--card-height',first.offsetHeight+'px')
+ })
+ sizes.observe(scene)
+ sizes.observe(first)
  let current
  function syncService(){
   section.inert=document.body.classList.contains('modal-open')||$('header').classList.contains('opened')

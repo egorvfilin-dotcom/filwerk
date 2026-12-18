@@ -1,5 +1,5 @@
-.warranty{--edge:clamp(20px,2vw,40px);--cream:#302e29;--dark:#fff9ed}
-.warranty.on{--cream:#efe8db;--dark:#25221e}
+.warranty{--edge:clamp(20px,2vw,40px);--cream:#292929;--dark:#f4f1ec}
+.warranty.on{--cream:#eae6df;--dark:#1a1a1a}
 .warranty main{font:400 clamp(15px,1.08vw,21px)/1.46 Onest;letter-spacing:-.02em}
 .warranty .crumbs{display:flex;gap:12px;margin:0 0 1.8vw}
 .warranty .crumbs span,.warranty .crumbs i:last-of-type{display:inline}
@@ -20,7 +20,7 @@
 .pick__steps li:before{content:counter(step,decimal-leading-zero);background:var(--cream);color:var(--dark);display:grid;place-items:center;flex:none;width:2.9em;height:2.9em;border-radius:50%;font-weight:450}
 .cta-row a{padding:1em 1.6em;background:var(--ink);color:var(--paper);border-radius:14px;font-weight:500}
 .cta-row a:after{content:'↗\FE0E';font-variant-emoji:text;font-size:1.25em}
-.cta-row a:hover{background:#ffdfab;color:#191917}
+.cta-row a:hover{background:#ef9389;color:#1a1a1a}
 .warranty main .note{font-size:max(14px,.9em);margin-top:2.2em;opacity:.72}
 .warranty #podval,.warranty #kontakty .contacts,.warranty #kontakty .contacts__card+.contacts__card{border:0}
 .w-a .instructions{grid-area:1/2/3/3;align-content:center}

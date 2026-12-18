@@ -24,7 +24,7 @@ dd{font-size:1.25em;letter-spacing:-.04em;margin:4px 0 0}
 .buy__price{font-size:clamp(30px,2.55vw,52px);letter-spacing:-.05em;line-height:1.1;font-weight:450;margin-top:.5em}
 .buy__stock{font-size:.94em;display:flex;align-items:baseline;gap:9px}
 .buy__stock:before{content:'';flex:none;background:#80ad7a;border-radius:50%;width:8px;height:8px}
-.buy__stock--order:before{background:#c69a62}
+.buy__stock--order:before{background:#c0392b}
 .buy__cta,.qty{display:flex;gap:12px}
 .qty,.buy__cta .btn{border-radius:15px;height:clamp(54px,4.2vw,80px);align-items:center}
 .qty{border:1px solid var(--line);gap:0}
@@ -33,7 +33,7 @@ dd{font-size:1.25em;letter-spacing:-.04em;margin:4px 0 0}
 .qty__input::-webkit-inner-spin-button,.qty__input::-webkit-outer-spin-button{appearance:none}
 .buy__cta .btn{background:var(--ink);color:var(--paper);flex:1;font-weight:500;gap:16px}
 .buy__cta .btn:after{content:'↗\FE0E';font-variant-emoji:text;font-size:1.35em}
-.buy__cta .btn:hover,.btn.is-added{background:#ffdfa9;color:#191917}
+.buy__cta .btn:hover,.btn.is-added{background:#eae6df;color:#1a1a1a}
 .buy__ghost-link{text-decoration:underline;text-underline-offset:4px;font-size:.94em;justify-self:start}
 .a .buy__gallery{flex-direction:column;gap:clamp(14px,1.4vw,25px)}
 .a .buy__main{aspect-ratio:1.32;object-position:center;background:white}
@@ -45,7 +45,7 @@ dd{font-size:1.25em;letter-spacing:-.04em;margin:4px 0 0}
 .photo-arrow{width:clamp(44px,3.55vw,64px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;flex:none}
 .photo-arrow:hover{color:var(--paper);background:var(--ink)}
 .photo-arrow svg{width:22px;height:22px}
-.b .buy{background:#e5e5e5;color:#191917;--ink:#191917;--paper:#fff;--line:#19191740;border-radius:var(--edge);overflow:hidden;grid-template-columns:47% 53%;position:relative}
+.b .buy{background:#eae6df;color:#1a1a1a;--ink:#1a1a1a;--paper:#fff;--line:#1a1a1a40;border-radius:var(--edge);overflow:hidden;grid-template-columns:47% 53%;position:relative}
 .b .buy__panel{grid-row:1;grid-column:1;padding:3vw 0 3vw 3.3vw;z-index:1}
 .b .buy__gallery{position:relative;align-self:stretch}
 .b .buy__main{position:absolute;height:100%;object-fit:cover;border-radius:0;mask-image:linear-gradient(90deg,transparent,#000 22%)}
@@ -99,8 +99,8 @@ dd{font-size:1.25em;letter-spacing:-.04em;margin:4px 0 0}
 }
 @media(max-width:380px){.crumbs{font-size:11px;gap:5px}.qty__btn{width:1.9em}.buy__cta{gap:7px}.buy__cta .btn{gap:6px}.product h1{font-size:24px}}
 .c .buy__main,.c .thumb img{object-fit:contain;object-position:center}
-.c .thumb:has(img[src$="-2.jpg"]),.c .buy__main[src$="-2.jpg"]{background:#eaeaea}
-.c .thumb:has(img[src$="-3.jpg"]),.c .buy__main[src$="-3.jpg"]{background:#e5e5e5}
+.c .thumb:has(img[src$="-2.jpg"]),.c .buy__main[src$="-2.jpg"]{background:#eae6df}
+.c .thumb:has(img[src$="-3.jpg"]),.c .buy__main[src$="-3.jpg"]{background:#eae6df}
 .b .buy__main{object-position:center 88%}
 .b .buy__thumbs{right:1.6vw;bottom:1.6vw;flex-direction:column}
 .b .thumb{width:clamp(46px,4.4vw,82px)}

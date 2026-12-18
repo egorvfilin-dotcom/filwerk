@@ -11,6 +11,12 @@ if(type==='d'){
   '<path transform="rotate('+i*2+' 500 500)" d="M500 5v'+(i%3?20:30)+'" vector-effect="non-scaling-stroke"/>'
  ).join('')
  clock.insertAdjacentHTML('afterbegin','<svg class="order-ticks" viewBox="0 0 1000 1000" aria-hidden="true">'+ticks+'</svg>')
+ function scrollRange(){
+  const style=getComputedStyle(root)
+  const before=parseFloat(style.paddingTop),after=parseFloat(style.paddingBottom)
+  return {start:root.getBoundingClientRect().top+scrollY+before-66,
+   distance:root.offsetHeight-before-after-flow.parentElement.offsetHeight}
+ }
  const compact=matchMedia('(prefers-reduced-motion: reduce),(max-height:490px)')
  // Preview only. Replace with client-confirmed durations before publishing.
  const buttons=steps.map((step,i)=>{
@@ -18,8 +24,8 @@ if(type==='d'){
   button.textContent=String(i+1).padStart(2,'0')
   button.setAttribute('aria-label',button.textContent+' '+step.querySelector('h3').textContent)
   button.onclick=()=>{
-   const start=root.getBoundingClientRect().top+scrollY-66
-   scrollTo({top:start+(root.offsetHeight-flow.parentElement.offsetHeight)*(i+.5)/steps.length,behavior:'smooth'})
+   const {start,distance}=scrollRange()
+   scrollTo({top:start+distance*(i+.5)/steps.length,behavior:'smooth'})
   }
   clock.append(button)
   return button
@@ -34,7 +40,8 @@ if(type==='d'){
   }
   const rect=root.getBoundingClientRect()
   if(rect.bottom<0||rect.top>innerHeight)return
-  const p=Math.max(0,Math.min(1,(66-rect.top)/(rect.height-flow.parentElement.offsetHeight)))
+  const {start,distance}=scrollRange()
+  const p=Math.max(0,Math.min(1,(scrollY-start)/distance))
   const position=p*steps.length
   const index=Math.min(steps.length-1,Math.floor(position))
   const radius=clock.offsetWidth/2-6

@@ -9,7 +9,7 @@ h1{max-width:none;font-size:clamp(40px,3.8vw,82px)}
 .cart{align-items:start;gap:3.2vw;grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr)}
 .cart-row{display:grid;grid-template-columns:clamp(95px,8.5vw,180px) minmax(0,1fr) auto 5.4em 32px;align-items:center;gap:1.35vw;padding:1.25vw 0;border-top:1px solid var(--line)}
 .cart-row:last-child{border-bottom:1px solid var(--line)}
-.cart-row__img{background:#f4f3ef;border-radius:16px;aspect-ratio:1.12;overflow:hidden}
+.cart-row__img{background:#f4f1ec;border-radius:16px;aspect-ratio:1.12;overflow:hidden}
 .cart-row__img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .cart-row__name{display:block;font-size:1.13em;line-height:1.22;letter-spacing:-.03em;text-wrap:pretty}
 .cart-row__name:hover,.cart__link:hover{text-decoration:underline;text-underline-offset:4px}
@@ -27,7 +27,7 @@ h1{max-width:none;font-size:clamp(40px,3.8vw,82px)}
 .cart__sum b{font-size:clamp(36px,3.3vw,75px);font-weight:400;letter-spacing:-.05em;line-height:1.12}
 main .btn,dialog .btn{min-height:56px;padding:14px 1.4em;background:var(--ink);color:var(--paper);border-radius:15px;font-weight:500;text-align:center}
 main .btn--primary:after{content:'↗\FE0E';font-variant-emoji:text;font-size:1.3em}
-main .btn:hover{background:#ffdfab;color:#191917}
+main .btn:hover{background:#ef9389;color:#1a1a1a}
 .cart__btn,.cart__link{display:flex;width:100%}
 .cart__link{margin-top:20px}
 .cart__empty{padding:4vw;background:var(--tile);border-radius:var(--round)}
@@ -44,7 +44,7 @@ main .btn:hover{background:#ffdfab;color:#191917}
 .basket-b .cart-row{position:relative;grid-template-columns:1fr auto;border:1px solid var(--line);border-radius:var(--round);padding:12px;gap:16px;grid-template-rows:auto 1fr auto;align-items:start}
 .basket-b .cart-row__img,.basket-b .cart-row__info{grid-column:span 2}
 .basket-b .cart-row__img{aspect-ratio:2}
-.basket-b .cart-row__remove{position:absolute;top:20px;right:20px;width:36px;height:36px;color:#191917;background:#fffe;border-radius:50%;opacity:1}
+.basket-b .cart-row__remove{position:absolute;top:20px;right:20px;width:36px;height:36px;color:#1a1a1a;background:#fffe;border-radius:50%;opacity:1}
 .basket-b .cart-row__info,.basket-b .qty{margin-left:8px}
 .basket-b .qty{margin-bottom:8px}
 .basket-b .cart-row__sum{margin:10px 8px 0 0}

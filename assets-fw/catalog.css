@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
-body{--paper:#f7f6f2;--ink:#191a18;--pad:4vw;--r:15px;margin:0;background:var(--paper);color:var(--ink);font:500 clamp(14px,1.05vw,20px) M,sans-serif;letter-spacing:-.025em;transition:background .6s,color .6s}
-.on{--paper:#191917;--ink:#fffdf7}
+body{--paper:#f4f1ec;--ink:#1a1a1a;--pad:4vw;--r:15px;margin:0;background:var(--paper);color:var(--ink);font:500 clamp(14px,1.05vw,20px) M,sans-serif;letter-spacing:-.025em;transition:background .6s,color .6s}
+.on{--paper:#1a1a1a;--ink:#f4f1ec}
 a,button{color:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:all .35s}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
 header,nav,#rooms,.links,.controls,.arrows,footer,.compare{display:flex;align-items:center}
@@ -12,16 +12,16 @@ nav{gap:2.1vw}nav a:hover,aside a:hover{opacity:.55}
 #lamp{margin-left:auto;height:44px}
 #lamp i{border-radius:50px;width:50px;padding:4px;background:#8887;display:block;transition:.5s}
 #lamp i:before{display:block;content:'';border-radius:100%;width:21px;height:21px;background:white;transition:.5s}
-.on #lamp i{background:#ffcf8899}.on #lamp i:before{transform:translateX(21px);background:#ffedc7;box-shadow:0 0 12px #ffc674}
+.on #lamp i{background:#c0392b}.on #lamp i:before{transform:translateX(21px);background:#f4f1ec;box-shadow:none}
 @font-face{font-family:Onest;src:url(Onest-variable.ttf);font-weight:100 900}
 body{font-family:Onest,sans-serif;font-weight:450}
 [hidden]{display:none!important}
-.hero{margin:0 1.55vw;border-radius:2vw;position:relative;isolation:isolate;overflow:hidden;padding:2.45vw;color:white;background:#302a22;display:flex;flex-direction:column;align-items:start;gap:5vw}
+.hero{margin:0 1.55vw;border-radius:2vw;position:relative;isolation:isolate;overflow:hidden;padding:2.45vw;color:white;background:#292929;display:flex;flex-direction:column;align-items:start;gap:5vw}
 .hero img,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:-2;transition:opacity .55s}
 .hero:before{content:'';background:linear-gradient(90deg,#100e0cd9,transparent 85%);z-index:-1}
 h1{font:350 4.08vw/1.04 Onest;letter-spacing:-.052em;margin:0}
 .hero label{position:absolute;bottom:2.5vw;right:2.5vw;background:#18171499;padding:12px 18px;display:flex;align-items:center;gap:12px;border-radius:14px;backdrop-filter:blur(14px)}
-.hero input{accent-color:#ffdcaa;cursor:pointer}
+.hero input{accent-color:#c0392b;cursor:pointer}
 ul,li{display:contents}
 .tree{overflow:clip;overflow-clip-margin:4px;display:flex;gap:8px;flex-wrap:wrap;margin:2.3vw 4vw;padding:0}
 .tnode{padding:14px 18px;background:color-mix(in srgb,currentColor 7%,transparent);border-radius:13px;font-size:clamp(14px,1.12vw,22px)}
@@ -35,10 +35,10 @@ main i:before{display:none}
 .cat-results{margin:0 4vw 8vw}
 .prods{display:grid;grid-template-columns:repeat(4,1fr);gap:3vw 1.2vw}
 .prod{display:flex;flex-direction:column;align-items:start;justify-content:start;position:relative;font-size:clamp(16px,1.24vw,25px);line-height:1.2;font-weight:400}
-.prod__img{width:100%;aspect-ratio:1.12;background:#f2f1ed;border-radius:1.45vw;overflow:hidden;margin-bottom:6px}
+.prod__img{width:100%;aspect-ratio:1.12;background:#f4f1ec;border-radius:1.45vw;overflow:hidden;margin-bottom:6px}
 .prod img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:.5s}
 .prod:hover img{transform:scale(1.05)}
-.prod__sku{position:absolute;top:14px;left:16px;color:#625f58;font-size:12px}
+.prod__sku{position:absolute;top:14px;left:16px;color:#5c5c5c;font-size:12px}
 .prod__sku:before{content:'Арт. '}
 .prod__price{font-size:1.12em;font-weight:550;margin-top:auto}
 @media(max-width:950px){

@@ -1,9 +1,10 @@
-if(document.querySelector('header .inner-nav')||document.body.classList.contains('d')){
- import('./scroll-menu.js?v=af4e610da99f')
+if(document.querySelector('body > header') && window.filMenu){
+ import('./scroll-menu.js?v=153baa81f834')
  setupNavigation()
 }
 function setupNavigation(){
- const {categories,nav}=window.filMenu
+ const {categories}=window.filMenu
+ const nav=window.filMenu.nav.filter(x=>x.title!=='Блог')
  const lamps=categories[1]
  lamps.links=lamps.links.filter(x=>window.menuPhotos[x.url])
  lamps.links.push({group:'GU10',title:'Точечные GU10',url:lamps.url+'?form=form-gu10'})

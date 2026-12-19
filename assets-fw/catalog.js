@@ -74,7 +74,7 @@ function setupContacts(){
  }
  const foot=end.querySelector('footer')
  foot.id='podval'
- import('./footer-fit.js?v=af4e610da99f')
+ import('./footer-fit.js?v=153baa81f834')
  foot.insertAdjacentHTML('beforeend','<div class="last-scene"><strong>FILWERK</strong></div>')
 }
 setupContacts()
@@ -94,7 +94,7 @@ function render(){
  document.body.style.setProperty('--beam',['#ffbd68','#ffefcc','#b6d9ff'][slider.value])
  document.body.style.setProperty('--plan','url("/filwerk/assets-fw/'+prefix+'0.jpg")')
  lamp.setAttribute('aria-checked',on)
- lamp.setAttribute('aria-label',lamp.firstElementChild.textContent=on?'Выключить свет':'Включить свет')
+ lamp.setAttribute('aria-label',on?'Выключить свет':'Включить свет')
  slider.parentElement.hidden=!on
  slider.nextElementSibling.value=[3000,4000,6000][slider.value]+' К'
  slider.setAttribute('aria-valuetext',slider.nextElementSibling.value)

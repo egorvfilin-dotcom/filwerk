@@ -57,7 +57,7 @@ async function loadHomeEnd(){
  const foot=end.querySelector('footer')
  foot.id='podval'
  foot.insertAdjacentHTML('beforeend','<div class="last-scene"><strong>FILWERK</strong></div>')
- const {prepareReviews}=await import('./store-reviews.js?v=af4e610da99f')
+ const {prepareReviews}=await import('./store-reviews.js?v=153baa81f834')
  prepareReviews(end.querySelector('#otzyvy'))
  for(const btn of end.querySelectorAll('[data-call]'))btn.onclick=()=>$('[data-call]').click()
  const form=end.querySelector('form')
@@ -67,5 +67,5 @@ async function loadHomeEnd(){
  $('.compare').before(end)
  const target=location.hash.slice(1)
  if(target&&end.contains(document.getElementById(target)))document.getElementById(target).scrollIntoView()
- await import('/filwerk/main.js?v=af4e610da99f')
+ await import('/filwerk/main.js?v=153baa81f834')
 }

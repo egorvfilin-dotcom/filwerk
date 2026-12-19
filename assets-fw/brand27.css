@@ -18,13 +18,20 @@ body footer .logo__text {
   mask: url(filwerk.svg) center / contain no-repeat;
 }
 html body :is(.btn--primary,.form__btn,.d .links a:first-child,.jump,.contacts__btn,.q__next,.quote a,.pick-note a,.calculate,.dv__cta a,.cta-row a:first-child,.buy__cta .btn):not(:disabled):not(.is-added) {
-  background: var(--ink) !important;
-  color: var(--paper) !important;
+  background: var(--accent) !important;
+  color: #fff !important;
   border-color: transparent;
 }
 @media (hover:hover) {
   html body :is(.btn--primary,.form__btn,.d .links a:first-child,.jump,.contacts__btn,.q__next,.quote a,.pick-note a,.calculate,.dv__cta a,.cta-row a:first-child,.buy__cta .btn):not(:disabled):not(.is-added):hover {
-    background: var(--grey) !important;
-    color: var(--ivory) !important;
+    background: #a22f24 !important;
+    color: #fff !important;
   }
+}
+/* The main hero CTA and the catalogue button follow the same accent. */
+html body#home26 #hero .hero-actions a:first-child{background:var(--accent)!important;color:#fff!important}
+html body#home26 #kategorii .range-more{background:var(--accent)!important;color:#fff!important}
+@media(hover:hover){
+  html body#home26 #hero .hero-actions a:first-child:hover{background:#a22f24!important;color:#fff!important}
+  html body#home26 #kategorii .range-more:hover{background:#a22f24!important;color:#fff!important}
 }

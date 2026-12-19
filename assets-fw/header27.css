@@ -1,0 +1,22 @@
+/* Header is the same component on every page. Rules mirror the approved home header. */
+@font-face{font-family:FW;src:url(ManropeVariable.ttf);font-weight:200 800;font-display:swap}
+body>header:has(#menu) :is(nav a,.partners,#menu,#lamp){font:300 14px FW!important}
+body>header:has(#menu) .brand{transform:none;margin-right:1.75vw}
+body>header:has(#menu) #lamp{display:block;overflow:hidden;height:44px;min-width:0;perspective:220px}
+body>header:has(#menu) #lamp span{display:flex;align-items:center;gap:8px;height:44px;transition:transform .5s ease,opacity .38s;white-space:nowrap}
+body>header:has(#menu) #lamp span+span{transform:rotateX(-65deg);opacity:0}
+body.on>header:has(#menu) #lamp span:first-child{transform:translateY(-100%) rotateX(65deg);opacity:0}
+body.on>header:has(#menu) #lamp span+span{transform:translateY(-100%);opacity:1}
+body>header:has(#menu) #lamp svg{width:20px;height:20px}
+body>header:has(#menu) :is(nav a,.partners,.bag,#burger){min-height:44px}
+body>header:has(#menu) nav .partners svg{width:15px}
+body>header:has(#menu) #burger{display:none}
+@media(max-width:1200px){
+ body>header:has(#menu) :is(nav a,.partners,#menu,#lamp){font-size:12px!important}
+}
+@media(max-width:1050px){
+ body>header:has(#menu) #lamp{width:32px;flex-shrink:0}
+ body>header:has(#menu) #lamp span{display:flex!important;font-size:0!important;gap:0;justify-content:center}
+ body>header:has(#menu) #burger{display:flex}
+}
+@media(prefers-reduced-motion:reduce){body>header:has(#menu) #lamp span{transition:none}}

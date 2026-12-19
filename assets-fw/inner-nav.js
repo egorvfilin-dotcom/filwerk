@@ -1,4 +1,4 @@
-import('./scroll-menu.js?v=af4e610da99f');
+import('./scroll-menu.js?v=153baa81f834');
 (()=>{
  const header=document.querySelector('header'),nav=header.querySelector('.inner-nav')
  const toggle=header.querySelector('.nav-toggle'),partners=nav.querySelector('.partners'),list=nav.querySelector('.partner-list')

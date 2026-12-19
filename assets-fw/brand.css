@@ -222,31 +222,3 @@ body:not(.d)>main .crumbs{margin-top:0}
 @media(max-width:760px){
  body:not(.d)>main{padding-top:var(--s3)}
 }
-
-/* FILWERK wordmark. Keep the text as the accessible name and printing fallback. */
-@media screen and (forced-colors:none){
- body>header:has(#menu) a.brand,
- footer.ftr .logo__text,
- footer.ftr .last-scene strong{
-  -webkit-text-fill-color:transparent;
- }
- body>header:has(#menu) a.brand,
- footer.ftr .logo__text{
-  position:relative;
- }
- body>header:has(#menu) a.brand{
-  transform:none;
- }
- body>header:has(#menu) a.brand::before,
- footer.ftr .logo__text::before,
- footer.ftr .last-scene strong::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:currentColor;
-  -webkit-mask:url("filwerk-wordmark.svg") center/contain no-repeat;
-  mask:url("filwerk-wordmark.svg") center/contain no-repeat;
- }
- footer.ftr .logo__text::before{mask-position:left center}
-}

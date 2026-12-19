@@ -74,7 +74,7 @@ function setupContacts(){
  }
  const foot=end.querySelector('footer')
  foot.id='podval'
- import('./footer-fit.js?v=71a5abf6d416')
+ import('./footer-fit.js?v=af4e610da99f')
  foot.insertAdjacentHTML('beforeend','<div class="last-scene"><strong>FILWERK</strong></div>')
 }
 setupContacts()

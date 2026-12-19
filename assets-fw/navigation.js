@@ -1,5 +1,5 @@
 if(document.querySelector('header .inner-nav')||document.body.classList.contains('d')){
- import('./scroll-menu.js?v=71a5abf6d416')
+ import('./scroll-menu.js?v=af4e610da99f')
  setupNavigation()
 }
 function setupNavigation(){

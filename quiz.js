@@ -970,7 +970,7 @@
               cards(LIGHT.spoty, r.index, '', '') +
             '</div>' +
           '</div>' +
-          '<p class="q__res-note">Блок питания ' + (r.psu.size) + ' Вт, арт. ' + esc(r.psu.art) +
+          '<p class="q__res-note">Блок питания ' + (r.psu.size) + ' Вт' +
             ' · суммарная мощность светильников ' + r.watt + ' Вт, с запасом 20 % — ' + r.psu.need + ' Вт.</p>' +
           (r.psu.note ? '<p class="q__res-note">' + esc(nb(r.psu.note)) + '</p>' : '') +
         '</div>';

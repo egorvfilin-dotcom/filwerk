@@ -1,7 +1,7 @@
 if(type==="d")loadHomeEnd().then(setupEnd).catch(console.error)
 function setupEnd(){
  const end=$('#home-end')
- import('./footer-fit.js?v=71a5abf6d416')
+ import('./footer-fit.js?v=af4e610da99f')
  for(const slot of end.querySelectorAll('#o-kompanii .cert--empty')){
   slot.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 32 36"><path d="M22 31H5V3h15l7 7v9M20 3v8h7M10 15h11M10 20h6"/><circle cx="23" cy="24" r="5"/><path d="M20 28v6l3-2 3 2v-6"/></svg>')
  }
@@ -37,7 +37,21 @@ function setupEnd(){
 // Use the browser's actual line breaks. Restore the original text after the reveal.
 function revealSections(){
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- if(reduce.matches||!window.IntersectionObserver||!Element.prototype.animate)return
+ const emphasis=/^(Соберите систему освещения|Освещение, которое|Из чего складывается стоимость|Всё необходимое|Продуманный подход|От выбора освещения|Магнитное освещение|Что важно знать|Есть план пространства|Обсудим)/i
+ function tone(el){
+  const node=el.firstChild
+  if(node?.nodeType!==3)return
+  const prefix=node.data.match(emphasis)?.[0]
+  if(!prefix)return
+  const muted=document.createElement('span')
+  muted.className='intro-tone'
+  muted.append(node.splitText(prefix.length))
+  el.append(muted)
+ }
+ if(reduce.matches||!window.IntersectionObserver||!Element.prototype.animate){
+  document.querySelectorAll('h2').forEach(tone)
+  return
+ }
  function heading(el){
   const node=el.firstChild
   if(el.childNodes.length!==1||node.nodeType!==3)return
@@ -61,7 +75,7 @@ function revealSections(){
   spans.forEach((line,i)=>tasks.push(line.animate([
    {opacity:0,top:'.52em',filter:'blur(3px)'},{opacity:1,top:'0em',filter:'blur(0px)'}
   ],{duration:620,delay:95*i,easing:'cubic-bezier(.18,.75,.22,1)',fill:'backwards'}).finished))
-  Promise.allSettled(tasks).then(()=>el.replaceChildren(node))
+  Promise.allSettled(tasks).then(()=>{el.replaceChildren(node);tone(el)})
  }
  function number(el){
   const text=el.textContent,match=text.match(/[0-9]+(?:[\u00a0\u202f ]\d{3})*(?:,\d+)?/)

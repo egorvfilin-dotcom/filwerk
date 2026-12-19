@@ -57,15 +57,15 @@ async function loadHomeEnd(){
  const foot=end.querySelector('footer')
  foot.id='podval'
  foot.insertAdjacentHTML('beforeend','<div class="last-scene"><strong>FILWERK</strong></div>')
- const {prepareReviews}=await import('./store-reviews.js?v=71a5abf6d416')
+ const {prepareReviews}=await import('./store-reviews.js?v=af4e610da99f')
  prepareReviews(end.querySelector('#otzyvy'))
  for(const btn of end.querySelectorAll('[data-call]'))btn.onclick=()=>$('[data-call]').click()
  const form=end.querySelector('form')
  form.addEventListener('submit',event=>event.preventDefault())
  form.querySelector('button').insertAdjacentHTML('afterend','<p class="demo-note">Демо-форма. Для отправки проекта используйте Telegram.</p>')
- $('footer').remove()
+ $('body > footer')?.remove()
  $('.compare').before(end)
  const target=location.hash.slice(1)
  if(target&&end.contains(document.getElementById(target)))document.getElementById(target).scrollIntoView()
- await import('/filwerk/main.js?v=71a5abf6d416')
+ await import('/filwerk/main.js?v=af4e610da99f')
 }

@@ -4,6 +4,8 @@ export function prepareReviews(reviews){
   const ctrl=reviews.querySelector('.revs-ctrl')
   ctrl.classList.add('story-nav')
   ctrl.hidden=reviews.querySelectorAll('.rev-card').length<2
-  reviews.querySelector('.revs-foot').before(ctrl)
+  const foot=reviews.querySelector('.revs-foot')
+  foot.before(ctrl)
+  reviews.querySelector('.revs-head > div').append(foot)
  }
 }

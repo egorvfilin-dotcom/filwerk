@@ -29,7 +29,8 @@
   const heights=runs.map(({face,next})=>[face.offsetHeight,next.offsetHeight])
   runs.forEach(({run,face,next},i)=>{
    const [a,b]=heights[i]
-   const enabled=motion.matches && Math.min(a,b)>0 && Math.max(a,b)<=Math.min(a,b)*1.15
+   const enabled=motion.matches && Math.min(a,b)>0 && b>120
+   run.style.setProperty('--next-height',b+'px')
    run.style.setProperty('--extent',a+'px')
    run.classList.toggle('layer-run',enabled)
    face.classList.toggle('layer-face',enabled)

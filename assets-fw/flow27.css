@@ -1,0 +1,32 @@
+html body:is(#home26,body) :is(button,a,input,select,textarea,[role=button],.btn,.file,.rev-card,.contact-actions>*,.contacts,.q-host,.modal__box,.prod,.prod__photo,.layer-arrival),
+html body:is(#home26,body) :is(button,a,[role=button],.btn)::before,
+html body:is(#home26,body) :is(button,a,[role=button],.btn)::after{border-radius:0!important}
+#home26 .layer-run{--hold:min(var(--extent),var(--next-height),calc(100svh - 64px))}
+#home26 .layer-run>.layer-face:is(#hero,#kategorii,#faq){position:sticky;top:var(--stop)}
+#home26 .layer-run:has(:focus-visible)>.layer-face:is(#hero,#kategorii,#faq){position:relative;top:0}
+#home26 .layer-arrival{isolation:isolate;border-radius:0!important}
+#home26 #pochemu.layer-arrival{background-color:var(--paper)}
+#home26 #home-end #faq h2{position:static;max-width:14em}
+@media(min-width:761px){#home26 #home-end #faq .wrap{grid-template-columns:40% 56%}}
+#home26 h2 .intro-tone{color:inherit;opacity:.62;font:inherit;letter-spacing:inherit}
+body :is(#otzyvy,#reviews) .rev-card__stars{display:inline-flex;gap:.22em;letter-spacing:0!important}
+body :is(#otzyvy,#reviews) :is(.rev-card__stars,.rev-card__star){color:var(--ink)!important}
+body :is(#otzyvy,#reviews) .story-nav .revs-btn{border:0!important;background:none!important;box-shadow:none!important;color:var(--ink)!important;min-width:44px;min-height:44px}
+body :is(#otzyvy,#reviews) .story-nav .revs-btn svg{width:26px;height:20px}
+body :is(#otzyvy,#reviews) .revs-head .revs-foot{margin:16px 0 0;padding:0;width:auto;text-align:left;justify-self:start;align-self:end}
+@media(min-width:761px){
+body :is(#otzyvy,#reviews) .revs-head>div:first-child{display:grid;grid-template-columns:54% 40%;grid-template-rows:auto auto 1fr;align-items:start}
+body :is(#otzyvy,#reviews) .revs-head h2{grid-row:1/4;align-self:stretch;margin:0}
+body :is(#otzyvy,#reviews) .revs-head p{margin-block:0;align-self:start}
+body :is(#otzyvy,#reviews) .revs-head .revs-metrics{margin-top:8px}
+}
+#home26 #home-end #kontakty{position:relative;padding-top:calc(var(--rail-top) + clamp(64px,7vw,128px))}
+#home26 #home-end #kontakty::before,#home26 #home-end #kontakty::after{display:block}
+#home26 #home-end #kontakty.lit::before{opacity:1}
+#home26 #home-end #kontakty.lit::after{background:white;box-shadow:0 -6px 0 3px #1a1a1a,0 1px 9px var(--beam),0 6px 28px 7px var(--beam)}
+#home26 #hero .hero-actions a:first-child{background:#f4f1ec;color:#1a1a1a}
+#home26 #kategorii .range-more{background:var(--ink);color:var(--paper)}
+#home26 #hero .hero-actions a:first-child:hover{background:#1a1a1a;color:#f4f1ec}
+#home26 #kak-oformit{scroll-margin-top:var(--head)}
+body :is(#otzyvy,#reviews) .revs-head .revs-foot a{padding-left:0}
+#home26 .layer-run>.layer-face#faq{background:var(--paper)}

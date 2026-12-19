@@ -1,0 +1,30 @@
+/* FILWERK identity, PDF pp. 3–7. The existing filwerk.svg carries the custom R. */
+html body {
+  --action-radius: 0px;
+  --panel-radius: 0px;
+}
+body > header:has(#menu) a.brand,
+body > header a.brand,
+body footer .logo__text {
+  transform: none !important;
+  aspect-ratio: 664 / 126;
+  height: auto !important;
+  line-height: 0;
+  padding: 0;
+  overflow: hidden;
+  text-indent: -9999px;
+  background: currentColor;
+  -webkit-mask: url(filwerk.svg) center / contain no-repeat;
+  mask: url(filwerk.svg) center / contain no-repeat;
+}
+html body :is(.btn--primary,.form__btn,.d .links a:first-child,.jump,.contacts__btn,.q__next,.quote a,.pick-note a,.calculate,.dv__cta a,.cta-row a:first-child,.buy__cta .btn):not(:disabled):not(.is-added) {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border-color: transparent;
+}
+@media (hover:hover) {
+  html body :is(.btn--primary,.form__btn,.d .links a:first-child,.jump,.contacts__btn,.q__next,.quote a,.pick-note a,.calculate,.dv__cta a,.cta-row a:first-child,.buy__cta .btn):not(:disabled):not(.is-added):hover {
+    background: var(--grey) !important;
+    color: var(--ivory) !important;
+  }
+}

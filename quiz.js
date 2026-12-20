@@ -584,6 +584,7 @@
 
     function render() {
       state = 'steps';
+      el.hint.hidden = false;
       var list = plan();
       var total = list.length;
       if (step > total - 1) step = total - 1;
@@ -607,7 +608,7 @@
 
     function renderCount() {
       el.title.textContent = nb('Сколько конструкций в помещении?');
-      el.hint.textContent = nb('Конструкция — это одна линия трека: прямая, угол или замкнутый контур. В одной комнате их может быть несколько.');
+      el.hint.textContent = nb('Одна конструкция — прямая линия, угол или замкнутый контур. В комнате их может быть несколько.');
       var opts = [1, 2, 3, 4].map(function (n) {
         return { id: String(n), title: n === 1 ? 'Одна' : n + ' конструкции' };
       });
@@ -624,7 +625,7 @@
 
     function renderLight() {
       el.title.textContent = nb('Какой свет хотите?');
-      el.hint.textContent = nb('Статичный светит одной температурой, регулируемый подключается к умному дому и меняет температуру и яркость.');
+      el.hint.textContent = nb('У статичного света одна температура. У регулируемого можно менять яркость и температуру через умный дом.');
       el.body.innerHTML = optionsHtml('light', LIGHTS, room.light);
       bindOptions('light', function (v) { room.light = v; });
       el.next.disabled = !room.light;
@@ -632,7 +633,7 @@
 
     function renderInterior() {
       el.title.textContent = nb('Интерьер светлый или тёмный?');
-      el.hint.textContent = nb('Тёмному интерьеру нужно больше света: 7 Вт на квадратный метр вместо 5.');
+      el.hint.textContent = nb('Тёмному интерьеру нужно больше света.');
       el.body.innerHTML = optionsHtml('interior', INTERIORS, room.interior);
       bindOptions('interior', function (v) { room.interior = v; });
       el.next.disabled = !room.interior;
@@ -652,6 +653,17 @@
       });
       el.next.disabled = !(room.area > 0);
       setTimeout(function () { input.focus({ preventScroll: true }); }, 80);
+    }
+
+    function sideInput(value) {
+      var text = String(value).trim().replace(',', '.');
+      if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return 0;
+      var meters = Number(text);
+      return Number.isFinite(meters) ? meters : 0;
+    }
+
+    function sideLabel(value) {
+      return String(Number(value)).replace('.', ',');
     }
 
     function sidesFor(b) {
@@ -701,7 +713,7 @@
         for (var k = 0; k < n; k++) {
           sideFields += '<label class="qbuild__field"><span>Сторона ' + (SIDE_LETTERS[k] || (k + 1)) +
             ', м</span><input type="text" inputmode="decimal" data-side="' + k + '" value="' +
-            (b.sides[k] ? fmtM(b.sides[k]) : '') + '" placeholder="2,5"></label>';
+            (b.sides[k] ? sideLabel(b.sides[k]) : '') + '" placeholder="2,5 или 2.5"></label>';
         }
         sideFields += '</div>';
       }
@@ -755,7 +767,7 @@
       el.body.querySelectorAll('[data-side]').forEach(function (input) {
         input.addEventListener('input', function () {
           var idx = Number(input.getAttribute('data-side'));
-          b.sides[idx] = parseFloat(String(input.value).replace(',', '.')) || 0;
+          b.sides[idx] = sideInput(input.value);
           el.next.disabled = !buildReady(b);
           saveState();
         });
@@ -861,6 +873,7 @@
         r.watt = watt;
         r.form = FORMS.filter(function (f) { return f.id === b.form; })[0];
         r.index = i + 1;
+        r.dimensions = b.sides.slice(0, sidesFor(b)).map(sideLabel).join(' × ');
         r.addons = b.addons || {};
         r.psuType = b.psu || 'in';
         return r;
@@ -904,7 +917,7 @@
         }
       });
 
-      var total = 0, totalMeters = 0, totalJoints = 0, totalAngles = 0, totalTracks = 0;
+      var total = 0;
       var html = '';
       groups.forEach(function (r) {
         var rows = r.lines.map(function (l) {
@@ -920,8 +933,7 @@
             '<span class="q__build-joints">' + (b.joints ? b.joints + ' стык' : 'без стыков') + '</span></li>';
         }).join('');
 
-        total += r.total; totalMeters += r.meters; totalJoints += r.joints;
-        totalAngles += r.angles; totalTracks += r.t822 + r.t15 + r.t821;
+        total += r.total;
 
         var addons = r.addons || {};
 
@@ -950,7 +962,7 @@
         html += '<div class="q__res-group">' +
           '<p class="q__res-group-head">Конструкция ' + r.index +
             ' · ' + esc(r.form ? r.form.title : '') +
-            ' · ' + (r.t822 + r.t15 + r.t821) + ' треков, ' + fmtM(r.meters) + ' м</p>' +
+            ' · ' + esc(r.dimensions) + '&nbsp;м</p>' +
           '<div class="q__res">' + rows +
             '<div class="q__res-sum"><span>По конструкции</span><span></span><span>' + fmtMoney(r.total) + '&nbsp;₽</span></div>' +
           '</div>' +
@@ -991,11 +1003,8 @@
       saveState();
       setProgress('Готово', '100%');
       el.title.textContent = nb(groups.length > 1 ? 'Ваш комплект: ' + groups.length + ' конструкции' : 'Ваш комплект');
-      el.hint.textContent = nb('Треков ' + totalTracks + ' шт, общая длина ' + fmtM(totalMeters) + ' м. Стыков ' +
-        totalJoints + ', углов ' + totalAngles + '. Помещение ' + fmtM(room.area || 0) + ' м², норма ' + lamp.norm +
-        ' Вт/м²: нужно ' + lamp.needW + ' Вт, ставим ' + lamp.lamps + ' ' +
-        plural(lamp.lamps, 'светильник', 'светильника', 'светильников') + ' по ' + lamp.watt +
-        ' Вт, шаг ' + fmtM(lamp.step) + ' м.');
+      el.hint.textContent = '';
+      el.hint.hidden = true;
 
       el.body.innerHTML =
         html +
@@ -1063,6 +1072,7 @@
         builds = [newBuild()];
         answers = builds[0];
         state = 'steps';
+      el.hint.hidden = false;
         step = 0;
         el.nav.hidden = false;
         render();
@@ -1081,6 +1091,7 @@
 
     function showMail() {
       state = 'mail';
+      el.hint.hidden = false;
       setProgress('Отправка на почту', '100%');
       el.title.textContent = nb('Отправить комплект на почту');
       el.hint.textContent = nb('Пришлём тот же состав письмом, чтобы был под рукой.');
@@ -1110,6 +1121,7 @@
 
     function showContact() {
       state = 'contact';
+      el.hint.hidden = false;
       setProgress('Последний шаг', '100%');
       el.title.textContent = nb('Куда отправить расчёт?');
       el.hint.textContent = nb('Оставьте контакт: специалист проверит состав, наличие и согласует заказ.');
@@ -1172,6 +1184,7 @@
 
     function showDone() {
       state = 'done';
+      el.hint.hidden = false;
       setProgress('Заявка отправлена', '100%');
       el.title.textContent = nb('Заявка отправлена');
       el.hint.textContent = nb('Спасибо! Специалист свяжется с вами, проверит состав и согласует стоимость.');
@@ -1187,6 +1200,7 @@
       builds = [newBuild()];
       answers = builds[0];
       state = 'steps';
+      el.hint.hidden = false;
       step = 0;
       el.nav.hidden = false;
       render();

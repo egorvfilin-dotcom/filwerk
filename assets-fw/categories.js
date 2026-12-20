@@ -11,7 +11,7 @@ if(type==='d'){
  const block=document.createElement('section')
  block.id='kategorii'
  block.innerHTML=`<div class="range-head"><h2>Всё необходимое для магнитного трекового освещения</h2>
- <p>От шинопровода под ваш потолок до светильников, блоков питания и монтажных комплектующих.</p></div>
+</div>
  <div class="range-grid">${cards.map(([name,detail,url,img])=>`<a href="/filwerk/katalog/${url}"><img loading="lazy" src="/filwerk/img/${img}.jpg" alt=""><b>${arrow}</b><span>${name}<small>${detail}</small></span></a>`).join('')}</div>
  <a class="range-more" href="/filwerk/katalog/">Перейти в каталог ${arrow}</a>`
  $('.compare').before(block)

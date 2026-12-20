@@ -13,7 +13,7 @@ function estimate(){
  el.setAttribute('aria-labelledby','estimate-title')
  el.innerHTML=`
  <div class="estimate-head"><h2 id="estimate-title">Из чего складывается стоимость магнитного освещения?</h2>
- <p>Стоимость системы зависит от длины трека, количества светильников и конфигурации оборудования.</p></div>
+ <p>Цена зависит от длины трека, числа светильников и состава комплекта.</p></div>
  <div class="estimate-grid">
  <div class="showroom">
  <div class="products05">${parts.map(([slug,title])=>'<img src="/filwerk/img/p/'+slug+'-1.jpg" alt="'+title+'" loading="lazy">').join('')}</div>
@@ -23,7 +23,7 @@ function estimate(){
  <div class="quote"><h3>Пример комплектации для пространства 18 м²</h3>
  <div class="breakdown">${parts.map(([,title,qty,price],i)=>'<button><span>0'+(i+1)+'</span>'+title+'<strong>'+money(price*qty)+'</strong></button>').join('')}</div>
  <div class="quote-total"><span>Предварительная стоимость оборудования</span><strong>${money(total)}</strong></div>
- <p>Пример комплектации. Итоговый состав оборудования и стоимость согласовываются индивидуально.</p>
+ <p>Точный состав и цену согласуем с вами.</p>
  <a href="#podbor">Калькулятор комплекта <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
  </div></div>`
  $('.compare').before(el)

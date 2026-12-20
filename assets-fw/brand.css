@@ -250,3 +250,4 @@ body:not(.d)>main .crumbs{margin-top:0}
  }
  footer.ftr .logo__text::before{mask-position:left center}
 }
+html body :is(.btn,.links a,.jump,.range-more,.sec__more,.contacts__btn,.dv__cta a,.quote a,.cta-row a,.pick-note a,.q__back,.q__next,.q__acc-toggle,.calculate,.view-all,.contact-actions>.contacts__card,.cm__opt span,.fchip,.tnode,.groups button,.switches button,.model button,.picker button,.tabs button,.cta-bar a,.form__btn,.cart__btn,#menu,#rooms button,.qty__btn,.modal__close,.revs-btn){border-radius:9999px!important}

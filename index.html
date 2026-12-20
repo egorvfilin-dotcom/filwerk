@@ -8,18 +8,18 @@
 <link rel="stylesheet" href="/filwerk/assets-fw/service.css?v=71a5abf6d416">
 <link rel="stylesheet" href="/filwerk/assets-fw/order.css?v=71a5abf6d416">
 <link rel="stylesheet" href="/filwerk/assets-fw/end.css?v=71a5abf6d416">
-<link rel="stylesheet" href="/filwerk/assets-fw/readable-home.css?v=71a5abf6d416"><link rel="stylesheet" href="/filwerk/assets-fw/readable-mobile.css?v=71a5abf6d416"><link rel="stylesheet" href="/filwerk/assets-fw/layers.css?v=71a5abf6d416"><link rel="stylesheet" href="/filwerk/assets-fw/brand.css?v=ef46fe5108b5"><style>
-body.d main #shots img{object-fit:contain;object-position:center top}
+<link rel="stylesheet" href="/filwerk/assets-fw/readable-home.css?v=71a5abf6d416"><link rel="stylesheet" href="/filwerk/assets-fw/readable-mobile.css?v=71a5abf6d416"><link rel="stylesheet" href="/filwerk/assets-fw/layers.css?v=71a5abf6d416"><link rel="stylesheet" href="/filwerk/assets-fw/brand.css?v=fit37"><style>
+body.d main #shots img{object-fit:cover;object-position:center center}
 body.d main #shots{background:#1a1a1a}
-@media(min-width:821px){body.d main:has(#shots){min-height:0;aspect-ratio:1671/941}}
+@media(min-width:821px){body.d main:has(#shots){min-height:0;height:calc(100svh - 74px - var(--edge));aspect-ratio:auto}}
 @media(max-width:820px) and (orientation:portrait){
- body.d main:has(#shots){min-height:0;height:auto}
+ body.d main:has(#shots){min-height:calc(100svh - 74px - var(--edge));height:auto;justify-content:center}
  body.d main #shots img{top:68px;height:auto;max-height:none;mask-image:none}
  body.d main #shots:after{background:none}
- body.d main:has(#shots) section{padding-top:calc(56.3vw + 84px)}
+ body.d main:has(#shots) section{padding-top:calc(56.3vw + 76px);padding-bottom:16px}
  body.d main:has(#shots) .controls{top:12px}
 }
-</style><body>
+</style><link rel="stylesheet" href="/filwerk/assets-fw/about38.css?v=40"><body>
 <header>
 <a class="brand" href="/filwerk/">FILWERK</a>
 <button id="menu" aria-expanded="false"><svg viewBox="0 0 20 20"><rect x="1.8" y="1.8" width="6.4" height="6.4" rx="1.85"/><rect x="11.8" y="1.8" width="6.4" height="6.4" rx="1.85"/><rect x="1.8" y="11.8" width="6.4" height="6.4" rx="1.85"/><rect x="11.8" y="11.8" width="6.4" height="6.4" rx="1.85"/></svg>Каталог</button>
@@ -222,11 +222,9 @@ if(type==='d'){
 <template id="original-end"><section class="sec" id="o-kompanii">
   <div class="wrap about">
     <div class="about__text">
-      <h2 class="h2">FILWERK &amp; Свет вашему дому</h2>
-      <p class="about__sub">С 2021 года работаем в категории освещения.</p>
-      <p>FILWERK — зарегистрированный бренд, специализирующийся на магнитных трековых системах освещения и комплектующих.</p>
-      <p>В нашей команде работают специалисты с опытом в подборе светотехнического оборудования. Помогаем комплектовать системы с учётом особенностей пространства, технических требований и дизайнерских решений.</p>
-      <p>На маркетплейсе Ozon представлены под названием FILWERK &amp; Свет вашему дому.</p>
+      <h2 class="h2">FILWERK</h2>
+      <p class="about__sub">Магнитные трековые системы освещения и комплектующие.</p>
+      <p>Помогаем подобрать светильники и собрать систему освещения с учётом особенностей вашего пространства и дизайн-проекта.</p>
       <a class="sec__more" href="./o-kompanii">Подробнее о компании<i>→</i></a>
     </div>
     <div class="about__side">
@@ -469,5 +467,5 @@ if(type==='d'){
       <p class="ftr__small">Цены на сайте не являются публичной офертой. <a href="./politika-konfidencialnosti">Политика обработки персональных данных</a>.</p>
     </div>
   </div>
-</footer></template><script src="/filwerk/assets-fw/end-content.js?v=71a5abf6d416"></script><script src="/filwerk/assets-fw/end.js?v=71a5abf6d416"></script><script src="/filwerk/assets-fw/layers.js?v=71a5abf6d416"></script>
+</footer></template><script src="/filwerk/assets-fw/end-content.js?v=71a5abf6d416"></script><script src="/filwerk/assets-fw/end.js?v=71a5abf6d416"></script><script src="/filwerk/assets-fw/layers.js?v=fit37"></script>
 </body></html>

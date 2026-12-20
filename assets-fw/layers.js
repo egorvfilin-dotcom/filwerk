@@ -53,7 +53,6 @@
   sizes.observe(face)
   sizes.observe(next)
  }
- pair('main','#podbor')
  pair('#kategorii','#pochemu')
  function finish(){
   if(!document.querySelector('#home-end #kontakty'))return false

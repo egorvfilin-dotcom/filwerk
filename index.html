@@ -5,9 +5,13 @@
 <link rel="stylesheet" href="/filwerk/assets-fw/benefits.css?v=71a5abf6d416">
 <link rel="stylesheet" href="/filwerk/assets-fw/categories.css?v=71a5abf6d416">
 <link rel="stylesheet" href="/filwerk/assets-fw/service.css?v=71a5abf6d416">
-<link rel="stylesheet" href="/filwerk/assets-fw/order.css?v=71a5abf6d416">
+<link rel="stylesheet" href="/filwerk/assets-fw/steps.css">
 <link rel="stylesheet" href="/filwerk/assets-fw/end.css?v=71a5abf6d416">
 <link rel="stylesheet" href="/filwerk/assets-fw/readable-home.css?v=71a5abf6d416"><link rel="stylesheet" href="/filwerk/assets-fw/readable-mobile.css?v=71a5abf6d416"><link rel="stylesheet" href="/filwerk/assets-fw/layers.css?v=71a5abf6d416"><link rel="stylesheet" href="/filwerk/assets-fw/brand.css?v=fit37"><style>
+body.d>header.catalog-host{position:sticky!important;top:0;height:74px!important;margin-bottom:0!important;background:var(--paper);box-shadow:none;backdrop-filter:none}
+@media(min-width:821px){body.d main section{padding-right:var(--s2)}body.d main .intro p{margin-bottom:var(--s3)}}
+body.d #podbor .calc-side{position:static}
+@media(max-width:820px){body.d main .intro br{display:none}}
 body.d main #shots img{object-fit:cover;object-position:center center}
 body.d main #shots{background:#1a1a1a}
 @media(min-width:821px){body.d main:has(#shots){min-height:0;height:calc(100svh - 74px - var(--edge));aspect-ratio:auto}}
@@ -30,7 +34,7 @@ body.d main #shots{background:#1a1a1a}
 <main>
 <section>
 <h1></h1>
-<div class="intro"><p>Соберите комплект под ваше пространство и узнайте предварительную стоимость.</p>
+<div class="intro"><p>Соберите комплект под ваше пространство<br> и узнайте предварительную стоимость.</p>
 <div class="links"><a href="/filwerk/podbor/">Рассчитать комплект <svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="/filwerk/katalog/">В каталог</a></div></div>
 </section>
 <figure><div id="shots"></div>
@@ -184,7 +188,7 @@ if(type==='d'){
 </section>
 </template>
 <script src="/filwerk/assets-fw/benefits.js?v=71a5abf6d416"></script>
-<script src="/filwerk/assets-fw/categories.js?v=text43"></script>
+<script src="/filwerk/assets-fw/categories.js?v=text44"></script>
 <template id="service-template">
 <section id="pochemu" aria-labelledby="service-title">
  <div class="service-scene"><h2 id="service-title">Продуманный подход к комплектации вашего освещения</h2><p>Подберём оборудование под ваш проект и поможем на каждом этапе покупки.</p></div>
@@ -204,7 +208,6 @@ if(type==='d'){
  <div class="order-stage">
   <div class="order-head"><h2 id="order-title">5 шагов от выбора освещения до получения заказа</h2></div>
   <div class="order-flow">
-   <div class="order-clock" role="group" aria-label="Перейти к этапу"></div>
   <ol>
    <li><h3>Предварительная комплектация</h3><p>Выберите товары в каталоге или соберите комплект в конструкторе.</p></li>
    <li><h3>Заявка и согласование</h3><p>Пришлите список оборудования и свои контакты. Проверим совместимость и согласуем с вами комплект.</p></li>
@@ -216,7 +219,7 @@ if(type==='d'){
  </div>
 </section>
 </template>
-<script src="/filwerk/assets-fw/order.js?v=71a5abf6d416"></script>
+<script src="/filwerk/assets-fw/steps.js"></script>
 <template id="original-end"><section class="sec" id="o-kompanii">
   <div class="wrap about">
     <div class="about__text">

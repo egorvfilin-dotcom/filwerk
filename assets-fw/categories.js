@@ -10,7 +10,7 @@ if(type==='d'){
  const arrow='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5"/></svg>'
  const block=document.createElement('section')
  block.id='kategorii'
- block.innerHTML=`<div class="range-head"><h2>Всё необходимое для магнитного трекового освещения</h2>
+ block.innerHTML=`<div class="range-head"><h2>Всё необходимое<br>для магнитного трекового освещения</h2>
 </div>
  <div class="range-grid">${cards.map(([name,detail,url,img])=>`<a href="/filwerk/katalog/${url}"><img loading="lazy" src="/filwerk/img/${img}.jpg" alt=""><b>${arrow}</b><span>${name}<small>${detail}</small></span></a>`).join('')}</div>
  <a class="range-more" href="/filwerk/katalog/">Перейти в каталог ${arrow}</a>`

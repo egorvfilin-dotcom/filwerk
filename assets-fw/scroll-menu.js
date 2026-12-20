@@ -20,6 +20,14 @@ if(bar){
    return
   }
   if(!delta)return
+  if(document.body.classList.contains('d')){
+   if(delta>0){travel=0;bar.classList.add('slid-away')}
+   else{
+    travel=Math.min(0,travel+delta)
+    if(travel<=-100)reveal()
+   }
+   return
+  }
   if(Math.sign(travel)!==Math.sign(delta))travel=0
   travel+=delta
   if(travel<=-100)reveal()

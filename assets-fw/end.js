@@ -14,10 +14,10 @@ function setupEnd(){
  photo.loading='lazy'
  scene.prepend(photo)
  function sync(){
-  const prefix=on?'n':'d'
-  const src='/filwerk/assets-fw/'+prefix+'2.jpg'
+  const prefix=on?'lit':'day'
+  const src='/filwerk/assets-fw/interior-'+prefix+'1.webp'
   if(photo.getAttribute('src')!==src)photo.src=src
-  end.style.setProperty('--plan','url("/filwerk/assets-fw/'+prefix+'0.jpg")')
+  end.style.setProperty('--plan','url("/filwerk/assets-fw/reading-'+prefix+'.webp")')
   end.style.setProperty('--beam',['#ffbd68','#ffefcc','#b6d9ff'][1])
   end.inert=document.body.classList.contains('modal-open')||$('header').classList.contains('opened')
  }

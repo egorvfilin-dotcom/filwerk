@@ -84,6 +84,7 @@
 .d .compare{display:none}
 #home-end .ftr__call{text-decoration:underline;text-underline-offset:4px}
 #home-end #kontakty{isolation:isolate;text-align:center;--rail-top:clamp(48px,4.7vw,112px);padding:calc(var(--rail-top) + var(--s8)) var(--gutter) var(--section);border-radius:0 0 3.5vw 3.5vw;overflow:hidden;background:color-mix(in srgb,var(--paper),var(--ink) 3%)}
+#kontakty{--beam:#ffefcc}
 #kontakty:before,#kontakty:after{content:'';position:absolute;z-index:-1;transition:opacity 1s,box-shadow .8s,background-color .8s}
 #kontakty:before{inset:0;background:radial-gradient(ellipse 52% 95% at 50% 0%,color-mix(in srgb,var(--beam) 51%,transparent),transparent 90%);opacity:0}
 .on #kontakty.lit:before{opacity:1}

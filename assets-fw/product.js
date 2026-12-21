@@ -145,6 +145,24 @@ function setupDetails(section){
   return item
  }
  fold('Совместимость',[compat])
+ // One entry per verified document: {title, file, products: [product slugs]}.
+ const certificates=[]
+ const documents=certificates.filter(doc=>doc.products.includes(slug))
+ if(!documents.length){
+  fold('Сертификаты',['Сертификаты появятся здесь позже.'])
+ }else{
+  const panel=fold('Сертификаты',[])
+  for(const doc of documents){
+   const anchor=document.createElement('a')
+   anchor.href='/filwerk/certificates/'+encodeURIComponent(doc.file)
+   anchor.textContent=doc.title
+   anchor.target='_blank'
+   anchor.rel='noopener'
+   const row=document.createElement('div')
+   row.append(anchor)
+   panel.append(row)
+  }
+ }
  const delivery=fold('Доставка и оплата',[
   'Доставляем по России и СНГ через СДЭК в пункт выдачи или курьером до двери. От 60 000 ₽ доставка бесплатная.',
   'Оплата онлайн после согласования комплекта и стоимости. ИП и юридические лица могут оплатить заказ по счёту.'

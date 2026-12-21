@@ -567,75 +567,46 @@
     return out;
   }
 
-  // Подбор светильников по площади с учётом свободных мест после блоков и коннекторов.
-  // Цель прежняя: по возможности попасть в ±15% от нормы 5/7 Вт/м².
-  // Если это невозможно, берём максимальную мощность ниже нормы и предпочитаем больше ламп.
+  // Расстановка светильников по участкам: на каждый исходный отрезок ставим
+  // один светильник на метр, минимум один (для 1,5 м — как в segmentDefault).
+  // Если выбранная мощность не помещается после БП и коннекторов, пробуем более короткий корпус;
+  // если не помещается ни один — участок остаётся без светильника.
   function chooseLampPlan(area, interior, slotsByGroup, limits) {
-    limits = limits || {};
-    var maxWatt = limits.maxWatt || Infinity;
-    var maxLamps = limits.maxLamps || Infinity;
+    var baseWatt = (limits && limits.maxWatt) || 30;
     var norm = interior === 'dark' ? 7 : 5;
     var needW = Math.max(1, area * norm);
-    var lowW = needW * 0.85, highW = needW * 1.15;
-    var all = [];
-    slotsByGroup.forEach(function (slots, gi) {
-      (slots || []).forEach(function (slot, si) {
-        var opts = slotOptions(slot).filter(function (o) {
-          for (var k = 0; k < LAMP_WATTS.length; k++) if (o.counts[k] && LAMP_WATTS[k].watt > maxWatt) return false;
-          return true;
-        });
-        all.push({ gi: gi, si: si, slot: slot, options: opts });
-      });
-    });
-    var dp = { 0: { w: 0, lamps: 0, score: 0, picks: [] } };
-    all.forEach(function (item) {
-      var ndp = {};
-      Object.keys(dp).forEach(function (key) {
-        var st = dp[key];
-        item.options.forEach(function (opt, oi) {
-          var nw = st.w + opt.watt;
-          var nl = st.lamps + opt.count;
-          if (nl > maxLamps) return;
-          var score = st.score + opt.count * item.slot.free;
-          if (!ndp[nw] || nl > ndp[nw].lamps || (nl === ndp[nw].lamps && score > ndp[nw].score)) {
-            ndp[nw] = { w: nw, lamps: nl, score: score, picks: st.picks.concat([oi]) };
-          }
-        });
-      });
-      dp = ndp;
-    });
-    var states = Object.keys(dp).map(function (k) { return dp[k]; });
-    var good = states.filter(function (st) { return st.w >= lowW - 1e-9 && st.w <= highW + 1e-9; });
-    var chosen = null;
-    if (good.length) {
-      good.sort(function (a, b) {
-        return (b.lamps - a.lamps) || (Math.abs(a.w - needW) - Math.abs(b.w - needW)) || (a.w - b.w);
-      });
-      chosen = good[0];
-    } else {
-      var under = states.filter(function (st) { return st.w > 0 && st.w <= needW + 1e-9; });
-      if (under.length) {
-        under.sort(function (a, b) { return (b.w - a.w) || (b.lamps - a.lamps); });
-        chosen = under[0];
-      } else {
-        var positive = states.filter(function (st) { return st.w > 0; });
-        chosen = positive.length ? positive.sort(function (a, b) { return a.w - b.w; })[0] : dp[0];
-      }
-    }
-
     var countsByGroup = slotsByGroup.map(function () { return [0, 0, 0, 0]; });
     var groupWatt = slotsByGroup.map(function () { return 0; });
     var placements = slotsByGroup.map(function (slots) { return (slots || []).map(function () { return null; }); });
-    all.forEach(function (item, i) {
-      var opt = item.options[chosen.picks[i]];
-      countsByGroup[item.gi] = countsByGroup[item.gi].map(function (n, k) { return n + opt.counts[k]; });
-      groupWatt[item.gi] += opt.watt;
-      placements[item.gi][item.si] = opt;
+    var totalLamps = 0, totalW = 0;
+
+    slotsByGroup.forEach(function (slots, gi) {
+      (slots || []).forEach(function (slot, si) {
+        var wanted = segmentDefault(slot.nominal, baseWatt);
+        if (wanted < 1) wanted = 1;
+        var pick = null;
+        for (var k = wanted; k >= 1 && !pick; k--) {
+          for (var wi = LAMP_WATTS.length - 1; wi >= 0; wi--) {
+            var lm = LAMP_WATTS[wi];
+            if (lm.watt > baseWatt) continue;
+            if (segCapacity(slot.nominal, lm.watt) < k) continue;
+            if (k * lm.len * 1000 > slot.free + 1e-9) continue;
+            pick = { counts: [0, 0, 0, 0], watt: k * lm.watt, count: k };
+            pick.counts[wi] = k;
+            break;
+          }
+        }
+        if (!pick) pick = { counts: [0, 0, 0, 0], watt: 0, count: 0 };
+        placements[gi][si] = pick;
+        pick.counts.forEach(function (n, wi) { countsByGroup[gi][wi] += n; });
+        groupWatt[gi] += pick.watt;
+        totalLamps += pick.count;
+        totalW += pick.watt;
+      });
     });
-    var totalW = chosen.w;
-    var totalLamps = chosen.lamps;
+
     return {
-      norm: norm, needW: Math.round(needW), lowW: Math.round(lowW), highW: Math.round(highW),
+      norm: norm, needW: Math.round(needW), lowW: Math.round(needW * 0.85), highW: Math.round(needW * 1.15),
       totalW: totalW, diff: Math.round((totalW / needW - 1) * 100), lamps: totalLamps,
       countsByGroup: countsByGroup, groupWatt: groupWatt, placements: placements
     };

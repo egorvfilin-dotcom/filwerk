@@ -1,8 +1,8 @@
 /* FILWERK · переключатель вариантов товара.
    Статичная разметка .vsw уже в HTML (её собирает variants40-build.py) и работает
    без JS: доступные значения — ссылки на прямой URL варианта, недоступные — disabled.
-   Здесь блок сверяется с data/variants.json: наличие, подписи «под заказ»,
-   подсветка текущего, prefetch по наведению и стрелки с клавиатуры. */
+   Здесь блок сверяется с data/variants.json: подсветка текущего, prefetch по наведению
+   и стрелки с клавиатуры. Количество и наличие на сайте не показываем. */
 (function () {
   const block = document.querySelector('.vsw[data-variants]');
   if (!block) return;
@@ -14,25 +14,14 @@
     try { base = new URL('../', script.src).pathname; } catch (e) { /* оставляем /filwerk/ */ }
   }
 
-  const noteText = (v) => ((v.stock || 0) === 0 ? 'под заказ' : 'в наличии');
   const chipsOf = (row) => Array.prototype.slice.call(row.querySelectorAll('.vsw__chip'));
   const enabledChips = (row) => chipsOf(row).filter((c) => !c.classList.contains('is-disabled'));
-
-  function setNote(chip, text) {
-    let note = chip.querySelector('.vsw__note');
-    if (!note) {
-      note = document.createElement('span');
-      note.className = 'vsw__note';
-      chip.appendChild(note);
-    }
-    note.textContent = text;
-  }
 
   function sync(block, model) {
     const bySlug = {};
     model.variants.forEach((v) => { bySlug[v.slug] = v; });
 
-    // Ссылки ведут только на варианты из индекса; подпись наличия — из индекса.
+    // Ссылки ведут только на варианты из индекса.
     block.querySelectorAll('a.vsw__chip[data-slug]').forEach((a) => {
       const v = bySlug[a.dataset.slug];
       if (!v) {
@@ -47,7 +36,6 @@
         a.replaceWith(btn);
         return;
       }
-      setNote(a, noteText(v));
     });
 
     const current = bySlug[block.dataset.slug];

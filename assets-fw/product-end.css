@@ -92,3 +92,5 @@ main{padding-bottom:48px}
  #details .product-use p{margin-top:10px}
  #details.product-details article.buy__specs{padding-bottom:24px}
 }
+
+#details .product-use img[src$="interior-lit0.webp"]{object-position:center bottom}

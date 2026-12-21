@@ -697,7 +697,8 @@
     try { localStorage.removeItem(STORE_KEY); } catch (e) {}
   }
 
-  function initQuiz(root) {
+  function initQuiz(root, options) {
+    var persist = !(options && options.persist === false);
     function newBuild() {
       return { form: '', sides: [], mount: '', ceiling: '', psu: '', angles: 0, addons: {} };
     }
@@ -709,6 +710,10 @@
 
     root.classList.add('q');
     root.innerHTML =
+      '<div class="q__tools" data-q-tools hidden>' +
+        '<button class="q__tool" type="button" data-q-edit>Изменить параметры</button>' +
+        '<button class="q__tool" type="button" data-q-reset>Начать заново</button>' +
+      '</div>' +
       '<div class="q__head">' +
         '<span class="q__step" data-q-step></span>' +
         '<div class="q__bar"><i data-q-bar></i></div>' +
@@ -718,7 +723,6 @@
       '<div class="q__body" data-q-body></div>' +
       '<div class="q__nav" data-q-nav>' +
         '<button class="q__back" type="button" data-q-back>Назад</button>' +
-        '<button class="q__reset" type="button" data-q-reset>Начать заново</button>' +
         '<button class="q__next" type="button" data-q-next>Продолжить</button>' +
       '</div>';
 
@@ -731,6 +735,7 @@
       nav: root.querySelector('[data-q-nav]'),
       back: root.querySelector('[data-q-back]'),
       reset: root.querySelector('[data-q-reset]'),
+      tools: root.querySelector('[data-q-tools]'),
       next: root.querySelector('[data-q-next]')
     };
 
@@ -754,10 +759,14 @@
     var buildIndex = 0;
 
     function saveState() {
-      if (el && el.reset) el.reset.hidden = false;
+      if (!persist) return;
       try {
         localStorage.setItem(STORE_KEY, JSON.stringify({ room: room, builds: builds, step: step }));
       } catch (e) {}
+    }
+
+    function dropSaved() {
+      if (persist) clearCalc();
     }
 
     function readState() {
@@ -791,6 +800,7 @@
       saveState();
       setProgress('Шаг ' + (step + 1) + ' из ' + total, ((step + 1) / total) * 100 + '%');
       el.nav.hidden = false;
+      el.tools.hidden = step === 0;
       el.back.style.visibility = step === 0 ? 'hidden' : 'visible';
       el.next.textContent = list[step] === 'result' ? 'Показать расчёт' : 'Продолжить';
 
@@ -1028,21 +1038,22 @@
     function groupNotesHtml(r) {
       var list = [];
       if (r.geom && r.geom.device) {
-        var what = r.psuType === 'out' ? 'Вводной коннектор 420' : 'Блок питания ' + r.psu.size + ' Вт';
-        list.push(what + ' установлен с края на стороне ' + r.geom.deviceLetter + ': занимает ' +
-          Math.round(r.geom.device.len) + ' мм плюс по 15 мм с каждой стороны.');
+        var what = r.psuType === 'out' ? 'Вводной коннектор установлен' : 'Блок питания установлен';
+        list.push(what + ' с края на стороне ' + r.geom.deviceLetter + '.');
       }
       if (r.geom) {
         var over = 0;
         (r.geom.slots || []).forEach(function (x) { over = Math.max(over, x.overflow || 0); });
-        if (over > 1) list.push('На выбранном конце не хватает ' + Math.round(over) + ' мм: блок и коннектор с отступами не помещаются. Увеличьте сторону или выберите другой блок.');
+        if (over > 1) list.push('Блок питания и коннектор не помещаются на выбранном конце. Увеличьте сторону или выберите другой блок.');
       }
-      if (r.lampPlacement) {
-        if (r.lampPlacement.parts && r.lampPlacement.parts.length) {
-          list.push('Светильники расставлены по свободным местам: ' + r.lampPlacement.parts.join('; ') + '.');
-        } else if (!r.lamps) {
-          list.push('Светильники не размещены: после блока и коннекторов не осталось подходящего места.');
-        }
+      if (r.lampBySide) {
+        var sideText = r.lampBySide.map(function (counts, i) {
+          var total = counts.reduce(function (a, n) { return a + n; }, 0);
+          var bits = [];
+          counts.forEach(function (n, k) { if (n) bits.push(n + ' × ' + LAMP_WATTS[k].watt + ' Вт'); });
+          return (r.letters[i] || SIDE_LETTERS[i] || (i + 1)) + ' — ' + (total ? bits.join(' + ') : '0');
+        });
+        if (sideText.length) list.push('Светильники по сторонам: ' + sideText.join('; ') + '.');
       }
       if (r.cuts) list.push('Участки «с отрезом» режутся из целого шинопровода: остаток уйдёт в отход.');
       if (r.offerRound) list.push('Сторону 1,1 м можно округлить до 1 м — скажите об этом менеджеру.');
@@ -1152,12 +1163,15 @@
         r.lampCounts = counts;
         var placedParts = [];
         var places = plan.placements[idx] || [];
+        var bySide = (r.geom.sides || []).map(function () { return [0, 0, 0, 0]; });
         (r.geom.slots || []).forEach(function (slot, si) {
           var opt = places[si];
           if (!opt || !opt.count) return;
           placedParts.push(fmtM(slot.nominal) + ' м — ' + lampCountsText(opt.counts));
+          opt.counts.forEach(function (n, k) { bySide[slot.side][k] += n; });
         });
         r.lampPlacement = { counts: counts, parts: placedParts };
+        r.lampBySide = bySide;
         r.watt = plan.groupWatt[idx] + (r.addonWatt || 0);
         r.overload = r.watt > 300 + 1e-9;
         r.psu = pickPsu(r.watt, r.psuType);
@@ -1235,8 +1249,7 @@
               cards(LIGHT.spoty, r.index, '', '') +
             '</div>' +
           '</div>' +
-          '<p class="q__res-note">Блок питания ' + (r.psu.size) + ' Вт, арт. ' + esc(r.psu.art) +
-            ' · суммарная мощность светильников ' + r.watt + ' Вт, с запасом 20 % — ' + r.psu.need + ' Вт.</p>' +
+          '<p class="q__res-note">Блок питания ' + (r.psu.size) + ' Вт, арт. ' + esc(r.psu.art) + '.</p>' +
           (r.psu.note ? '<p class="q__res-note">' + esc(nb(r.psu.note)) + '</p>' : '') +
         '</div>';
       });
@@ -1244,22 +1257,19 @@
       var notes = [];
       var totalLampCount = totalByWatt.reduce(function (a, n) { return a + n; }, 0);
       var lampWords = lampCountsText(totalByWatt);
-      notes.push('Свет по норме ' + plan.norm + ' Вт/м²: на ' + fmtM(room.area || 0) + ' м² нужно ' +
-        plan.needW + ' Вт. ' +
-        (totalLampCount
-          ? 'Поставили ' + totalLampCount + ' ' + plural(totalLampCount, 'светильник', 'светильника', 'светильников') +
-            ' (' + lampWords + '), итого ' + plan.totalW + ' Вт.'
-          : 'Ни один светильник не помещается в свободные места.'));
-      if (!totalLampCount) {
+      if (totalLampCount) {
+        notes.push('Поставили ' + totalLampCount + ' ' + plural(totalLampCount, 'светильник', 'светильника', 'светильников') +
+          ' (' + lampWords + '), итого ' + plan.totalW + ' Вт.');
+      } else {
+        notes.push('Ни один светильник не помещается в свободные места.');
         notes.push('После блока питания и коннекторов не осталось участка под светильник. Измените стороны или выберите другой блок.');
-      } else if (plan.diff < -20) {
-        notes.push('Света меньше нормы на ' + Math.abs(plan.diff) + ' %: на такую площадь этого трека мало. ' +
-          'Добавьте линию или акцентные светильники.');
       }
-      if (plan.diff > 35) {
-        notes.push('Света больше нормы на ' + plan.diff + ' %. Можно взять светильники слабее.');
+      if (totalLampCount && plan.diff < -20) {
+        notes.push('Света меньше нормы на ' + Math.abs(plan.diff) + ' %. Добавьте линию или акцентные светильники.');
       }
-      notes.push('Учитываем длины корпусов: 420 — 80 мм, 421 — 175 мм, 422 — 295 мм, встраиваемый БП — 225 или 300 мм. У блоков, коннекторов и на стыках отступ по 15 мм; светильники в эти зоны не ставим.');
+      if (totalLampCount && plan.diff > 35) {
+        notes.push('Света больше нормы на ' + plan.diff + ' %.');
+      }
 
       saveState();
       setProgress('Готово', '100%');
@@ -1284,6 +1294,7 @@
         '</div>';
 
       el.nav.hidden = true;
+      el.tools.hidden = false;
 
       var pick = function (idx) { return ready[idx - 1]; };
 
@@ -1327,17 +1338,6 @@
       root.querySelector('[data-q-send]').addEventListener('click', showContact);
       root.querySelector('[data-q-pdf]').addEventListener('click', printResult);
       root.querySelector('[data-q-mail]').addEventListener('click', showMail);
-      root.querySelector('[data-q-edit]').addEventListener('click', function () {
-        clearCalc();
-        room = { count: 1, light: '', interior: '', area: 0 };
-        builds = [newBuild()];
-        answers = builds[0];
-        state = 'steps';
-      el.hint.hidden = false;
-        step = 0;
-        el.nav.hidden = false;
-        render();
-      });
     }
 
     function printResult() {
@@ -1455,8 +1455,8 @@
       el.nav.hidden = true;
     }
 
-    el.reset.addEventListener('click', function () {
-      clearCalc();
+    function restartQuiz() {
+      dropSaved();
       room = { count: 1, light: '', interior: '', area: 0 };
       builds = [newBuild()];
       answers = builds[0];
@@ -1465,6 +1465,22 @@
       step = 0;
       el.nav.hidden = false;
       render();
+    }
+
+    function editQuiz() {
+      state = 'steps';
+      el.hint.hidden = false;
+      step = 0;
+      el.nav.hidden = false;
+      render();
+    }
+
+    el.reset.addEventListener('click', restartQuiz);
+    root.addEventListener('click', function (e) {
+      var edit = e.target && e.target.closest ? e.target.closest('[data-q-edit]') : null;
+      if (!edit) return;
+      e.preventDefault();
+      editQuiz();
     });
 
     el.next.addEventListener('click', function () {
@@ -1479,7 +1495,7 @@
       render();
     });
 
-    var saved = readState();
+    var saved = persist ? readState() : null;
     if (saved) {
       var base = newBuild();
       room.count = Number(saved.room && saved.room.count) || 1;
@@ -1495,11 +1511,12 @@
       });
       answers = builds[0];
       step = Math.max(0, Math.min(Number(saved.step) || 0, plan().length - 1));
-      el.reset.hidden = false;
-    } else {
-      el.reset.hidden = true;
     }
     render();
+    root.__quizReset = restartQuiz;
+    if (!persist && window.addEventListener) {
+      window.addEventListener('pageshow', function (e) { if (e.persisted) restartQuiz(); });
+    }
     loadLight(function () { if (state === 'result') showResult(); });
   }
 
@@ -1567,15 +1584,19 @@
     var host = modal.querySelector('[data-quiz]');
     var built = false;
 
+    var keepState = document.body.classList.contains('picker-page');
+
     function open() {
       if (!built) {
         try {
-          initQuiz(host);
+          initQuiz(host, { persist: keepState });
           built = true;
         } catch (e) {
           host.innerHTML = '<p class="q__fallback">Калькулятор не загрузился. Напишите в ' +
             '<a href="https://t.me/svetdomu_bot" target="_blank" rel="noopener">Telegram</a>: соберём вручную.</p>';
         }
+      } else if (!keepState && host.__quizReset) {
+        host.__quizReset();
       }
       modal.classList.add('is-open');
       document.body.classList.add('modal-open');
@@ -1603,10 +1624,11 @@
 
   try { initPodborModal(); } catch (e) { if (window.console && console.error) console.error(e); }
 
+  var keepCalcState = document.body.classList.contains('picker-page');
   document.querySelectorAll('[data-quiz]').forEach(function (host) {
     if (host.hasAttribute('data-quiz-lazy')) return;
     try {
-      initQuiz(host);
+      initQuiz(host, { persist: keepCalcState });
     } catch (err) {
       host.innerHTML = '<p class="q__fallback">Калькулятор не загрузился. Напишите в ' +
         '<a href="https://t.me/svetdomu_bot" target="_blank" rel="noopener">Telegram</a>: соберём вручную.</p>';

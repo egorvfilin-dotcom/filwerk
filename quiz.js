@@ -428,7 +428,7 @@
   }
 
   // подбор мощности линейных рассеянных светильников под помещение
-  function pickLamp(area, interior, totalMeters, segments) {
+  function pickLamp(area, interior, totalMeters, segments, wantedOverride) {
     var norm = interior === 'dark' ? 7 : 5;
     var needW = Math.max(1, area * norm);
     var lowW = needW * 0.85;    // недобор до 15 %
@@ -448,7 +448,7 @@
     }
 
     // отправная точка — один светильник на погонный метр
-    var wanted = Math.max(1, Math.ceil(totalMeters));
+    var wanted = Math.max(1, Number(wantedOverride) || Math.ceil(totalMeters));
     var pick = null;
     var lamps = Math.min(wanted, Math.max(1, capDefault(LAMP_WATTS[0].watt)));
 
@@ -567,10 +567,33 @@
     return out;
   }
 
-  // Расстановка светильников по участкам: на каждый исходный отрезок ставим
-  // один светильник на метр, минимум один (для 1,5 м — как в segmentDefault).
-  // Если выбранная мощность не помещается после БП и коннекторов, пробуем более короткий корпус;
-  // если не помещается ни один — участок остаётся без светильника.
+  // Светильники распределяем по стороне равномерно: на сторону — один на метр
+  // с округлением вверх, затем делим это число между отрезками пропорционально длине.
+  // Так на стороне 3 м = 2 + 1 получается 2 + 1, а не 3 + 1.
+  function desiredBySide(slots) {
+    var bySide = {};
+    (slots || []).forEach(function (slot, si) {
+      if (!bySide[slot.side]) bySide[slot.side] = [];
+      bySide[slot.side].push({ slot: slot, si: si });
+    });
+    var desired = (slots || []).map(function () { return 0; });
+    Object.keys(bySide).forEach(function (key) {
+      var parts = bySide[key];
+      var total = parts.reduce(function (sum, x) { return sum + x.slot.nominal; }, 0);
+      if (total <= 0) return;
+      var target = Math.max(1, Math.ceil(total - 1e-9));
+      var raw = parts.map(function (x) { return target * x.slot.nominal / total; });
+      var floors = raw.map(Math.floor);
+      var left = target - floors.reduce(function (a, b) { return a + b; }, 0);
+      var order = raw.map(function (v, i) { return i; }).sort(function (i, j) {
+        return (raw[j] - floors[j] - (raw[i] - floors[i])) || (parts[j].slot.nominal - parts[i].slot.nominal);
+      });
+      for (var k = 0; k < left; k++) floors[order[k]] += 1;
+      parts.forEach(function (x, i) { desired[x.si] = floors[i]; });
+    });
+    return desired;
+  }
+
   function chooseLampPlan(area, interior, slotsByGroup, limits) {
     var baseWatt = (limits && limits.maxWatt) || 30;
     var norm = interior === 'dark' ? 7 : 5;
@@ -581,9 +604,9 @@
     var totalLamps = 0, totalW = 0;
 
     slotsByGroup.forEach(function (slots, gi) {
+      var wantedBySlot = desiredBySide(slots);
       (slots || []).forEach(function (slot, si) {
-        var wanted = segmentDefault(slot.nominal, baseWatt);
-        if (wanted < 1) wanted = 1;
+        var wanted = wantedBySlot[si];
         var pick = null;
         for (var k = wanted; k >= 1 && !pick; k--) {
           for (var wi = LAMP_WATTS.length - 1; wi >= 0; wi--) {
@@ -1066,13 +1089,11 @@
         return r;
       });
 
+      // Светильники: сначала свободные места после блоков, коннекторов и отступов.
+      // Размер встраиваемого БП зависит от суммарной мощности, поэтому согласуем его с планом света.
       var metersAll = groups.reduce(function (sum, r) { return sum + r.meters; }, 0);
       var segs = [];
       groups.forEach(function (r) { segs = segs.concat(r.segments || []); });
-      var lampBase = pickLamp(room.area || 0, room.interior || 'light', metersAll, segs);
-
-      // Светильники: сначала свободные места после блоков, коннекторов и отступов.
-      // Размер встраиваемого БП зависит от суммарной мощности, поэтому согласуем его с планом света.
       var psuSizes = groups.map(function (r) { return (r.psu && r.psu.size) || 100; });
       var slotsByGroup = [];
       var plan = null;
@@ -1084,8 +1105,15 @@
             psu: ready[idx].psu || 'in'
           }, psuSizes[idx]);
         });
+        var wantedBySides = 0;
+        slotsByGroup.forEach(function (g) {
+          var sidesLen = {};
+          (g.slots || []).forEach(function (slot) { sidesLen[slot.side] = (sidesLen[slot.side] || 0) + slot.nominal; });
+          Object.keys(sidesLen).forEach(function (key) { wantedBySides += Math.max(1, Math.ceil(sidesLen[key] - 1e-9)); });
+        });
+        var lampBase = pickLamp(room.area || 0, room.interior || 'light', metersAll, segs, wantedBySides);
         plan = chooseLampPlan(room.area || 0, room.interior || 'light',
-          slotsByGroup.map(function (g) { return g.slots; }), { maxLamps: lampBase.lamps, maxWatt: lampBase.watt });
+          slotsByGroup.map(function (g) { return g.slots; }), { maxWatt: lampBase.watt });
         var nextSizes = groups.map(function (r, idx) {
           return pickPsu(plan.groupWatt[idx] + (r.addonWatt || 0), r.psuType).size;
         });

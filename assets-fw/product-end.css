@@ -67,3 +67,28 @@ main{padding-bottom:48px}
  #reviews h2{font-size:clamp(26.35px,3.0175vw,73.1px)}
  #reviews p{font-size:clamp(13.3px,1.026vw,19.95px)}
 }
+
+#details.product-details{display:block}
+#details .product-use{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#242322;color:#f4f1ec;border-radius:var(--edge);overflow:hidden;margin-bottom:clamp(28px,3vw,54px)}
+#details .product-use>div:first-child{padding:clamp(24px,2.7vw,52px)}
+#details.product-details h2{font-size:clamp(26px,2.65vw,48px);font-weight:500;line-height:1.12}
+#details .product-use p{max-width:48ch;color:#f4f1ec;opacity:.9;line-height:1.55}
+#details .product-use img{display:block;width:100%;height:100%;min-height:0;max-height:clamp(240px,19vw,365px);object-fit:cover;align-self:stretch}
+#details .product-use .product-use__surface{background:#eae6df;align-self:stretch;display:grid;place-items:center}
+#details .product-use .product-use__item{object-fit:contain;mix-blend-mode:multiply}
+#details.product-details article.buy__specs{border:0;padding:0 0 32px}
+#details .product-info details{border-top:1px solid var(--line);padding:0}
+#details .product-info summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;padding:18px 0;font-size:clamp(19px,1.6vw,26px);font-weight:500;letter-spacing:-.04em}
+#details .product-info summary::-webkit-details-marker{display:none}
+#details .product-info summary:after{content:'+';font-size:1.25em;line-height:1;font-weight:400}
+#details .product-info details[open] summary:after{content:'−'}
+#details .product-info p{max-width:66ch;margin:0 0 14px;line-height:1.55}
+#details .product-info a{display:inline-block;text-decoration:underline;text-underline-offset:4px;margin-bottom:18px}
+@media(max-width:760px){
+ #details .product-use{grid-template-columns:1fr}
+ #details .product-use>div:first-child{padding:20px}
+ #details .product-use .product-use__surface{grid-row:1}
+ #details .product-use img{grid-row:1;height:clamp(144px,40vw,235px)}
+ #details .product-use p{margin-top:10px}
+ #details.product-details article.buy__specs{padding-bottom:24px}
+}

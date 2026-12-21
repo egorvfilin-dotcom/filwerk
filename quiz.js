@@ -81,14 +81,23 @@
     { id: 'dark', title: 'Тёмный' }
   ];
 
-  // мощность и длина линейного рассеянного светильника
+  // мощность и длина линейного рассеянного светильника (длины — из карточек МойСклада)
   var LAMP_WATTS = [
-    { watt: 10, len: 0.3 },
-    { watt: 15, len: 0.45 },
-    { watt: 20, len: 0.6 },
-    { watt: 30, len: 0.9 }
+    { watt: 10, len: 0.304 },
+    { watt: 15, len: 0.454 },
+    { watt: 20, len: 0.604 },
+    { watt: 30, len: 0.904 }
   ];
   var LAMP_PRICE = 1700;   // временно: цена как у текущего рассеянного
+
+  // Геометрия комплектующих, мм (длины корпуса из МойСклада).
+  var FIT = {
+    conn420: 310,
+    conn421: 175,
+    conn422: 295,
+    gap: 15,
+    psu: { 100: 225, 200: 225, 300: 300 }
+  };
   // минимальная длина участка, на который ставим светильник такой мощности
   var LAMP_MIN_SEG = { 10: 0.4, 15: 0.55, 20: 0.7, 30: 1.1 };
 
@@ -116,6 +125,86 @@
     if (!inTable) return 0;
     var byLen = Math.floor(len / min + 1e-9);
     return Math.max(1, Math.min(inTable, byLen));
+  }
+
+  // Раскладка одной стороны на физические участки (метры).
+  // Та же логика, что в calc(), но без стоимости: нужна для расстановки света.
+  function sidePieces(sides, shareCut) {
+    return sides.map(function (len) {
+      if (len <= 0.5 + 1e-9 && shareCut) return [len];
+      if (len <= 1 + 1e-9) return [len];
+      var calcLen = roundUp05(len);
+      var segs = decompose(calcLen);
+      var acc = 0;
+      return segs.map(function (seg, i) {
+        var rest = len - acc;
+        var cut = i === segs.length - 1 && rest < seg - 1e-9;
+        var shown = cut ? rest : seg;
+        acc += seg;
+        return shown;
+      });
+    });
+  }
+
+  // Свободные места каждого трекового участка с учётом блоков, коннекторов и отступов 15 мм.
+  // Длины: 420 — 310 мм, 421 — 175 мм, 422 — 295 мм, встраиваемый БП 100/200 — 225 мм, 300 — 300 мм.
+  function geometrySlots(a, psuSize) {
+    var form = FORMS.filter(function (f) { return f.id === a.form; })[0] || FORMS[0];
+    var sides = (a.sides || []).map(Number).filter(function (n) { return n > 0; });
+    var n = sides.length;
+    if (!n) return { slots: [], device: null, deviceSide: 0, deviceEnd: 'left' };
+    var shareCut = sides.filter(function (l) { return l <= 0.5 + 1e-9; }).length >= 2;
+    var pieces = sidePieces(sides, shareCut);
+
+    // БП и 420 ставим с края того из двух концов конструкции, где крайний участок длиннее.
+    // При равной длине — в начало конструкции (сторона 0).
+    var firstPiece = pieces[0][0];
+    var lastList = pieces[n - 1];
+    var lastPiece = lastList[lastList.length - 1];
+    var deviceFromStart = !(lastPiece > firstPiece + 1e-9);
+    var chosen = deviceFromStart ? 0 : n - 1;
+    var isOut = a.psu === 'out';
+    var device = isOut
+      ? { kind: '420', len: FIT.conn420 }
+      : { kind: 'psu', len: FIT.psu[psuSize || 100] || FIT.psu[100] };
+
+    var slots = [];
+    var half421 = FIT.conn421 / 2 + FIT.gap;
+    var half422 = FIT.conn422 / 2 + FIT.gap;
+    pieces.forEach(function (pieceList, si) {
+      var left = (si > 0 || form.rect) ? half422 : 0;
+      var right = (si < n - 1 || form.rect) ? half422 : 0;
+      if (si === chosen) {
+        if (deviceFromStart) left += device.len + 2 * FIT.gap;
+        else right += device.len + 2 * FIT.gap;
+      }
+      pieceList.forEach(function (len, pi) {
+        var leftBlock = pi === 0 ? left : half421;
+        var rightBlock = pi === pieceList.length - 1 ? right : half421;
+        var raw = len * 1000;
+        var free = raw - leftBlock - rightBlock;
+        slots.push({
+          side: si,
+          piece: pi,
+          nominal: len,
+          raw: raw,
+          leftBlock: leftBlock,
+          rightBlock: rightBlock,
+          free: Math.max(0, free),
+          overflow: Math.max(0, -free)
+        });
+      });
+    });
+
+    return {
+      slots: slots,
+      sides: sides,
+      pieces: pieces,
+      chosen: chosen,
+      device: device,
+      deviceSide: chosen,
+      deviceEnd: deviceFromStart ? 'left' : 'right'
+    };
   }
 
   var MOUNTS = [
@@ -224,9 +313,10 @@
     var shortSides = sides.filter(function (l) { return l <= 0.5 + 1e-9; });
     var shareCut = shortSides.length >= 2;
     var handledShort = 0;
+    var shortIndexes = [];
 
-    sides.forEach(function (len) {
-      if (len <= 0.5 + 1e-9 && shareCut) { handledShort += 1; return; }
+    sides.forEach(function (len, si) {
+      if (len <= 0.5 + 1e-9 && shareCut) { handledShort += 1; shortIndexes.push(si); return; }
 
       // правило 5: 1 м и короче — один участок 1 м
       if (len <= 1 + 1e-9) {
@@ -234,7 +324,7 @@
         var cutShort = len < 1 - 1e-9;
         if (cutShort) res.cuts += 1;
         res.segments.push(Math.round((cutShort ? len : 1) * 100) / 100);
-        res.build.push({ from: fmtM(len), parts: ['1' + (cutShort ? ' с отрезом до ' + fmtM(len) : '')], joints: 0 });
+        res.build.push({ from: fmtM(len), parts: ['1' + (cutShort ? ' с отрезом до ' + fmtM(len) : '')], joints: 0, sideIndex: si });
         if (len <= 0.5 + 1e-9) res.checkLights = true;
         return;
       }
@@ -263,7 +353,7 @@
       }
 
       res.joints += Math.max(0, segs.length - 1);
-      res.build.push({ from: fmtM(len), parts: parts, joints: Math.max(0, segs.length - 1) });
+      res.build.push({ from: fmtM(len), parts: parts, joints: Math.max(0, segs.length - 1), sideIndex: si });
     });
 
     if (handledShort) {
@@ -278,7 +368,8 @@
       res.build.push({
         from: handledShort + ' стороны по 0,5 м и короче',
         parts: ['0,5 м из общего распила ' + (row[0] === '821/5' ? '1,5' : (row[0] === '822' ? '2' : '1')) + ' м'],
-        joints: 0
+        joints: 0,
+        sideIndexes: shortIndexes
       });
     }
 
@@ -327,6 +418,8 @@
   window.FILWERK_CALC = calc;
   window.FILWERK_PICK = pickLamp;
   window.FILWERK_SEG = segCapacity;
+  window.FILWERK_LAYOUT = geometrySlots;
+  window.FILWERK_PLAN = chooseLampPlan;
 
   function findLight(slug) {
     var all = LIGHT.tochki.concat(LIGHT.spoty);
@@ -441,6 +534,119 @@
       byLen[key].lamps += placed[i];
     });
     return { byLen: byLen, segmentsWithLamps: placed.filter(function (n) { return n > 0; }).length };
+  }
+
+  // Сколько ламп каждой мощности физически помещается в свободный промежуток участка.
+  // Старую вместимость участка сохраняем, но дополнительно проверяем реальную длину корпуса.
+  function slotOptions(slot) {
+    var zero = { counts: [0, 0, 0, 0], watt: 0, count: 0 };
+    if (!slot || slot.free <= 0 || segCapacity(slot.nominal, 10) <= 0) return [zero];
+    var maxAny = segCapacity(slot.nominal, 10);
+    var caps = LAMP_WATTS.map(function (l) {
+      return Math.min(segCapacity(slot.nominal, l.watt), Math.floor(slot.free / (l.len * 1000) + 1e-9));
+    });
+    var out = [zero];
+    for (var c10 = 0; c10 <= caps[0]; c10++) {
+      for (var c15 = 0; c15 <= caps[1]; c15++) {
+        for (var c20 = 0; c20 <= caps[2]; c20++) {
+          for (var c30 = 0; c30 <= caps[3]; c30++) {
+            var count = c10 + c15 + c20 + c30;
+            if (!count || count > maxAny) continue;
+            var length = c10 * LAMP_WATTS[0].len + c15 * LAMP_WATTS[1].len +
+              c20 * LAMP_WATTS[2].len + c30 * LAMP_WATTS[3].len;
+            if (length * 1000 > slot.free + 1e-9) continue;
+            out.push({
+              counts: [c10, c15, c20, c30],
+              watt: c10 * 10 + c15 * 15 + c20 * 20 + c30 * 30,
+              count: count
+            });
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  // Подбор светильников по площади с учётом свободных мест после блоков и коннекторов.
+  // Цель прежняя: по возможности попасть в ±15% от нормы 5/7 Вт/м².
+  // Если это невозможно, берём максимальную мощность ниже нормы и предпочитаем больше ламп.
+  function chooseLampPlan(area, interior, slotsByGroup, limits) {
+    limits = limits || {};
+    var maxWatt = limits.maxWatt || Infinity;
+    var maxLamps = limits.maxLamps || Infinity;
+    var norm = interior === 'dark' ? 7 : 5;
+    var needW = Math.max(1, area * norm);
+    var lowW = needW * 0.85, highW = needW * 1.15;
+    var all = [];
+    slotsByGroup.forEach(function (slots, gi) {
+      (slots || []).forEach(function (slot, si) {
+        var opts = slotOptions(slot).filter(function (o) {
+          for (var k = 0; k < LAMP_WATTS.length; k++) if (o.counts[k] && LAMP_WATTS[k].watt > maxWatt) return false;
+          return true;
+        });
+        all.push({ gi: gi, si: si, slot: slot, options: opts });
+      });
+    });
+    var dp = { 0: { w: 0, lamps: 0, score: 0, picks: [] } };
+    all.forEach(function (item) {
+      var ndp = {};
+      Object.keys(dp).forEach(function (key) {
+        var st = dp[key];
+        item.options.forEach(function (opt, oi) {
+          var nw = st.w + opt.watt;
+          var nl = st.lamps + opt.count;
+          if (nl > maxLamps) return;
+          var score = st.score + opt.count * item.slot.free;
+          if (!ndp[nw] || nl > ndp[nw].lamps || (nl === ndp[nw].lamps && score > ndp[nw].score)) {
+            ndp[nw] = { w: nw, lamps: nl, score: score, picks: st.picks.concat([oi]) };
+          }
+        });
+      });
+      dp = ndp;
+    });
+    var states = Object.keys(dp).map(function (k) { return dp[k]; });
+    var good = states.filter(function (st) { return st.w >= lowW - 1e-9 && st.w <= highW + 1e-9; });
+    var chosen = null;
+    if (good.length) {
+      good.sort(function (a, b) {
+        return (b.lamps - a.lamps) || (Math.abs(a.w - needW) - Math.abs(b.w - needW)) || (a.w - b.w);
+      });
+      chosen = good[0];
+    } else {
+      var under = states.filter(function (st) { return st.w > 0 && st.w <= needW + 1e-9; });
+      if (under.length) {
+        under.sort(function (a, b) { return (b.w - a.w) || (b.lamps - a.lamps); });
+        chosen = under[0];
+      } else {
+        var positive = states.filter(function (st) { return st.w > 0; });
+        chosen = positive.length ? positive.sort(function (a, b) { return a.w - b.w; })[0] : dp[0];
+      }
+    }
+
+    var countsByGroup = slotsByGroup.map(function () { return [0, 0, 0, 0]; });
+    var groupWatt = slotsByGroup.map(function () { return 0; });
+    var placements = slotsByGroup.map(function (slots) { return (slots || []).map(function () { return null; }); });
+    all.forEach(function (item, i) {
+      var opt = item.options[chosen.picks[i]];
+      countsByGroup[item.gi] = countsByGroup[item.gi].map(function (n, k) { return n + opt.counts[k]; });
+      groupWatt[item.gi] += opt.watt;
+      placements[item.gi][item.si] = opt;
+    });
+    var totalW = chosen.w;
+    var totalLamps = chosen.lamps;
+    return {
+      norm: norm, needW: Math.round(needW), lowW: Math.round(lowW), highW: Math.round(highW),
+      totalW: totalW, diff: Math.round((totalW / needW - 1) * 100), lamps: totalLamps,
+      countsByGroup: countsByGroup, groupWatt: groupWatt, placements: placements
+    };
+  }
+
+  function lampCountsText(counts) {
+    var out = [];
+    counts.forEach(function (n, k) {
+      if (n) out.push(LAMP_WATTS[k].watt + ' Вт × ' + n);
+    });
+    return out.join(', ');
   }
 
   function lineImage(line, res) {
@@ -827,19 +1033,25 @@
 
     function groupNotesHtml(r) {
       var list = [];
+      if (r.geom && r.geom.device) {
+        var what = r.psuType === 'out' ? 'Вводной коннектор 420' : 'Блок питания ' + r.psu.size + ' Вт';
+        list.push(what + ' установлен с края на стороне ' + r.geom.deviceLetter + ': занимает ' +
+          Math.round(r.geom.device.len) + ' мм плюс по 15 мм с каждой стороны.');
+      }
+      if (r.geom) {
+        var over = 0;
+        (r.geom.slots || []).forEach(function (x) { over = Math.max(over, x.overflow || 0); });
+        if (over > 1) list.push('На выбранном конце не хватает ' + Math.round(over) + ' мм: блок и коннектор с отступами не помещаются. Увеличьте сторону или выберите другой блок.');
+      }
       if (r.lampPlacement) {
-        var byLen = r.lampPlacement.byLen;
-        var parts = Object.keys(byLen).sort(function (a, b) { return b - a; }).map(function (len) {
-          var item = byLen[len];
-          return 'на отрезках ' + fmtM(len) + ' м — по ' + Math.round(item.lamps / item.segments);
-        });
-        if (parts.length) {
-          list.push('Светильники ' + r.lampWatt + ' Вт расставлены: ' + parts.join(', ') + '.');
+        if (r.lampPlacement.parts && r.lampPlacement.parts.length) {
+          list.push('Светильники расставлены по свободным местам: ' + r.lampPlacement.parts.join('; ') + '.');
+        } else if (!r.lamps) {
+          list.push('Светильники не размещены: после блока и коннекторов не осталось подходящего места.');
         }
       }
       if (r.cuts) list.push('Участки «с отрезом» режутся из целого шинопровода: остаток уйдёт в отход.');
       if (r.offerRound) list.push('Сторону 1,1 м можно округлить до 1 м — скажите об этом менеджеру.');
-      if (r.checkLights) list.push('Проверьте, подойдут ли светильники по размеру: есть сторона 0,5 м или короче.');
       if (r.shortLine) list.push('Прямую короче 0,5 м мы не собираем как отдельную конструкцию.');
       if (r.manyShorts) list.push('Сторон по 0,5 м и короче больше четырёх: такой случай считаем вручную.');
       if (!list.length) return '';
@@ -861,7 +1073,11 @@
           psu: b.psu || 'in'
         });
         var letters = sideLetters(b);
-        r.build.forEach(function (item, k) { item.letter = letters[k] || ''; });
+        r.letters = letters;
+        r.build.forEach(function (item, k) {
+          if (item.sideIndexes) item.letter = item.sideIndexes.map(function (i) { return letters[i] || (i + 1); }).join(', ');
+          else item.letter = letters[item.sideIndex] || letters[k] || '';
+        });
         applyAddons(r, b.addons || {});
         var watt = r.addonWatt || 0;
         r.psu = pickPsu(watt, b.psu || 'in');
@@ -879,35 +1095,71 @@
         return r;
       });
 
-      // суммарная длина и минимальный участок — от них зависит мощность и размер светильника
       var metersAll = groups.reduce(function (sum, r) { return sum + r.meters; }, 0);
       var segs = [];
       groups.forEach(function (r) { segs = segs.concat(r.segments || []); });
-      var lamp = pickLamp(room.area || 0, room.interior || 'light', metersAll, segs);
-      var lightTitle = lamp.watt + ' Вт';
-      var lightTemp = room.light === 'warm' ? ', 3000 К' : (room.light === 'smart' ? ', 3000–6000 К' : ', 4000 К');
-      var lampsLeft = lamp.lamps;
+      var lampBase = pickLamp(room.area || 0, room.interior || 'light', metersAll, segs);
 
+      // Светильники: сначала свободные места после блоков, коннекторов и отступов.
+      // Размер встраиваемого БП зависит от суммарной мощности, поэтому согласуем его с планом света.
+      var psuSizes = groups.map(function (r) { return (r.psu && r.psu.size) || 100; });
+      var slotsByGroup = [];
+      var plan = null;
+      for (var pass = 0; pass < 5; pass++) {
+        slotsByGroup = groups.map(function (r, idx) {
+          return geometrySlots({
+            form: ready[idx].form,
+            sides: buildSides(ready[idx]),
+            psu: ready[idx].psu || 'in'
+          }, psuSizes[idx]);
+        });
+        plan = chooseLampPlan(room.area || 0, room.interior || 'light',
+          slotsByGroup.map(function (g) { return g.slots; }), { maxLamps: lampBase.lamps, maxWatt: lampBase.watt });
+        var nextSizes = groups.map(function (r, idx) {
+          return pickPsu(plan.groupWatt[idx] + (r.addonWatt || 0), r.psuType).size;
+        });
+        var stable = groups.every(function (r, idx) {
+          return r.psuType === 'out' || nextSizes[idx] === psuSizes[idx];
+        });
+        psuSizes = nextSizes;
+        if (stable) break;
+      }
+
+      var lightTemp = room.light === 'warm' ? ', 3000 К' : (room.light === 'smart' ? ', 3000–6000 К' : ', 4000 К');
+      var totalByWatt = [0, 0, 0, 0];
       groups.forEach(function (r, idx) {
-        var share = metersAll > 0 ? r.meters / metersAll : 1;
-        var myLamps = idx === groups.length - 1 ? lampsLeft : Math.max(1, Math.round(lamp.lamps * share));
-        lampsLeft -= myLamps;
-        if (myLamps <= 0) return;
-        var line = {
-          name: 'Светильник рассеянного света ' + lightTitle + lightTemp,
-          art: '—',
-          qty: myLamps,
-          price: LAMP_PRICE,
-          sum: myLamps * LAMP_PRICE
-        };
+        r.geom = slotsByGroup[idx];
+        r.geom.deviceLetter = r.letters[r.geom.deviceSide] || SIDE_LETTERS[r.geom.deviceSide] || String(r.geom.deviceSide + 1);
+        var counts = (plan.countsByGroup[idx] || []).slice();
+        counts.forEach(function (n, k) { totalByWatt[k] += n; });
+        var sum = 0;
         var pos = r.lines.indexOf(r.psuLine);
         if (pos < 0) pos = r.lines.length;
-        r.lines.splice(pos, 0, line);
-        r.total += line.sum;
-        r.lamps = myLamps;
-        r.lampPlacement = placeLamps(r.segments || [], myLamps, lamp.watt);
-        r.lampWatt = lamp.watt;
-        r.watt = myLamps * lamp.watt + (r.addonWatt || 0);
+        LAMP_WATTS.forEach(function (lm, k) {
+          var n = counts[k] || 0;
+          if (!n) return;
+          var line = {
+            name: 'Светильник рассеянного света ' + lm.watt + ' Вт' + lightTemp,
+            art: '—',
+            qty: n,
+            price: LAMP_PRICE,
+            sum: n * LAMP_PRICE
+          };
+          r.lines.splice(pos++, 0, line);
+          sum += line.sum;
+        });
+        r.total += sum;
+        r.lamps = counts.reduce(function (a, n) { return a + n; }, 0);
+        r.lampCounts = counts;
+        var placedParts = [];
+        var places = plan.placements[idx] || [];
+        (r.geom.slots || []).forEach(function (slot, si) {
+          var opt = places[si];
+          if (!opt || !opt.count) return;
+          placedParts.push(fmtM(slot.nominal) + ' м — ' + lampCountsText(opt.counts));
+        });
+        r.lampPlacement = { counts: counts, parts: placedParts };
+        r.watt = plan.groupWatt[idx] + (r.addonWatt || 0);
         r.overload = r.watt > 300 + 1e-9;
         r.psu = pickPsu(r.watt, r.psuType);
         if (r.psuLine) {
@@ -928,7 +1180,9 @@
             '<span>' + l.qty + '&nbsp;шт</span><span>' + fmtMoney(l.sum) + '&nbsp;₽</span></div>';
         }).join('');
         var buildHtml = r.build.map(function (b) {
-          return '<li><span class="q__build-from">Сторона ' + esc(b.letter || '') + ' · ' + esc(b.from) + ' м</span>' +
+          var numeric = /^[0-9]+(?:[.,][0-9]+)?$/.test(String(b.from));
+          var who = b.sideIndexes ? 'Стороны ' : 'Сторона ';
+          return '<li><span class="q__build-from">' + who + esc(b.letter || '') + ' · ' + esc(b.from) + (numeric ? ' м' : '') + '</span>' +
             '<span class="q__build-parts">' + b.parts.map(function (p) { return esc(nb(p)); }).join(' + ') + '</span>' +
             '<span class="q__build-joints">' + (b.joints ? b.joints + ' стык' : 'без стыков') + '</span></li>';
         }).join('');
@@ -989,16 +1243,24 @@
       });
 
       var notes = [];
-      notes.push('Свет по норме ' + lamp.norm + ' Вт/м²: на ' + fmtM(room.area || 0) + ' м² нужно ' +
-        lamp.needW + ' Вт. Поставили ' + lamp.lamps + ' ' +
-        plural(lamp.lamps, 'светильник', 'светильника', 'светильников') + ' по ' + lamp.watt + ' Вт.');
-      if (lamp.diff < -20) {
-        notes.push('Света меньше нормы на ' + Math.abs(lamp.diff) + ' %: на такую площадь этого трека мало. ' +
+      var totalLampCount = totalByWatt.reduce(function (a, n) { return a + n; }, 0);
+      var lampWords = lampCountsText(totalByWatt);
+      notes.push('Свет по норме ' + plan.norm + ' Вт/м²: на ' + fmtM(room.area || 0) + ' м² нужно ' +
+        plan.needW + ' Вт. ' +
+        (totalLampCount
+          ? 'Поставили ' + totalLampCount + ' ' + plural(totalLampCount, 'светильник', 'светильника', 'светильников') +
+            ' (' + lampWords + '), итого ' + plan.totalW + ' Вт.'
+          : 'Ни один светильник не помещается в свободные места.'));
+      if (!totalLampCount) {
+        notes.push('После блока питания и коннекторов не осталось участка под светильник. Измените стороны или выберите другой блок.');
+      } else if (plan.diff < -20) {
+        notes.push('Света меньше нормы на ' + Math.abs(plan.diff) + ' %: на такую площадь этого трека мало. ' +
           'Добавьте линию или акцентные светильники.');
       }
-      if (lamp.diff > 35) {
-        notes.push('Света больше нормы на ' + lamp.diff + ' %: слабее ' + lamp.watt + ' Вт светильников нет.');
+      if (plan.diff > 35) {
+        notes.push('Света больше нормы на ' + plan.diff + ' %. Можно взять светильники слабее.');
       }
+      notes.push('Учитываем длины корпусов: 420 — 310 мм, 421 — 175 мм, 422 — 295 мм, встраиваемый БП — 225 или 300 мм. У блоков, коннекторов и на стыках отступ по 15 мм; светильники в эти зоны не ставим.');
 
       saveState();
       setProgress('Готово', '100%');

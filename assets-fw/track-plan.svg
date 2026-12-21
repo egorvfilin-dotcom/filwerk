@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round">
+<svg id="dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round">
+<style>svg:target{stroke:#f4f1ec;--housing:#1a1a1a}</style>
 <defs>
 <linearGradient id="light" x2="0" y2="1"><stop stop-color="#c0392b" stop-opacity=".65"/><stop offset="1" stop-color="#c0392b" stop-opacity="0"/></linearGradient>
 <g id="spot">
@@ -7,7 +8,7 @@
 <path d="M-26 77L-110 490H110L26 77Z" fill="url(#light)" stroke="none"/>
 <path d="M-26 77L-110 490M26 77L110 490" stroke="#c0392b" stroke-dasharray="9 9"/>
 <ellipse cy="490" rx="110" ry="33" stroke="#c0392b"/>
-<path d="M-27 12a27 12 0 0 1 54 0v65a27 12 0 0 1-54 0Z" fill="#f4f1ec"/>
+<path d="M-27 12a27 12 0 0 1 54 0v65a27 12 0 0 1-54 0Z" fill="var(--housing,#f4f1ec)"/>
 <ellipse cy="77" rx="27" ry="12"/><ellipse cy="77" rx="21" ry="8"/>
 <path d="M-27 15a27 12 0 0 0 54 0M-20 27v45"/>
 </g></g></defs>

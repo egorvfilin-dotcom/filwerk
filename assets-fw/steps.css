@@ -42,5 +42,5 @@ html body.d #kak-oformit{display:block;position:relative;padding:0;pointer-event
 
 /* Схема трека под заголовком этапов */
 .order-stage::before{content:"";position:absolute;inset:5% auto auto -5vw;width:54vw;height:90%;background:url(track-plan.svg) center/contain no-repeat;opacity:.105;pointer-events:none}
-.on .order-stage::before{filter:invert(1);opacity:.13}
+.on .order-stage::before{background-image:url(track-plan.svg?v=2#dark);opacity:.13}
 @media(max-width:760px){.order-stage::before{width:102vw;left:-13vw;top:1%;background-position:center 25%}}

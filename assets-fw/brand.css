@@ -258,3 +258,13 @@ body:not(.d)>main .crumbs{margin-top:0}
  footer.ftr .logo__text::before{mask-position:left center}
 }
 html body :is(.btn,.links a,.jump,.range-more,.sec__more,.contacts__btn,.dv__cta a,.quote a,.cta-row a,.pick-note a,.q__back,.q__next,.q__acc-toggle,.calculate,.view-all,.contact-actions>.contacts__card,.cm__opt span,.fchip,.tnode,.groups button,.switches button,.model button,.picker button,.tabs button,.cta-bar a,.form__btn,.cart__btn,#menu,#rooms button,.qty__btn,.modal__close,.revs-btn){border-radius:9999px!important}
+
+/* Current theme inside the moving switch thumb */
+body>header #lamp i::before{
+ background-image:url("data:image/svg+xml,%3Csvg opacity=%27.78%27 xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' fill='none' stroke='%235c5c5c' stroke-width='1.15' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='2.65'/%3E%3Cpath d='M10.5 4.5v1.6M10.5 14.9v1.6M4.5 10.5h1.6M14.9 10.5h1.6M6.257 6.257l1.132 1.132M13.611 13.611l1.132 1.132M6.257 14.743l1.132-1.132M13.611 7.389l1.132-1.132'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:center;background-size:14px 14px
+}
+body:not(.on)>header #lamp i::before{background-size:100% 100%}
+body.on>header #lamp i::before{
+ background-image:url("data:image/svg+xml,%3Csvg opacity=%27.78%27 xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235c5c5c'%3E%3Cpath d='M20.9 14.3A9.3 9.3 0 0 1 9.7 3.1a9.3 9.3 0 1 0 11.2 11.2Z'/%3E%3C/svg%3E")
+}

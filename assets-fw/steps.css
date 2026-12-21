@@ -39,3 +39,8 @@ html body.d #kak-oformit{display:block;position:relative;padding:0;pointer-event
  #kak-oformit ol{transform:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
  #kak-oformit ol li:nth-child(n){width:100%;min-height:0}
 }
+
+/* Схема трека под заголовком этапов */
+.order-stage::before{content:"";position:absolute;inset:5% auto auto -5vw;width:54vw;height:90%;background:url(track-plan.svg) center/contain no-repeat;opacity:.105;pointer-events:none}
+.on .order-stage::before{filter:invert(1);opacity:.13}
+@media(max-width:760px){.order-stage::before{width:102vw;left:-13vw;top:1%;background-position:center 25%}}

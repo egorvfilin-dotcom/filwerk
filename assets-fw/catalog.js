@@ -116,7 +116,7 @@ function render(){
  const on=sessionStorage.filLight==='on'
  document.body.classList.toggle('on',on)
  const prefix=on?['','n','c'][slider.value]:'d'
- roomPhoto.src='/filwerk/assets-fw/'+prefix+'2.jpg'
+ roomPhoto.src='/filwerk/assets-fw/interior-'+(document.body.classList.contains('on')?'lit':'day')+'1.webp'
  document.body.style.setProperty('--beam',['#ffbd68','#ffefcc','#b6d9ff'][slider.value])
  document.body.style.setProperty('--plan','url("/filwerk/assets-fw/'+prefix+'0.jpg")')
  lamp.setAttribute('aria-checked',on)

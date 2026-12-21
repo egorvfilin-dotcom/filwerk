@@ -13,7 +13,7 @@ scene.loading='lazy'
 document.querySelector('.last-scene').prepend(scene)
 function setRoom(){
  const prefix=document.body.classList.contains('on')?['','n','c'][sessionStorage.filLevel||0]:'d'
- scene.src='/filwerk/assets-fw/'+prefix+'2.jpg'
+ scene.src='/filwerk/assets-fw/interior-'+(document.body.classList.contains('on')?'lit':'day')+'1.webp'
  document.body.style.setProperty('--room','url("/filwerk/assets-fw/'+prefix+'1.jpg")')
 }
 light.addEventListener('click',setRoom)

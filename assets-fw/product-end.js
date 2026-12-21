@@ -55,7 +55,7 @@ if(contactsBlock)reveal.observe(contactsBlock)
 function syncScene(){
  const level=sessionStorage.filLevel||0
  const prefix=document.body.classList.contains('on')?['','n','c'][level]:'d'
- roomPhoto.src='/filwerk/assets-fw/'+prefix+'2.jpg'
+ roomPhoto.src='/filwerk/assets-fw/interior-'+(document.body.classList.contains('on')?'lit':'day')+'1.webp'
  document.body.style.setProperty('--beam',['#ffbd68','#ffefcc','#b6d9ff'][level])
  document.body.style.setProperty('--plan','url("/filwerk/assets-fw/'+prefix+'0.jpg")')
 }

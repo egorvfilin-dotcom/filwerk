@@ -40,6 +40,13 @@ function productInfo(slug) {
   return CATALOG[slug] || null;
 }
 
+function loadHiddenSlugs() {
+  return fetch((window.__SITE_BASE || '/') + 'data/hidden-products.json?ts=' + Date.now(), { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : { slugs: [] }))
+    .then((d) => new Set(Array.isArray(d.slugs) ? d.slugs.map(String) : []))
+    .catch(() => new Set());
+}
+
 function renderCount() {
   document.querySelectorAll('[data-cart-count]').forEach((el) => {
     const n = cartCount();
@@ -169,7 +176,16 @@ document.addEventListener('click', (e) => {
   }
 });
 
-loadCatalog().then(() => {
+Promise.all([loadCatalog(), loadHiddenSlugs()]).then(([, hidden]) => {
+  const data = cartRead();
+  let changed = false;
+  hidden.forEach((slug) => {
+    if (Object.prototype.hasOwnProperty.call(data, slug)) {
+      delete data[slug];
+      changed = true;
+    }
+  });
+  if (changed) localStorage.setItem(CART_KEY, JSON.stringify(data));
   renderCount();
   renderCartPage();
   renderStrip();

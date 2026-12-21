@@ -311,11 +311,13 @@
     var sides = (a.sides || []).map(Number).filter(function (n) { return n > 0; });
     var angles = form.id === 'custom' ? Number(a.angles) || 0 : form.angles;
     var isNak = a.ceiling === 'naklad';
+    var isGkl = a.ceiling === 'gkl';
+    var isCut = isNak || isGkl;
 
     var res = {
       lines: [], build: [], notes: [], segments: [],
       t822: 0, t15: 0, t821: 0,
-      t417_2: 0, t417_1: 0,
+      t12_2: 0, t12_1: 0,
       joints: 0, angles: angles, cuts: 0, meters: 0
     };
 
@@ -330,7 +332,7 @@
 
       // правило 5: 1 м и короче — один участок 1 м
       if (len <= 1 + 1e-9) {
-        if (isNak) res.t417_1 += 1;
+        if (isCut) res.t12_1 += 1;
         else res.t821 += 1;
         var cutShort = len < 1 - 1e-9;
         if (cutShort) res.cuts += 1;
@@ -352,12 +354,12 @@
         var cut = isLast && restLen < seg - 1e-9;
         var shown = cut ? restLen : seg;
 
-        if (isNak) {
-          // Накладной: в наличии только 417/2 (2 м) и 417/1 (1 м).
-          // Участки 1,5 м и короче 2 м режем из двухметрового; 1 м и короче — из метрового.
+        if (isCut) {
+          // Накладной / ГКЛ: в наличии только двухметровый и метровый треки.
+          // Участки длиннее 1 м режем из двухметрового; 1 м и короче — из метрового.
           var stockLen = shown > 1 + 1e-9 ? 2 : 1;
-          if (stockLen === 2) res.t417_2 += 1;
-          else res.t417_1 += 1;
+          if (stockLen === 2) res.t12_2 += 1;
+          else res.t12_1 += 1;
           var stockCut = shown < stockLen - 1e-9;
           if (stockCut) res.cuts += 1;
           parts.push(fmtM(shown) + (stockCut ? ' (отрез от ' + stockLen + ' м)' : ''));
@@ -380,11 +382,11 @@
 
     if (handledShort) {
       var shortStock;
-      if (isNak) {
-        // до двух коротких сторон помещаются в 417/1, три-четыре — в 417/2
+      if (isCut) {
+        // до двух коротких сторон помещаются в метровый трек, три-четыре — в двухметровый
         shortStock = handledShort <= 2 ? 1 : 2;
-        if (shortStock === 2) res.t417_2 += 1;
-        else res.t417_1 += 1;
+        if (shortStock === 2) res.t12_2 += 1;
+        else res.t12_1 += 1;
       } else {
         var table = { 1: ['821', 1], 2: ['821', 1], 3: ['821/5', 1], 4: ['822', 1] };
         var row = table[Math.min(4, handledShort)] || table[4];
@@ -409,17 +411,19 @@
     if (shortSides.length >= 5) res.manyShorts = true;
 
     // светильники: один рассеянный на каждые 2 м шинопровода
-    var totalMeters = isNak
-      ? res.t417_2 * 2 + res.t417_1 * 1
+    var totalMeters = isCut
+      ? res.t12_2 * 2 + res.t12_1 * 1
       : res.t822 * 2 + res.t15 * 1.5 + res.t821 * 1;
     res.meters = totalMeters;
     res.lights = Math.max(1, Math.ceil(totalMeters / 2));
 
     res.ceiling = a.ceiling;
     var rate = PRICE.trek[a.ceiling] || PRICE.trek.natyazh;
-    if (isNak) {
-      if (res.t417_2) res.lines.push({ name: 'Трек накладной / подвесной, 2 м', art: '417/2', qty: res.t417_2, price: 2 * rate, sum: res.t417_2 * 2 * rate });
-      if (res.t417_1) res.lines.push({ name: 'Трек накладной / подвесной, 1 м', art: '417/1', qty: res.t417_1, price: rate, sum: res.t417_1 * rate });
+    if (isCut) {
+      var stockName = isNak ? 'Трек накладной / подвесной' : 'Трек для ГКЛ';
+      var stockArt = isNak ? '417' : '418';
+      if (res.t12_2) res.lines.push({ name: stockName + ', 2 м', art: stockArt + '/2', qty: res.t12_2, price: 2 * rate, sum: res.t12_2 * 2 * rate });
+      if (res.t12_1) res.lines.push({ name: stockName + ', 1 м', art: stockArt + '/1', qty: res.t12_1, price: rate, sum: res.t12_1 * rate });
     } else {
       if (res.t822) res.lines.push({ name: 'Шинопровод 2 м', art: '822', qty: res.t822, price: 2 * rate, sum: res.t822 * 2 * rate });
       if (res.t15) res.lines.push({ name: 'Шинопровод 1,5 м', art: '821/5', qty: res.t15, price: 1.5 * rate, sum: res.t15 * 1.5 * rate });
@@ -432,6 +436,8 @@
     if (res.angles) {
       if (isNak) {
         res.lines.push({ name: 'Угол накладного трека', art: '789', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
+      } else if (isGkl) {
+        res.lines.push({ name: 'Угол для ГКЛ', art: '788', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
       } else {
         res.lines.push({ name: 'Угол магнитного трека', art: '792', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
       }
@@ -689,7 +695,7 @@
     var map = (LIGHT.img || {});
     var art = String(line.art || '');
     if (map.sku && map.sku[art]) return asset(map.sku[art]);
-    if (art === '789' && map.sku && map.sku['792']) return asset(map.sku['792']);
+    if ((art === '789' || art === '788') && map.sku && map.sku['792']) return asset(map.sku['792']);
     if (line.slug) {
       var item = findLight(line.slug);
       if (item && item.img) return asset(item.img);

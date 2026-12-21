@@ -310,10 +310,12 @@
     var form = FORMS.filter(function (f) { return f.id === a.form; })[0] || FORMS[0];
     var sides = (a.sides || []).map(Number).filter(function (n) { return n > 0; });
     var angles = form.id === 'custom' ? Number(a.angles) || 0 : form.angles;
+    var isNak = a.ceiling === 'naklad';
 
     var res = {
       lines: [], build: [], notes: [], segments: [],
       t822: 0, t15: 0, t821: 0,
+      t417_2: 0, t417_1: 0,
       joints: 0, angles: angles, cuts: 0, meters: 0
     };
 
@@ -328,7 +330,8 @@
 
       // правило 5: 1 м и короче — один участок 1 м
       if (len <= 1 + 1e-9) {
-        res.t821 += 1;
+        if (isNak) res.t417_1 += 1;
+        else res.t821 += 1;
         var cutShort = len < 1 - 1e-9;
         if (cutShort) res.cuts += 1;
         res.segments.push(Math.round((cutShort ? len : 1) * 100) / 100);
@@ -347,15 +350,26 @@
         var restLen = len - acc;
         var isLast = i === segs.length - 1;
         var cut = isLast && restLen < seg - 1e-9;
-        var art = cut ? artFor(restLen) : artOfSegment(seg);
         var shown = cut ? restLen : seg;
 
-        if (art === '822') res.t822 += 1;
-        else if (art === '821/5') res.t15 += 1;
-        else res.t821 += 1;
+        if (isNak) {
+          // Накладной: в наличии только 417/2 (2 м) и 417/1 (1 м).
+          // Участки 1,5 м и короче 2 м режем из двухметрового; 1 м и короче — из метрового.
+          var stockLen = shown > 1 + 1e-9 ? 2 : 1;
+          if (stockLen === 2) res.t417_2 += 1;
+          else res.t417_1 += 1;
+          var stockCut = shown < stockLen - 1e-9;
+          if (stockCut) res.cuts += 1;
+          parts.push(fmtM(shown) + (stockCut ? ' (отрез от ' + stockLen + ' м)' : ''));
+        } else {
+          var art = cut ? artFor(restLen) : artOfSegment(seg);
+          if (art === '822') res.t822 += 1;
+          else if (art === '821/5') res.t15 += 1;
+          else res.t821 += 1;
 
-        if (cut) res.cuts += 1;
-        parts.push(fmtM(shown) + (cut ? ' (отрез от ' + fmtM(seg) + ' м)' : ''));
+          if (cut) res.cuts += 1;
+          parts.push(fmtM(shown) + (cut ? ' (отрез от ' + fmtM(seg) + ' м)' : ''));
+        }
         res.segments.push(Math.round(shown * 100) / 100);
         acc += seg;
       }
@@ -365,17 +379,26 @@
     });
 
     if (handledShort) {
-      var table = { 1: ['821', 1], 2: ['821', 1], 3: ['821/5', 1], 4: ['822', 1] };
-      var row = table[Math.min(4, handledShort)] || table[4];
-      if (row[0] === '822') res.t822 += row[1];
-      else if (row[0] === '821/5') res.t15 += row[1];
-      else res.t821 += row[1];
+      var shortStock;
+      if (isNak) {
+        // до двух коротких сторон помещаются в 417/1, три-четыре — в 417/2
+        shortStock = handledShort <= 2 ? 1 : 2;
+        if (shortStock === 2) res.t417_2 += 1;
+        else res.t417_1 += 1;
+      } else {
+        var table = { 1: ['821', 1], 2: ['821', 1], 3: ['821/5', 1], 4: ['822', 1] };
+        var row = table[Math.min(4, handledShort)] || table[4];
+        if (row[0] === '822') res.t822 += row[1];
+        else if (row[0] === '821/5') res.t15 += row[1];
+        else res.t821 += row[1];
+        shortStock = row[0] === '821/5' ? 1.5 : (row[0] === '822' ? 2 : 1);
+      }
       res.checkLights = true;
       for (var q = 0; q < handledShort; q++) res.segments.push(0.5);
       if (handledShort > 4) res.manyShorts = true;
       res.build.push({
         from: handledShort + ' стороны по 0,5 м и короче',
-        parts: ['0,5 м из общего распила ' + (row[0] === '821/5' ? '1,5' : (row[0] === '822' ? '2' : '1')) + ' м'],
+        parts: ['0,5 м из общего распила ' + (shortStock === 1.5 ? '1,5' : shortStock) + ' м'],
         joints: 0,
         sideIndexes: shortIndexes
       });
@@ -386,21 +409,32 @@
     if (shortSides.length >= 5) res.manyShorts = true;
 
     // светильники: один рассеянный на каждые 2 м шинопровода
-    var totalMeters = res.t822 * 2 + res.t15 * 1.5 + res.t821 * 1;
+    var totalMeters = isNak
+      ? res.t417_2 * 2 + res.t417_1 * 1
+      : res.t822 * 2 + res.t15 * 1.5 + res.t821 * 1;
     res.meters = totalMeters;
     res.lights = Math.max(1, Math.ceil(totalMeters / 2));
 
     res.ceiling = a.ceiling;
     var rate = PRICE.trek[a.ceiling] || PRICE.trek.natyazh;
-    if (res.t822) res.lines.push({ name: 'Шинопровод 2 м', art: '822', qty: res.t822, price: 2 * rate, sum: res.t822 * 2 * rate });
-    if (res.t15) res.lines.push({ name: 'Шинопровод 1,5 м', art: '821/5', qty: res.t15, price: 1.5 * rate, sum: res.t15 * 1.5 * rate });
-    if (res.t821) res.lines.push({ name: 'Шинопровод 1 м', art: '821', qty: res.t821, price: rate, sum: res.t821 * rate });
+    if (isNak) {
+      if (res.t417_2) res.lines.push({ name: 'Трек накладной / подвесной, 2 м', art: '417/2', qty: res.t417_2, price: 2 * rate, sum: res.t417_2 * 2 * rate });
+      if (res.t417_1) res.lines.push({ name: 'Трек накладной / подвесной, 1 м', art: '417/1', qty: res.t417_1, price: rate, sum: res.t417_1 * rate });
+    } else {
+      if (res.t822) res.lines.push({ name: 'Шинопровод 2 м', art: '822', qty: res.t822, price: 2 * rate, sum: res.t822 * 2 * rate });
+      if (res.t15) res.lines.push({ name: 'Шинопровод 1,5 м', art: '821/5', qty: res.t15, price: 1.5 * rate, sum: res.t15 * 1.5 * rate });
+      if (res.t821) res.lines.push({ name: 'Шинопровод 1 м', art: '821', qty: res.t821, price: rate, sum: res.t821 * rate });
+    }
     if (res.joints) {
       res.lines.push({ name: 'Комплект соединителей прямых', art: '790', qty: res.joints, price: PRICE.s790, sum: res.joints * PRICE.s790 });
       res.lines.push({ name: 'Коннектор прямой', art: '421', qty: res.joints, price: PRICE.s421, sum: res.joints * PRICE.s421 });
     }
     if (res.angles) {
-      res.lines.push({ name: 'Угол магнитного трека', art: '792', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
+      if (isNak) {
+        res.lines.push({ name: 'Угол накладного трека', art: '789', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
+      } else {
+        res.lines.push({ name: 'Угол магнитного трека', art: '792', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
+      }
       res.lines.push({ name: 'Коннектор гибкий', art: '422', qty: res.angles, price: PRICE.s422, sum: res.angles * PRICE.s422 });
     }
     res.lightLine = { name: 'Светильник рассеянного света', art: '—', qty: 0, price: LAMP_PRICE, sum: 0 };
@@ -655,6 +689,7 @@
     var map = (LIGHT.img || {});
     var art = String(line.art || '');
     if (map.sku && map.sku[art]) return asset(map.sku[art]);
+    if (art === '789' && map.sku && map.sku['792']) return asset(map.sku['792']);
     if (line.slug) {
       var item = findLight(line.slug);
       if (item && item.img) return asset(item.img);

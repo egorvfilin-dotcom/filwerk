@@ -34,23 +34,17 @@ const coverKey={'magnitnye-treki':'rail','umnyy-dom':'hub','komplektuyushchie':'
 const desktopCover=matchMedia('(min-width:821px)')
 function syncCover(){
  const key=coverKey==='static' && document.querySelector('.fchip.is-active[data-g="upravlyaemye"]')?'zigbee':coverKey
- const panoramic=desktopCover.matches && ['zigbee','connector','power','hub'].includes(key)
+ const panoramic=desktopCover.matches && ['static','zigbee','connector','power','hub'].includes(key)
  if(hero.dataset.cover===key && hero.classList.contains('panoramic')===panoramic)return
  hero.classList.toggle('panoramic',panoramic)
  hero.dataset.cover=key
- hero.querySelectorAll('img,.banner-scene').forEach(el=>el.remove())
- if(panoramic){
-  const scene=document.createElement('div')
-  scene.className='banner-scene'
-  scene.style.backgroundImage='url(/filwerk/assets-fw/banner-'+key+'.webp)'
-  hero.append(scene)
-  return
- }
+ hero.querySelectorAll('img').forEach(el=>el.remove())
  for(const state of ['day','lit']){
   const img=new Image()
   img.alt=''
   img.className='cover-'+state
-  img.src='/filwerk/assets-fw/'+key+'-'+state+'.webp'
+  const file=panoramic?'banner-'+key+(state==='lit'?'-lit':''):key+'-'+state
+  img.src='/filwerk/assets-fw/'+file+'.webp'
   hero.append(img)
  }
 }

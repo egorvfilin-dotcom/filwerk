@@ -80,14 +80,10 @@ body.on .hero[data-cover] .cover-lit{opacity:1}
 @media(prefers-reduced-motion:reduce){.hero[data-cover] img{transition:none}}
 @media(min-width:821px){
  .hero[data-cover="rail"] img{object-position:center 39%}
- .hero.panoramic{container-type:inline-size}
- .hero .banner-scene{position:absolute;z-index:-2;width:100%;aspect-ratio:3;top:50%;left:0;transform:translateY(-50%);background-size:cover;transition:filter .55s}
- .hero[data-cover="zigbee"] .banner-scene{top:calc(50% - 3vw)}
- .hero .banner-scene:after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .55s;background:radial-gradient(ellipse at 77% 48%,#ffdeb81a,transparent 30%,#100c0966 70%),#170f0744}
- body.on .banner-scene{filter:brightness(.78) contrast(1.09)}
- body.on .banner-scene:after{opacity:1}
- .hero[data-cover="zigbee"] .banner-scene:after{background:radial-gradient(circle at 72.65% 60.3%,#fff 0.9%,#fffbe8b0 1.45%,#ffe4b633 3%,transparent 7%),radial-gradient(ellipse at 68% 80%,#fff1c833,transparent 27%),#1c130d70}
- body.on .hero[data-cover="zigbee"] .banner-scene{filter:contrast(1.15)}
- @media(prefers-reduced-motion:reduce){.hero .banner-scene,.hero .banner-scene:after{transition:none}}
+ .hero.panoramic img{object-position:center 55%}
+ .hero.panoramic[data-cover="static"] img{object-position:center 43%}
+ .hero[data-cover="connector"] img{object-position:center 50%}
+ .hero[data-cover="zigbee"] img{object-position:center 68%}
+ .hero[data-cover="zigbee"] .cover-lit{transform:scaleX(1.014);transform-origin:left center}
 
 }

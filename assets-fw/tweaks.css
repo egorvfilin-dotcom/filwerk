@@ -189,3 +189,31 @@ body.product .buy__text{overflow-wrap:normal}
 /* Результаты: списки примечаний должны идти строками, а не слипаться в одну */
 .q .q__res-notes{display:grid;gap:4px}
 .q .q__res-notes li{display:block}
+
+/* Shared quiz spacing and answer indicator */
+html body .q-host.q:has(.q__nav:not([hidden])){min-height:0}
+html body .q-host.q .q__title{margin-bottom:0}
+html body .q-host.q .q__hint{margin-block:0!important}
+html body .q-host.q:has(.q__nav:not([hidden])) .q__body{margin-bottom:0}
+html body .q-host.q .q__nav{
+  justify-content:flex-end;align-items:center;gap:8px;
+  margin:24px 0 0;width:100%;max-width:none
+}
+html body .q-host.q .q__back[style*="hidden"]{display:none}
+html body .q-host.q .q__nav :is(.q__back,.q__next){
+  flex:0 0 auto;min-width:0;margin:0;padding-inline:24px
+}
+html body .q-host.q .q__opt{position:relative}
+html body .q-host.q .q__opt.is-active::after{
+  content:"";position:absolute;top:10px;right:10px;width:16px;height:16px;
+  border:none;border-radius:0;background:var(--accent,#c0392b);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8l4 4 8-9' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat
+}
+@media(max-width:760px){
+ html body .q-host.q .q__nav{margin-top:16px}
+ html body .q-host.q .q__nav :is(.q__back,.q__next){padding-inline:clamp(12px,4vw,18px)}
+ html body .q-host.q .q__opt.is-active::after{top:6px;right:6px;width:14px;height:14px}
+}
+/* Text actions only. Keep carousel and disclosure controls. */
+html body :is(.buy__cta .btn,.form__btn,.cart__btn,.contacts__btn,.jump,.cta-row a,.pick-note a,.sec__more,.dv__cta a,.calculate,.quote a,.q__next,.btn--primary,.range-more)::after{content:none!important;display:none!important}
+html body .links a svg:has(path[d^="M4 20"]),html body .sec__more i,html body .range-more svg{display:none!important}

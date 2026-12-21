@@ -64,30 +64,33 @@ function renderCartPage() {
   if (cartBox) cartBox.style.display = 'grid';
 
   let total = 0;
+  let unknown = false;
   list.innerHTML = slugs.map((slug) => {
     const p = productInfo(slug) || { name: slug, price: 0, unit: '', img: '' };
     const qty = Number(data[slug]);
     const sum = p.price * qty;
+    if (!p.price) unknown = true;
     total += sum;
     return (
       '<div class="cart-row" data-product="' + slug + '" data-name="' + p.name + '" data-price="' + p.price + '" data-unit="' + p.unit + '" data-img="' + p.img + '">' +
         '<div class="cart-row__img">' + (p.img ? '<img src="' + p.img + '" alt="">' : '') + '</div>' +
         '<div class="cart-row__info">' +
           '<a class="cart-row__name" href="/filwerk/tovar/' + slug + '">' + p.name + '</a>' +
-          '<span class="cart-row__unit">' + money(p.price) + (p.unit ? ' ' + p.unit : '') + '</span>' +
+          '<span class="cart-row__unit">' + (p.price ? money(p.price) + (p.unit ? ' ' + p.unit : '') : 'Цена по запросу') + '</span>' +
         '</div>' +
         '<div class="qty qty--sm">' +
           '<button class="qty__btn" type="button" data-cart-qty="-1">−</button>' +
           '<input class="qty__input" type="number" min="1" max="99" value="' + qty + '">' +
           '<button class="qty__btn" type="button" data-cart-qty="1">+</button>' +
         '</div>' +
-        '<div class="cart-row__sum">' + money(sum) + '</div>' +
+        '<div class="cart-row__sum">' + (p.price ? money(sum) : '—') + '</div>' +
         '<button class="cart-row__remove" type="button" data-cart-remove aria-label="Удалить">×</button>' +
       '</div>'
     );
   }).join('');
 
-  document.querySelectorAll('[data-cart-total]').forEach((el) => { el.textContent = money(total); });
+  const totalText = unknown ? 'Уточним цену' : money(total);
+  document.querySelectorAll('[data-cart-total]').forEach((el) => { el.textContent = totalText; });
   document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = String(cartCount()); });
 }
 
@@ -101,14 +104,16 @@ function renderStrip() {
     return;
   }
   let total = 0;
+  let unknown = false;
   const rows = slugs.map((slug) => {
     const p = productInfo(slug) || { name: slug, price: 0, unit: '' };
     const qty = Number(data[slug]);
+    if (!p.price) unknown = true;
     total += p.price * qty;
     const unitLabel = (p.unit || '').indexOf('метр') >= 0 ? ' м' : ' шт';
-    return '<div class="cart-strip__row"><span>' + p.name + '</span><span>' + qty + unitLabel + '</span><span>' + money(p.price * qty) + '</span></div>';
+    return '<div class="cart-strip__row"><span>' + p.name + '</span><span>' + qty + unitLabel + '</span><span>' + (p.price ? money(p.price * qty) : 'Цена по запросу') + '</span></div>';
   });
-  strip.innerHTML = rows.join('') + '<div class="cart-strip__total"><span>Итого</span><span></span><span>' + money(total) + '</span></div>';
+  strip.innerHTML = rows.join('') + '<div class="cart-strip__total"><span>Итого</span><span></span><span>' + (unknown ? 'Уточним цену' : money(total)) + '</span></div>';
 }
 
 // добавление и изменение количества

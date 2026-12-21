@@ -67,11 +67,6 @@ window.filMenu = {
           "group": "Статичные 4000 К"
         },
         {
-          "title": "Точечные GU10",
-          "url": "/filwerk/katalog/svetilniki/?kind=staticheskie&temp=temp-4000&form=form-gu10",
-          "group": "Статичные 4000 К"
-        },
-        {
           "title": "Линейные",
           "url": "/filwerk/katalog/svetilniki/?kind=staticheskie&temp=temp-3000&form=form-lineynye",
           "group": "Статичные 3000 К"
@@ -94,11 +89,6 @@ window.filMenu = {
         {
           "title": "Угловые",
           "url": "/filwerk/katalog/svetilniki/?kind=staticheskie&temp=temp-3000&form=form-uglovye",
-          "group": "Статичные 3000 К"
-        },
-        {
-          "title": "Точечные GU10",
-          "url": "/filwerk/katalog/svetilniki/?kind=staticheskie&temp=temp-3000&form=form-gu10",
           "group": "Статичные 3000 К"
         },
         {
@@ -205,7 +195,11 @@ window.filMenu = {
     }
   ],
   "nav": [
-    {"title": "Подбор", "url": "/filwerk/podbor/", "links": []},
+    {
+      "title": "Подбор",
+      "url": "/filwerk/podbor/",
+      "links": []
+    },
     {
       "title": "Доставка и оплата",
       "url": "/filwerk/dostavka-i-oplata/",

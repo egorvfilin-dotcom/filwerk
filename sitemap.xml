@@ -18,7 +18,6 @@
   <url><loc>https://filwerk.ru/katalog/magnitnye-treki</loc></url>
   <url><loc>https://filwerk.ru/katalog/svetilniki</loc></url>
   <url><loc>https://filwerk.ru/katalog/umnyy-dom</loc></url>
-  <url><loc>https://filwerk.ru/katalog/vstraivaemye</loc></url>
   <url><loc>https://filwerk.ru/kontakty</loc></url>
   <url><loc>https://filwerk.ru/korzina</loc></url>
   <url><loc>https://filwerk.ru/o-kompanii</loc></url>
@@ -26,6 +25,10 @@
   <url><loc>https://filwerk.ru/podbor</loc></url>
   <url><loc>https://filwerk.ru/politika-konfidencialnosti</loc></url>
   <url><loc>https://filwerk.ru/soglasie-na-obrabotku-pd</loc></url>
+  <url><loc>https://filwerk.ru/tovar/blok-pitaniya-423</loc></url>
+  <url><loc>https://filwerk.ru/tovar/blok-pitaniya-425</loc></url>
+  <url><loc>https://filwerk.ru/tovar/blok-pitaniya-48-200w</loc></url>
+  <url><loc>https://filwerk.ru/tovar/blok-pitaniya-48-300w</loc></url>
   <url><loc>https://filwerk.ru/tovar/blok-pitaniya-vneshniy-48v</loc></url>
   <url><loc>https://filwerk.ru/tovar/blok-pitaniya-vstraivaemyy</loc></url>
   <url><loc>https://filwerk.ru/tovar/hab-zigbee</loc></url>
@@ -38,11 +41,28 @@
   <url><loc>https://filwerk.ru/tovar/spot-povorotnyy-3000k</loc></url>
   <url><loc>https://filwerk.ru/tovar/spot-povorotnyy-4000k-10w</loc></url>
   <url><loc>https://filwerk.ru/tovar/spot-povorotnyy-4000k-9w</loc></url>
-  <url><loc>https://filwerk.ru/tovar/svetilnik-gu10-belyy-chernyy</loc></url>
-  <url><loc>https://filwerk.ru/tovar/svetilnik-gu10-belyy-model-778</loc></url>
-  <url><loc>https://filwerk.ru/tovar/svetilnik-gu10-belyy-model-800</loc></url>
-  <url><loc>https://filwerk.ru/tovar/svetilnik-gu10-chernyy-model-779</loc></url>
-  <url><loc>https://filwerk.ru/tovar/svetilnik-gu10-chernyy-model-801</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-427-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-427-4000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-428-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-428-4000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-429-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-429-4000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-435-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-435-4000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-438-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-444-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-444-4000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-586-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-600-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-600-4000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-601-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-601-4000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-602-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-603-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-603-4000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-604-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-777-3000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-780-3000k</loc></url>
   <url><loc>https://filwerk.ru/tovar/svetilnik-lineynyy-3000-6000k</loc></url>
   <url><loc>https://filwerk.ru/tovar/svetilnik-lineynyy-3000k</loc></url>
   <url><loc>https://filwerk.ru/tovar/svetilnik-lineynyy-4000k</loc></url>
@@ -54,6 +74,21 @@
   <url><loc>https://filwerk.ru/tovar/svetilnik-rasseyannyy-povorotnyy-4000k-model-780</loc></url>
   <url><loc>https://filwerk.ru/tovar/svetilnik-uglovoy-3000-6000k</loc></url>
   <url><loc>https://filwerk.ru/tovar/svetilnik-uglovoy-4000k</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb427</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb428</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb429</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb435</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb438</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb444</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb600</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb601</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb603</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb777</loc></url>
+  <url><loc>https://filwerk.ru/tovar/svetilnik-zb780</loc></url>
+  <url><loc>https://filwerk.ru/tovar/trek-417-1</loc></url>
+  <url><loc>https://filwerk.ru/tovar/trek-418-1</loc></url>
+  <url><loc>https://filwerk.ru/tovar/trek-821-5</loc></url>
+  <url><loc>https://filwerk.ru/tovar/trek-822</loc></url>
   <url><loc>https://filwerk.ru/tovar/trek-magnitnyy-gkl-2m</loc></url>
   <url><loc>https://filwerk.ru/tovar/trek-magnitnyy-nakladnoy-2m</loc></url>
   <url><loc>https://filwerk.ru/tovar/trek-magnitnyy-natyazhnoy</loc></url>

@@ -11,7 +11,7 @@ main{font-size:clamp(15px,1.08vw,21px)}
 .cart-strip{grid-column:1;grid-row:2;border-top:1px solid var(--line);align-self:start}
 .cart-strip__row,.cart-strip__total{display:grid;grid-template-columns:minmax(0,1fr) 4em 5.4em;gap:8px;align-items:center;padding:1.1em 0;border-bottom:1px solid var(--line)}
 .cart-strip__row span:nth-child(2){opacity:.67;text-align:center}
-.cart-strip span:last-child{text-align:right;white-space:nowrap;font-weight:500}
+.cart-strip span:last-child{text-align:right;white-space:normal;font-weight:500}
 .cart-strip__total{font-size:1.45em;letter-spacing:-.04em;border-bottom:0}
 .cart-strip__empty a,.agree a{text-decoration:underline;text-underline-offset:3px}
 .fields{grid-column:2;grid-row:1/4;display:grid;gap:1.15em;padding:2vw;border-radius:var(--round);background:var(--tile);border:1px solid var(--line);min-width:0}

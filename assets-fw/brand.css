@@ -22,9 +22,6 @@ body .btn--soft{background-color:var(--ink);color:var(--paper)}
 body :is(.btn--primary,.form__btn,.d .links a:first-child,.jump,.contacts__btn,.q__next,.quote a,.pick-note a,.calculate,.dv__cta a,.cta-row a:first-child):not(:disabled):not(.is-added){
  background:var(--accent)!important;color:white!important;border-color:transparent
 }
-@media(hover:hover){
- body :is(.btn--primary,.form__btn,.links a:first-child,.jump,.contacts__btn,.q__next,.quote a,.pick-note a,.calculate,.dv__cta a,.cta-row a:first-child):not(:disabled):not(.is-added):hover{background:#a22f24!important;color:white}
-}
 body>header .bag span{background:var(--accent);color:white}
 body :is(.buy__cta .btn,.form__btn,.cart__btn,.contacts__btn,.jump,.cta-row a,.pick-note a,.sec__more,.dv__cta a,.calculate,.quote a,.q__next,.cta-bar .btn--primary,.basket-ac main .btn--primary,.range-more){
  display:inline-flex;align-items:center;justify-content:center;gap:8px
@@ -35,9 +32,6 @@ body :is(.buy__cta .btn,.form__btn,.cart__btn,.contacts__btn,.jump,.cta-row a,.p
  background:currentColor;mask:var(--action-arrow) center/contain no-repeat
 }
 body .links a svg{width:21px;height:21px;flex:none}
-@media(hover:hover){
- body :is(.range-more,.sec__more,.contacts__btn,.dv__cta a,.quote a,.cta-row a,.pick-note a,.calculate,.view-all,.form__btn,.btn--primary):not(:disabled):hover{transform:translateY(-3px);box-shadow:0 6px 18px #0003}
-}
 @media(max-width:820px){
  body :is(.buy__cta .btn,.form__btn,.cart__btn,.contacts__btn,.jump,.cta-row a,.pick-note a,.sec__more,.dv__cta a,.calculate,.quote a,.q__next,.cta-bar .btn--primary,.basket-ac main .btn--primary,.range-more)::after,
  body.d .links a svg{width:17px;height:17px}
@@ -48,8 +42,7 @@ body .links a svg{width:21px;height:21px;flex:none}
   text-decoration:none!important
  }
  html body :is(button:not(.beam-option,.faq__q,[role=switch]),.btn,.links a,.jump,.range-more,.sec__more,.contacts__btn,.dv__cta a,.quote a,.cta-row a,.pick-note a,.calculate,.view-all,.contact-actions>.contacts__card,.cm__opt span,.fchip,.tnode,.cta-bar a,.cart__btn,[role=button]):not(:disabled,[aria-disabled=true]):hover{
-  background-color:#a22f24!important;color:white!important;transform:translateY(-2px)!important;
-  box-shadow:0 6px 16px #0002!important;text-decoration:none!important;opacity:1
+  text-decoration:none!important;opacity:1
  }
  html body .links a:hover svg,html body #home-end .contact-actions .contacts__card:hover :is(svg,.contacts__head){transform:none}
 }

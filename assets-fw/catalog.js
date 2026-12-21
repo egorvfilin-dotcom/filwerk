@@ -3,7 +3,7 @@ const tree=document.querySelector('.tree'), all=tree?.querySelector('button')
 function arrange(){
  const active=tree.querySelector('.is-active')
  const tags=active.dataset.tags.split(' ')
- const key=tags.find(t=>['umnyy-dom','form-gu10'].includes(t))||tags[0]||'all'
+ const key=tags.find(t=>['umnyy-dom'].includes(t))||tags[0]||'all'
  for(const section of document.querySelectorAll('[data-intro]')){
   section.hidden=section.dataset.intro!==key
   if(!section.hidden)heroTitle.textContent=section.dataset.title
@@ -29,7 +29,39 @@ function arrange(){
 tree?.addEventListener('click',e=>{if(e.target.closest('button'))arrange()})
 if(tree)arrange()
 const lamp=document.querySelector('#lamp'),slider=document.querySelector('.hero input'),hero=document.querySelector('.hero')
-for(const key of ['d','','n','c']){
+const categorySlug=location.pathname.split('/').filter(Boolean).pop()
+const coverKey={'magnitnye-treki':'rail','umnyy-dom':'hub','komplektuyushchie':'connector','bloki-pitaniya':'power','svetilniki':'static'}[categorySlug]
+const desktopCover=matchMedia('(min-width:821px)')
+function syncCover(){
+ const key=coverKey==='static' && document.querySelector('.fchip.is-active[data-g="upravlyaemye"]')?'zigbee':coverKey
+ const panoramic=desktopCover.matches && ['zigbee','connector','power','hub'].includes(key)
+ if(hero.dataset.cover===key && hero.classList.contains('panoramic')===panoramic)return
+ hero.classList.toggle('panoramic',panoramic)
+ hero.dataset.cover=key
+ hero.querySelectorAll('img,.banner-scene').forEach(el=>el.remove())
+ if(panoramic){
+  const scene=document.createElement('div')
+  scene.className='banner-scene'
+  scene.style.backgroundImage='url(/filwerk/assets-fw/banner-'+key+'.webp)'
+  hero.append(scene)
+  return
+ }
+ for(const state of ['day','lit']){
+  const img=new Image()
+  img.alt=''
+  img.className='cover-'+state
+  img.src='/filwerk/assets-fw/'+key+'-'+state+'.webp'
+  hero.append(img)
+ }
+}
+if(coverKey){
+ desktopCover.addEventListener('change',syncCover)
+ syncCover()
+ if(coverKey==='static'){
+  const watchKind=new MutationObserver(syncCover)
+  document.querySelectorAll('.fchip[data-group="kind"]').forEach(el=>watchKind.observe(el,{attributes:true,attributeFilter:['class']}))
+ }
+}else for(const key of ['d','','n','c']){
  const img=new Image()
  img.src='/filwerk/assets-fw/'+key+'0.jpg'
  img.alt=''
@@ -74,7 +106,7 @@ function setupContacts(){
  }
  const foot=end.querySelector('footer')
  foot.id='podval'
- import('./footer-fit.js?v=71a5abf6d416')
+ import('./footer-fit.js?v=60220717e3a6')
  foot.insertAdjacentHTML('beforeend','<div class="last-scene"><strong>FILWERK</strong></div>')
 }
 setupContacts()
@@ -95,10 +127,10 @@ function render(){
  document.body.style.setProperty('--plan','url("/filwerk/assets-fw/'+prefix+'0.jpg")')
  lamp.setAttribute('aria-checked',on)
  lamp.setAttribute('aria-label',lamp.firstElementChild.textContent=on?'Выключить свет':'Включить свет')
- slider.parentElement.hidden=!on
+ slider.parentElement.hidden=!!coverKey||!on
  slider.nextElementSibling.value=[3000,4000,6000][slider.value]+' К'
  slider.setAttribute('aria-valuetext',slider.nextElementSibling.value)
- hero.querySelectorAll('img').forEach((img,i)=>img.style.opacity=i===(on?2-slider.value:3)?1:0)
+ if(!coverKey)hero.querySelectorAll('img').forEach((img,i)=>img.style.opacity=i===(on?2-slider.value:3)?1:0)
 }
 lamp.onclick=()=>{sessionStorage.filLight=document.body.matches('.on')?'off':'on';render()}
 slider.oninput=()=>{sessionStorage.filLevel=slider.value;render()}

@@ -15,7 +15,6 @@ window.menuPhotos = {
   "/filwerk/katalog/svetilniki/?kind=upravlyaemye&form=form-povorotnye": "/filwerk/img/p/svetilnik-linzy-povorotnyy-3000-6000k-1.jpg",
   "/filwerk/katalog/svetilniki/?kind=upravlyaemye&form=form-s-linzami": "/filwerk/img/p/svetilnik-linzy-povorotnyy-3000-6000k-1.jpg",
   "/filwerk/katalog/svetilniki/?kind=upravlyaemye&form=form-uglovye": "/filwerk/img/p/svetilnik-uglovoy-3000-6000k-1.jpg",
-  "/filwerk/katalog/svetilniki/?form=form-gu10": "/filwerk/img/p/svetilnik-gu10-chernyy-model-801-1.jpg",
   "/filwerk/katalog/bloki-pitaniya/?kind=p-vstraivaemye": "/filwerk/img/p/blok-pitaniya-vstraivaemyy-1.jpg",
   "/filwerk/katalog/bloki-pitaniya/?kind=p-vynosnye": "/filwerk/img/p/blok-pitaniya-vneshniy-48v-1.jpg",
   "/filwerk/tovar/blok-pitaniya-vstraivaemyy/": "/filwerk/img/p/blok-pitaniya-vstraivaemyy-1.jpg",

@@ -125,7 +125,7 @@ function initBenefits(){
   axis=a.length+(b.length-a.length)*t
   const mix=reduce.matches?1:1-Math.exp(-dt*10)
   lit+=(Number(on)-lit)*mix
-  const rgb=palettes[slider.value]
+  const rgb=palettes[1]
   color=color.map((c,j)=>c+(rgb[j]-c)*mix)
   if(Math.abs(lit-Number(on))<.002)lit=Number(on)
   if(color.every((v,j)=>Math.abs(v-rgb[j])<.5))color=rgb
@@ -146,7 +146,7 @@ function initBenefits(){
   if(!w||!targets.length)return
   if(immediate||reduce.matches){
    cancelAnimationFrame(frame)
-   position=goal;velocity=0;lit=Number(on);color=palettes[slider.value]
+   position=goal;velocity=0;lit=Number(on);color=palettes[1]
    tick(performance.now())
   }else if(!frame){
    lastTime=performance.now()
@@ -248,7 +248,6 @@ function initBenefits(){
   ctx.setTransform(scale,0,0,scale,0,0);measure();update(true)
  }).observe(canvas)
  $('#lamp').addEventListener('click',()=>update())
- slider.addEventListener('input',()=>update())
  const sync=()=>block.inert=$('header').classList.contains('opened')||document.body.classList.contains('modal-open')
  const obs=new MutationObserver(sync)
  for(const target of [$('header'),document.body])obs.observe(target,{attributes:true,attributeFilter:['class']})

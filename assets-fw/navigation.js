@@ -1,12 +1,11 @@
 if(document.querySelector('header .inner-nav')||document.body.classList.contains('d')){
- import('./scroll-menu.js?v=71a5abf6d416')
+ import('./scroll-menu.js?v=60220717e3a6')
  setupNavigation()
 }
 function setupNavigation(){
  const {categories,nav}=window.filMenu
  const lamps=categories[1]
  lamps.links=lamps.links.filter(x=>window.menuPhotos[x.url])
- lamps.links.push({group:'GU10',title:'Точечные GU10',url:lamps.url+'?form=form-gu10'})
  const header=document.querySelector('body > header')
  const inner=!!header.querySelector('.inner-nav')
  const panel=inner?document.createElement('aside'):header.querySelector('aside')

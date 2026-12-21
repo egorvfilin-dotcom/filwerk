@@ -1,0 +1,176 @@
+/* FILWERK — точечные правки от 20.12.2026 */
+@media (hover:hover){
+  body>header #menu:is(:hover,:focus-visible,[aria-expanded=true]) svg{color:currentColor!important}
+}
+
+/* 3. Блок «Освещение...»: панель чуть ниже, второй ряд ближе к первому */
+@media (min-width:821px){
+  #preimushchestva .beam-stage{height:clamp(530px,38vw,760px);row-gap:2.4vw;padding-block:4vw}
+}
+@media (min-width:821px) and (max-width:1090px){
+  #preimushchestva .beam-stage{height:590px;row-gap:2.4vw;padding-block:4vw}
+}
+
+/* 5. Отзывы: Ozon-кнопка на месте описания, по нижней границе заголовка */
+#home-end #otzyvy .revs-head>div:first-child{grid-template-columns:55% 40%;align-items:end}
+#home-end #otzyvy .revs-ozon{grid-column:2;grid-row:1 / span 2;justify-self:end;align-self:end;margin:0}
+#home-end #otzyvy .revs-foot:empty{display:none}
+
+/* 6. Подвал: приглушённые пункты меню, без подчёркивания на ховере */
+footer.ftr .ftr__col:not(:first-child):not(.ftr__col--req) a{color:color-mix(in srgb,var(--ink) 58%,transparent);transition:color .25s}
+footer.ftr .ftr__col:not(:first-child):not(.ftr__col--req) a:hover{color:var(--ink)!important;text-decoration:none!important}
+
+@media (max-width:760px){
+  #home-end #otzyvy .revs-ozon{grid-column:auto;grid-row:auto;justify-self:start;margin-top:18px}
+}
+
+/* 4/1/2/7. Ховеры: у каждой роли своя механика, без смены цвета */
+@media (hover:hover){
+  /* меню — статично */
+  body>header #menu,body>header #menu:hover,body>header #menu[aria-expanded="true"],body>header #menu[aria-expanded="true"]:hover,body>header #menu:focus{box-shadow:none!important}
+
+  /* hero-ссылки: подъём без тени; красная CTA получает тень ниже */
+  .d .links a:hover{transform:translateY(-2px)!important;box-shadow:none!important}
+
+  /* 1. Красные CTA целевого действия — чуть вверх + мягкая тень; стрелка стоит */
+  :is(.btn--primary,.form__btn,.d .links a:first-child,.jump,.contacts__btn,.q__next,.quote a,.pick-note a,.calculate,.dv__cta a,.cta-row a:first-child,.cart__btn,.buy__cta .btn,.cta-bar a,.cta-bar .btn--primary,.basket-ac main .btn--primary):not(:disabled):not(.is-added):hover{
+    transform:translateY(-2px)!important;
+    box-shadow:0 6px 16px #0002!important
+  }
+
+  /* 2. Текстовые кнопки — только чуть вверх; без фона, рамки, тени и стрелочных фокусов */
+  :is(.sec__more,.links a:not(:first-child),.view-all,.range-more,.btn--soft):not(:disabled):hover{
+    transform:translateY(-2px)!important;
+    box-shadow:none!important
+  }
+
+  /* 3. Круглые иконочные: при наведении убирается фон, стрелка стоит на месте */
+  .revs-btn:hover,.photo-arrow:hover{
+    background-color:transparent!important;
+    color:var(--ink)!important;
+    transform:none!important;
+    box-shadow:none!important
+  }
+  .cart__empty .btn--soft:hover{background-color:transparent!important;color:inherit!important}
+}
+
+/* 2. «Весь каталог» в мега-меню — по левому краю категорий */
+.catalog-host #navigation-panel .families .view-all{justify-content:flex-start!important;padding-inline:0!important;text-align:left}
+
+/* 5. Одна сетка: hero категории по тем же полям, что контент; текст внутри — с того же края */
+
+
+/* Вариант 1: сайдбар-фильтры в категориях */
+@media (min-width:1101px){
+  .category .cat-layout:has(.cat-filters .ffilter){display:grid;grid-template-columns:236px minmax(0,1fr);gap:32px;align-items:start;padding:0 var(--gutter);margin-top:32px}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside.cat-filters{display:flex!important;flex-direction:column;gap:4px;flex-wrap:nowrap;margin:0!important;position:sticky;top:96px;width:auto;max-height:calc(100svh - 120px);overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;padding:0 4px 0 0;align-items:stretch}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .ffilter{display:block;width:100%}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .ffilter__head{width:100%;display:flex;justify-content:flex-start;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:14px 0;font-size:16px;line-height:1.2;color:var(--ink)}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .ffilter__head:hover{box-shadow:none}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .ffilter__head i{margin-left:auto}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .ffilter__body{padding:10px 0 16px;gap:7px}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .fchip{font-size:14px;padding:9px 12px}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .freset{padding:12px 0 0;text-align:left}
+  .category .cat-layout:has(.cat-filters .ffilter)>.cat-results{margin:0 0 var(--section)!important;width:auto;min-width:0}
+}
+
+/* Мобильные фильтры: кнопка + раскрывающаяся панель */
+.cat-filters-toggle{display:none}
+@media (max-width:1100px){
+  .category .cat-layout:has(.cat-filters .ffilter) > .cat-filters{display:none!important}
+  .category .cat-layout:has(.cat-filters .ffilter).filters-open > .cat-filters{display:flex!important;flex-direction:column;flex-wrap:nowrap;margin:0 0 20px!important;padding:4px 0 0;position:static;overflow:visible}
+  .category .cat-filters-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 16px;padding:13px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-size:15px;line-height:1.2;text-align:left}
+  .category .cat-filters-toggle b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:500}
+  .category .cat-filters-toggle b:empty{display:none}
+}
+
+/* Общий каталог: выбор категории раскрывает фильтры слева и сдвигает товары */
+.catalog-tree .tnode__sub{display:none!important}
+.root-catalog-layout{display:flex;align-items:flex-start;margin:0 var(--gutter) var(--section);gap:0}
+.root-catalog-layout>.cat-results{flex:1 1 auto;min-width:0;width:auto;margin:0!important}
+.root-catalog-layout>.root-filters{display:flex!important;flex:0 0 0px;flex-direction:column;gap:4px;width:0;margin:0!important;padding:0;opacity:0;overflow:hidden;position:sticky;top:96px;transform:translateX(-14px);pointer-events:none;transition:flex-basis .42s cubic-bezier(.2,.7,.2,1),width .42s cubic-bezier(.2,.7,.2,1),margin-right .42s cubic-bezier(.2,.7,.2,1),opacity .28s ease,transform .42s cubic-bezier(.2,.7,.2,1)}
+.root-catalog-layout.has-filters>.root-filters{flex-basis:236px;width:236px;margin-left:0!important;margin-right:32px!important;opacity:1;transform:none;pointer-events:auto;max-height:calc(100svh - 120px);overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;padding-right:4px}
+.root-catalog-layout>.root-filters .ffilter{display:block;width:100%}
+.root-catalog-layout>.root-filters .ffilter__head{width:100%;display:flex;justify-content:flex-start;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:14px 0;font-size:16px;line-height:1.2;color:var(--ink)}
+.root-catalog-layout>.root-filters .ffilter__head:hover{box-shadow:none}
+.root-catalog-layout>.root-filters .ffilter__head i{margin-left:auto}
+.root-catalog-layout>.root-filters .ffilter__body{display:none;padding:10px 0 16px;gap:7px;width:100%;flex-wrap:wrap}
+.root-catalog-layout>.root-filters .is-open>.ffilter__body{display:flex}
+.root-catalog-layout>.root-filters .fchip{font-size:14px;padding:9px 12px;border-radius:13px;background:color-mix(in srgb,currentColor 8%,transparent);color:var(--ink)}
+.root-catalog-layout>.root-filters .fchip.is-active{background:var(--ink);color:var(--paper)}
+.root-catalog-layout>.root-filters .freset{padding:12px 0 0;text-align:left;font-size:14px;background:none;border:0;color:var(--ink);text-decoration:underline}
+@media (max-width:760px){
+  .root-catalog-layout{display:block}
+  .root-catalog-layout>.root-filters{display:none!important}
+  .root-catalog-layout.has-filters>.root-filters{display:flex!important;flex-basis:auto;width:auto;margin:0 0 20px;padding:0;position:static;overflow:visible;opacity:1;transform:none;pointer-events:auto}
+}
+
+/* Карточки товаров: фото с минимальным отступом, вписано в контейнер целиком; текст с отступом 16px */
+body.vb .prod,body #related .prod{padding:6px 6px 16px;gap:16px;overflow:hidden}
+body.vb .prod .prod__img,body #related .prod .prod__img{border:0;border-radius:calc(var(--radius) - 6px);margin:0;width:100%}
+body.vb .prod .prod__img img,body #related .prod .prod__img img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+body.vb .prod .prod__name,body #related .prod .prod__name,
+body.vb .prod .prod__price,body #related .prod .prod__price{padding-left:16px!important;padding-right:16px!important}
+
+/* Фильтры: не дублируем выбранное значение рядом с названием группы — выбор виден на активном чипе */
+body .ffilter__head .ffilter__value{display:none!important}
+
+/* Общий каталог: та же стрелка-раскрытие, что и в категориях */
+.root-catalog-layout>.root-filters .ffilter__head i{width:8px;height:8px;flex:0 0 auto;margin:0 3px 4px auto;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .3s}
+.root-catalog-layout>.root-filters .ffilter.is-open .ffilter__head i{transform:rotate(225deg);margin-block:4px 0}
+
+/* Категории и общий каталог: в hero остаётся только описание, слева под картинкой */
+[data-intro]:not([hidden]){display:block}
+[data-intro] .cat-hero__text{grid-column:1/-1!important;max-width:820px!important;margin:0 0 10px!important;font-size:18px!important;line-height:1.5!important;color:var(--ink)!important}
+[data-intro] .cat-hero__text:last-child{margin-bottom:0!important}
+@media(max-width:850px){
+  [data-intro] .cat-hero__text{font-size:15px!important;line-height:1.45!important}
+}
+
+/* Калькулятор: описание выравнивается по нижнему краю заголовка */
+#podbor .calc-intro{align-items:end}
+
+/* Фильтры на десктопе всегда раскрыты: без полоски под названием и без стрелки; на мобилке всё как было */
+@media (min-width:1101px){
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .ffilter__head,
+  .root-catalog-layout>.root-filters .ffilter__head{border-bottom:0!important;pointer-events:none;cursor:default}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .ffilter__head i,
+  .root-catalog-layout>.root-filters .ffilter__head i{display:none}
+}
+
+/* Карточка товара: выбор модификации сразу под названием, без рамки и статусов у каждого чипа */
+body.product .buy__panel{gap:17px}
+body.product .buy__panel > .buy__h1{order:1}
+body.product .buy__panel > .buy__sku{order:2}
+body.product .buy__panel > .vsw{order:3}
+body.product .buy__panel > .buy__price{order:4;margin-top:2px}
+body.product .buy__panel > .buy__stock{order:5}
+body.product .buy__panel > .buy__cta{order:6}
+body.product .buy__panel > .specs{order:7}
+body.product .buy__panel > .buy__descr{order:8}
+body.product .buy__panel > .buy__ghost-link{order:9}
+body.product:has(#details .buy__specs) .buy__panel > .specs{display:none!important}
+body.product .vsw{padding:0;border:0;border-radius:0;margin-top:0}
+body.product .vsw__note{display:none!important}
+body.product .vsw__chip{padding:10px 14px}
+body.product .crumbs i{font-size:12px;line-height:1.1}
+body.product .qty__input{height:100%;min-height:36px}
+@media (min-width:951px){
+  body.product .buy{align-items:start}
+}
+
+/* Полные характеристики: как у Maytoni — подпись слева, значение справа, тонкие разделители */
+body.product #details .buy__specs .specs{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:44px;row-gap:0;margin-top:22px}
+body.product #details .buy__specs .spec{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+body.product #details .buy__specs dt{font-size:15px;line-height:1.3;opacity:.62;margin:0}
+body.product #details .buy__specs dd{font-size:16px;line-height:1.3;font-weight:500;letter-spacing:0;text-align:right;margin:0}
+@media (max-width:1100px){
+  body.product #details .buy__specs .specs{grid-template-columns:1fr 1fr;column-gap:28px;margin-top:18px}
+}
+@media (max-width:600px){
+  body.product #details .buy__specs .specs{grid-template-columns:1fr;column-gap:0}
+}
+
+/* Держим числовые значения и короткие предлоги целиком */
+body .prod__name{overflow-wrap:normal}
+body.product .buy__text{overflow-wrap:normal}

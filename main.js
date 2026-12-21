@@ -425,50 +425,109 @@ document.querySelectorAll('form.form__box').forEach((form) => {
   });
 })();
 
-// ── фильтры категории: несколько рядов чипов и параметры в адресе
+// ── фильтры категории: ряды чипов, параметры в адресе и история
 (function categoryFilters() {
   const grid = document.querySelector('[data-filter="cat"]');
   if (!grid) return;
   const cards = [...grid.querySelectorAll('.prod')];
   const rows = [...document.querySelectorAll('.ffilter[data-group]')];
   const empty = document.querySelector('[data-catalog-empty]');
+  const reset = document.querySelector('[data-filters-reset]');
   const state = {};
+  const alias = { kind: 'g', temp: 'k', form: 'f' }; // старые короткие параметры читаем, но пишем канонические
+  const names = rows.map((row) => row.dataset.group);
+  const chipsByRow = new Map(rows.map((row) => [row, [...row.querySelectorAll('.fchip')]]));
+  const valid = (name, value) => {
+    const row = rows.find((r) => r.dataset.group === name);
+    return !!(row && chipsByRow.get(row).some((chip) => (chip.dataset.g || '') === value));
+  };
 
-  const params = new URLSearchParams(location.search);
-  const alias = { g: 'kind', k: 'temp', f: 'form' };
+  const readUrl = () => {
+    const params = new URLSearchParams(location.search);
+    names.forEach((name) => {
+      const own = params.get(name);
+      let value = own != null && valid(name, own) ? own : '';
+      if (own == null && alias[name]) {
+        const legacy = params.get(alias[name]);
+        if (legacy != null && valid(name, legacy)) value = legacy;
+      }
+      state[name] = value;
+    });
+  };
 
-  const apply = () => {
+  const urlForState = () => {
+    const url = new URL(location.href);
+    names.forEach((name) => {
+      const legacy = alias[name] ? url.searchParams.get(alias[name]) : null;
+      if (alias[name] && legacy != null && valid(name, legacy)) url.searchParams.delete(alias[name]);
+      if (state[name]) url.searchParams.set(name, state[name]);
+      else url.searchParams.delete(name);
+    });
+    return url;
+  };
+
+  const writeUrl = (mode) => {
+    const url = urlForState();
+    const next = url.pathname + url.search + url.hash;
+    const now = location.pathname + location.search + location.hash;
+    if (next !== now) history[mode + 'State'](null, '', next);
+  };
+
+  const paint = () => {
     let shown = 0;
     cards.forEach((card) => {
       const groups = (card.dataset.groups || '').split(' ');
-      const ok = Object.values(state).every((tag) => !tag || groups.includes(tag));
+      const ok = names.every((name) => !state[name] || groups.includes(state[name]));
       card.hidden = !ok;
       if (ok) shown += 1;
     });
     if (empty) empty.hidden = shown > 0;
+    rows.forEach((row) => {
+      const name = row.dataset.group;
+      const chips = chipsByRow.get(row);
+      const active = chips.find((chip) => (chip.dataset.g || '') === (state[name] || '')) || chips[0];
+      chips.forEach((chip) => {
+        const on = chip === active;
+        chip.classList.toggle('is-active', on);
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      const value = row.querySelector('.ffilter__value');
+      if (value) value.textContent = state[name] && active ? active.textContent.trim() : '';
+    });
+    if (reset) {
+      const on = names.some((name) => !!state[name]);
+      reset.hidden = !on;
+      reset.disabled = !on;
+    }
+  };
+
+  const apply = (mode) => {
+    paint();
+    if (mode) writeUrl(mode);
   };
 
   rows.forEach((row) => {
     const name = row.dataset.group;
-    const chips = [...row.querySelectorAll('.fchip')];
-    const setActive = (chip) => {
-      chips.forEach((c) => c.classList.toggle('is-active', c === chip));
-      state[name] = chip.dataset.g;
-      apply();
-    };
-    const value = row.querySelector('.ffilter__value');
-    chips.forEach((chip) => chip.addEventListener('click', () => {
-      setActive(chip);
-      if (value) value.textContent = chip === chips[0] ? '' : chip.textContent.trim();
+    chipsByRow.get(row).forEach((chip) => chip.addEventListener('click', () => {
+      state[name] = chip.dataset.g || '';
+      apply('push');
     }));
-
-    const fromUrl = params.get(name) || params.get(Object.keys(alias).find((k) => alias[k] === name) || '');
-    if (fromUrl) {
-      const found = chips.find((c) => c.dataset.g === fromUrl);
-      if (found) setActive(found);
-    }
   });
-  apply();
+
+  if (reset) reset.addEventListener('click', () => {
+    names.forEach((name) => { state[name] = ''; });
+    apply('push');
+    const first = rows[0] && rows[0].querySelector('.fchip');
+    if (first) first.focus();
+  });
+
+  readUrl();
+  paint();
+  writeUrl('replace'); // адрес всегда канонический: kind/temp/power/form
+  window.addEventListener('popstate', () => {
+    readUrl();
+    paint();
+  });
 })();
 
 // общий каталог: фильтр по группам товара
@@ -494,7 +553,7 @@ document.querySelectorAll('form.form__box').forEach((form) => {
   }));
 })();
 
-// ── каталог: дерево разделов слева, фильтрация по тегам
+// ── общий каталог: выбор категории показывает фильтры слева, не уводит со страницы
 (function catalogTree() {
   const tree = document.querySelector('.catalog-tree .tree');
   const grid = document.querySelector('[data-catalog]');
@@ -502,63 +561,136 @@ document.querySelectorAll('form.form__box').forEach((form) => {
   const cards = [...grid.querySelectorAll('.prod')];
   const empty = document.querySelector('[data-catalog-empty]');
   const nodes = [...tree.querySelectorAll('.tnode')];
+  const topNodes = [...tree.querySelectorAll(':scope > li > .tnode')];
+  const layout = document.querySelector('[data-root-layout]');
+  const filters = document.getElementById('root-filters');
+  if (!layout || !filters) return;
+  const templates = new Map([...document.querySelectorAll('template[data-root-filters]')].map((t) => [t.dataset.rootFilters, t]));
+  const slugs = { treki: 'magnitnye-treki', svetilniki: 'svetilniki', pitanie: 'bloki-pitaniya', komplektuyushchie: 'komplektuyushchie' };
+  const catTag = (slug) => Object.keys(slugs).find((k) => slugs[k] === slug) || '';
+  let slug = '', rows = [], state = {};
+  const desktop = () => matchMedia('(min-width:1101px)').matches;
+  const setRowOpen = (row, on) => { row.classList.toggle('is-open', on); row.querySelector('.ffilter__head')?.setAttribute('aria-expanded', on ? 'true' : 'false'); };
 
-  const apply = (node) => {
-    const need = (node.dataset.tags || '').split(' ').filter(Boolean);
+  const setActive = (node) => nodes.forEach((n) => n.classList.toggle('is-active', n === node));
+  const writeUrl = (mode) => {
+    const url = new URL(location.href);
+    ['category', 'kind', 'temp', 'power', 'form', 'type', 'length'].forEach((k) => url.searchParams.delete(k));
+    if (slug) {
+      url.searchParams.set('category', slug);
+      Object.keys(state).forEach((k) => { if (state[k]) url.searchParams.set(k, state[k]); });
+    }
+    const next = url.pathname + url.search + url.hash;
+    if (next !== location.pathname + location.search + location.hash) history[mode + 'State'](null, '', next);
+  };
+  const paint = () => {
+    const tag = catTag(slug);
     let shown = 0;
     cards.forEach((card) => {
       const groups = (card.dataset.groups || '').split(' ');
-      const ok = need.every((t) => groups.includes(t));
-      card.hidden = !ok;
-      if (ok) shown += 1;
+      const ok = !slug || groups.includes(tag);
+      const ok2 = Object.keys(state).every((k) => !state[k] || groups.includes(state[k]));
+      card.hidden = !(ok && ok2);
+      if (ok && ok2) shown += 1;
     });
     if (empty) empty.hidden = shown > 0;
-    nodes.forEach((n) => n.classList.toggle('is-active', n === node));
+    rows.forEach((row) => {
+      const name = row.dataset.group;
+      const chips = [...row.querySelectorAll('.fchip')];
+      const active = chips.find((chip) => (chip.dataset.g || '') === (state[name] || '')) || chips[0];
+      chips.forEach((chip) => { const on = chip === active; chip.classList.toggle('is-active', on); chip.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      const value = row.querySelector('.ffilter__value');
+      if (value) value.textContent = state[name] ? active.textContent.trim() : '';
+    });
+    const reset = filters.querySelector('[data-filters-reset]');
+    if (reset) { const on = Object.keys(state).some((k) => !!state[k]); reset.hidden = !on; reset.disabled = !on; }
+    filters.classList.toggle('isEmpty', !rows.length);
+  };
+  const showFilters = (nextSlug) => {
+    slug = nextSlug || '';
+    rows = []; state = {};
+    filters.innerHTML = '';
+    if (!slug) { layout.classList.remove('has-filters'); paint(); return; }
+    const tpl = templates.get(slug);
+    if (!tpl) { layout.classList.remove('has-filters'); paint(); return; }
+    filters.appendChild(tpl.content.cloneNode(true));
+    rows = [...filters.querySelectorAll('.ffilter[data-group]')];
+    rows.forEach((row) => { state[row.dataset.group] = ''; });
+    if (desktop()) rows.forEach((row) => setRowOpen(row, true));
+    rows.forEach((row) => {
+      const head = row.querySelector('.ffilter__head');
+      if (head) head.addEventListener('click', () => {
+        if (desktop()) return;
+        const open = !row.classList.contains('is-open');
+        rows.forEach((r) => setRowOpen(r, r === row && open));
+      });
+      row.querySelectorAll('.fchip').forEach((chip) => chip.addEventListener('click', () => { state[row.dataset.group] = chip.dataset.g || ''; paint(); writeUrl('push'); }));
+    });
+    const reset = filters.querySelector('[data-filters-reset]');
+    if (reset) reset.addEventListener('click', () => { Object.keys(state).forEach((k) => { state[k] = ''; }); paint(); writeUrl('push'); });
+    layout.classList.add('has-filters');
+    paint();
+  };
+  const readUrl = () => {
+    const p = new URLSearchParams(location.search);
+    const s = p.get('category');
+    return { slug: s && templates.has(s) ? s : '', params: p };
+  };
+  const selectNode = (node, mode) => {
+    setActive(node);
+    const tags = (node.dataset.tags || '').split(' ').filter(Boolean);
+    const nextSlug = tags.length ? slugs[tags[0]] || '' : '';
+    if (tags.length && !nextSlug) return;
+    showFilters(nextSlug);
+    if (!nextSlug) { rows = []; state = {}; paint(); writeUrl(mode); return; }
+    // Если открыли раздел из дерева, применяем его теги как стартовые значения фильтров
+    rows.forEach((row) => {
+      const name = row.dataset.group;
+      const val = tags.find((t) => [...row.querySelectorAll('.fchip')].some((chip) => chip.dataset.g === t));
+      if (val) state[name] = val;
+    });
+    paint(); writeUrl(mode);
   };
 
-  // аккордеон: открыт только один раздел, остальные закрываются
-  const closeOthers = (node) => {
-    nodes.forEach((n) => {
-      if (n === node || node.contains(n)) return;
-      const sub = n.nextElementSibling;
-      if (sub && sub.contains(node)) return;   // предков не закрываем
-      n.classList.remove('is-open');
-    });
-  };
-
-  nodes.forEach((node) => {
-    node.addEventListener('click', () => {
-      if (node.classList.contains('tnode--group')) {
-        node.classList.add('is-open');
-        closeOthers(node);
-      }
-      apply(node);
-    });
+  topNodes.forEach((node) => {
+    node.addEventListener('click', () => selectNode(node, 'push'));
   });
 
-  const all = tree.querySelector('.tnode');
-  if (all) apply(all);
+  const init = readUrl();
+  if (init.slug) {
+    const node = topNodes.find((n) => n.dataset.tags === catTag(init.slug));
+    if (node) { setActive(node); showFilters(init.slug); rows.forEach((row) => { const v = init.params.get(row.dataset.group); if (v && [...row.querySelectorAll('.fchip')].some((c) => c.dataset.g === v)) state[row.dataset.group] = v; }); paint(); }
+    else setActive(topNodes[0]);
+  } else setActive(topNodes[0]);
+
+  window.addEventListener('popstate', () => {
+    const u = readUrl();
+    if (u.slug) {
+      const node = topNodes.find((n) => n.dataset.tags === catTag(u.slug));
+      if (node) { setActive(node); showFilters(u.slug); rows.forEach((row) => { const v = u.params.get(row.dataset.group); if (v) state[row.dataset.group] = v; }); paint(); }
+    } else { setActive(topNodes[0]); showFilters(''); paint(); }
+  });
 })();
 
-// ── фильтры категории: группы открываются по одной
+// ── фильтры категории: на десктопе раскрыты все, на мобильном аккордеон по одной
 (function filtersAccordion() {
   const filters = [...document.querySelectorAll('.ffilter')];
   if (!filters.length) return;
+  const mq = matchMedia('(min-width:1101px)');
+  const setOpen = (f, on) => { f.classList.toggle('is-open', on); const h = f.querySelector('.ffilter__head'); if (h) h.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+  const openAll = () => { if (mq.matches) filters.forEach((f) => setOpen(f, true)); };
+  openAll();
+  mq.addEventListener?.('change', (e) => { if (e.matches) openAll(); });
   filters.forEach((filter) => {
     const head = filter.querySelector('.ffilter__head');
     if (!head) return;
     head.addEventListener('click', () => {
       const willOpen = !filter.classList.contains('is-open');
-      filters.forEach((f) => {
-        f.classList.toggle('is-open', f === filter && willOpen);
-        const h = f.querySelector('.ffilter__head');
-        if (h) h.setAttribute('aria-expanded', f.classList.contains('is-open') ? 'true' : 'false');
-      });
+      if (mq.matches) return;
+      filters.forEach((f) => setOpen(f, f === filter && willOpen));
     });
   });
 })();
-
-
 
 // ── шапка: вниз — прячем, наверх — показываем
 (function headerOnScroll() {
@@ -589,4 +721,29 @@ document.querySelectorAll('form.form__box').forEach((form) => {
     ticking = true;
     requestAnimationFrame(update);
   }, { passive: true });
+})();
+
+// ── мобильные фильтры категории: кнопка и раскрывающаяся панель
+(function mobileCategoryFilters() {
+  const layout = document.querySelector('.category .cat-layout');
+  const aside = layout && layout.querySelector('.cat-filters');
+  if (!aside || !aside.querySelector('.ffilter')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'cat-filters-toggle';
+  btn.setAttribute('aria-controls', 'cards');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = 'Фильтры <b></b>';
+  layout.parentNode.insertBefore(btn, layout);
+  const badge = btn.querySelector('b');
+  const sync = () => {
+    badge.textContent = String(aside.querySelectorAll('.fchip.is-active:not([data-g=""])').length || '');
+  };
+  btn.addEventListener('click', () => {
+    const open = layout.classList.toggle('filters-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    sync();
+  });
+  aside.addEventListener('click', () => requestAnimationFrame(sync));
+  sync();
 })();

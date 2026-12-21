@@ -40,3 +40,15 @@
 @media(min-width:761px){
  #kategorii a:nth-child(4) img{height:81%;object-position:center 42%;mask-image:linear-gradient(black 58%,transparent 96%)}
 }
+
+#kategorii .range-grid a:nth-child(n+2){color:#fff}
+#kategorii .range-grid a:nth-child(n+2) img{inset:0;width:100%;height:100%;object-fit:cover;object-position:center;mask-image:none;mix-blend-mode:normal;transform:none}
+#kategorii .range-grid a:nth-child(n+2):after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,#110f0be6);z-index:-1}
+@media(max-width:760px){
+ #kategorii .range-grid a:nth-child(n+2):not(:last-child) img{height:70%;object-position:center 42%;mask-image:linear-gradient(#000 73%,transparent)}
+ #kategorii .range-grid a:nth-child(n+2):not(:last-child){background:#292520}
+ #kategorii .range-grid a:nth-child(2) img{object-position:65% center}
+}
+@media(max-width:760px){
+ #kategorii .range-grid a:is(:nth-child(4),:nth-child(5)):not(:last-child) img{height:56%;mask-image:linear-gradient(#000 74%,transparent)}
+}

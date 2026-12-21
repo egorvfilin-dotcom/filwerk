@@ -76,6 +76,14 @@
     { id: 'smart', title: 'Регулируемый 3000–6000 К, умный дом' }
   ];
 
+  // товар из каталога: /tovar/hab-zigbee/
+  var SMART_HUB = {
+    name: 'Zigbee-хаб',
+    art: 'hub',
+    price: 1990,
+    img: '/img/p/hab-zigbee-1.jpg'
+  };
+
   var INTERIORS = [
     { id: 'light', title: 'Светлый' },
     { id: 'dark', title: 'Тёмный' }
@@ -754,7 +762,7 @@
       return form.rect ? 2 : form.sides;
     }
 
-    var room = { count: 1, light: '', interior: '', area: 0 };
+    var room = { count: 1, light: '', hub: '', interior: '', area: 0 };
     var accOpen = {};
     var buildIndex = 0;
 
@@ -785,7 +793,9 @@
     }
 
     function plan() {
-      var list = ['count', 'light', 'interior', 'area'];
+      var list = ['count', 'light'];
+      if (room.light === 'smart') list.push('hub');
+      list.push('interior', 'area');
       builds.forEach(function (b, i) { list.push('c:build:' + i); });
       list.push('result');
       return list;
@@ -811,6 +821,7 @@
       }
       if (kind === 'count') return renderCount();
       if (kind === 'light') return renderLight();
+      if (kind === 'hub') return renderHub();
       if (kind === 'interior') return renderInterior();
       if (kind === 'area') return renderArea();
       return renderCount();
@@ -839,6 +850,18 @@
       el.body.innerHTML = optionsHtml('light', LIGHTS, room.light);
       bindOptions('light', function (v) { room.light = v; });
       el.next.disabled = !room.light;
+    }
+
+    function renderHub() {
+      el.title.textContent = nb('Есть ли у вас хаб или Алиса с Zigbee?');
+      el.hint.textContent = nb('Управляемые светильники требуют хаб или Алису с Zigbee для подключения. Если нет — добавим Zigbee-хаб в комплект.');
+      var opts = [
+        { id: 'yes', title: 'Да' },
+        { id: 'no', title: 'Нет' }
+      ];
+      el.body.innerHTML = optionsHtml('hub', opts, room.hub);
+      bindOptions('hub', function (v) { room.hub = v; });
+      el.next.disabled = !room.hub;
     }
 
     function renderInterior() {
@@ -1066,6 +1089,7 @@
 
     function showResult() {
       state = 'result';
+      var hubNeeded = room.light === 'smart' && room.hub === 'no';
       var ready = builds.filter(function (b) { return b.form && b.sides.length; });
       if (!ready.length) ready = [answers];
 
@@ -1254,6 +1278,24 @@
         '</div>';
       });
 
+      if (hubNeeded) {
+        total += SMART_HUB.price;
+        html +=
+          '<div class="q__res-group q__res-group--hub">' +
+            '<p class="q__res-group-head">Для управления светом</p>' +
+            '<div class="q__res">' +
+              '<div class="q__res-row">' +
+                '<span class="q__res-img"><img src="' + esc(asset(SMART_HUB.img)) + '" alt="' + esc(SMART_HUB.name) + '" loading="lazy"></span>' +
+                '<span>' + esc(SMART_HUB.name) + '</span>' +
+                '<span>1&nbsp;шт</span><span>' + fmtMoney(SMART_HUB.price) + '&nbsp;₽</span>' +
+              '</div>' +
+              (groups.length === 1
+                ? '<div class="q__res-sum"><span>Итого с Zigbee-хабом</span><span></span><span>' + fmtMoney(total) + '&nbsp;₽</span></div>'
+                : '') +
+            '</div>' +
+          '</div>';
+      }
+
       var notes = [];
       var totalLampCount = totalByWatt.reduce(function (a, n) { return a + n; }, 0);
       var lampWords = lampCountsText(totalByWatt);
@@ -1270,6 +1312,7 @@
       if (totalLampCount && plan.diff > 35) {
         notes.push('Света больше нормы на ' + plan.diff + ' %.');
       }
+      if (hubNeeded) notes.push('Добавили Zigbee-хаб — один на весь комплект: без него управляемые светильники не подключатся.');
 
       saveState();
       setProgress('Готово', '100%');
@@ -1457,7 +1500,7 @@
 
     function restartQuiz() {
       dropSaved();
-      room = { count: 1, light: '', interior: '', area: 0 };
+      room = { count: 1, light: '', hub: '', interior: '', area: 0 };
       builds = [newBuild()];
       answers = builds[0];
       state = 'steps';
@@ -1500,6 +1543,7 @@
       var base = newBuild();
       room.count = Number(saved.room && saved.room.count) || 1;
       room.light = (saved.room && saved.room.light) || '';
+      room.hub = (saved.room && saved.room.hub) || '';
       room.interior = (saved.room && saved.room.interior) || '';
       room.area = Number(saved.room && saved.room.area) || 0;
       builds = saved.builds.map(function (b) {
@@ -1510,7 +1554,11 @@
         return fresh;
       });
       answers = builds[0];
-      step = Math.max(0, Math.min(Number(saved.step) || 0, plan().length - 1));
+      var savedStep = Number(saved.step) || 0;
+      step = Math.max(0, Math.min(savedStep, plan().length - 1));
+      // В старых сохранениях для умного света не было вопроса про хаб:
+      // возвращаем клиента на этот вопрос, чтобы не потерять хаб из комплекта.
+      if (room.light === 'smart' && !room.hub && savedStep >= 2) step = 2;
     }
     render();
     root.__quizReset = restartQuiz;

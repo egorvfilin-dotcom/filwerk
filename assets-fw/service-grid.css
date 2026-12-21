@@ -1,0 +1,21 @@
+body.d #pochemu{display:block;position:relative;padding:4vw var(--pad) 7vw;background:var(--paper);scroll-margin-top:70px}
+body.d #pochemu #service-title{font:450 clamp(36px,3.61vw,72px)/1.04 GolosText,sans-serif;letter-spacing:-.06em!important;max-width:15.8em;text-wrap:balance;margin:0}
+.service-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:36px}
+#pochemu .service-grid article{grid-column:span 4;background:var(--card);color:var(--ink);border-radius:22px;padding:27px;min-height:285px;display:flex;flex-direction:column;align-items:start}
+#pochemu .service-grid article:is(:nth-child(3),:nth-child(4)){grid-column:span 3}
+.service-grid article:first-child{--room:url(interior-lit1.webp)}
+.service-grid article:last-child{--room:url(interior-lit2.webp)}
+#pochemu .service-grid article:is(:first-child,:last-child){grid-column:span 5;color:var(--ivory);background:linear-gradient(0deg,#1a1a1ae6,#1a1a1a66 68%,#1a1a1a70),var(--room) center 52%/cover}
+.service-grid svg{fill:none;stroke:currentColor;color:var(--accent);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:32px;height:32px;margin-bottom:26px}
+.service-grid article:is(:first-child,:last-child) svg{color:inherit}
+body.d #pochemu .service-grid h3{margin:auto 0 0;font:500 clamp(23px,1.875vw,36px)/1.06 GolosText,sans-serif;letter-spacing:-.05em!important;text-wrap:balance;max-width:min(100%,14em);color:inherit}
+body.d #pochemu .service-grid p{margin:13px 0 0;font:400 16px/1.36 GolosText,sans-serif;letter-spacing:-.025em!important;max-width:380px;color:inherit}
+@media(max-width:1190px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#pochemu .service-grid article{grid-column:auto!important;min-height:245px}}
+@media(max-width:720px){
+body.d #pochemu{padding:32px 16px}
+body.d #pochemu #service-title{font-size:clamp(25px,7.7vw,32px);text-wrap:initial}
+.service-grid{grid-template-columns:100%;margin-top:24px;gap:10px}
+#pochemu .service-grid article{min-height:215px;padding:20px;border-radius:18px}
+.service-grid svg{width:26px;height:26px}
+body.d #pochemu .service-grid p{font-size:15px;margin-top:9px}
+}

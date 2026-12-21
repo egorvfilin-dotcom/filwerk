@@ -425,9 +425,9 @@
       if (res.t12_2) res.lines.push({ name: stockName + ', 2 м', art: stockArt + '/2', qty: res.t12_2, price: 2 * rate, sum: res.t12_2 * 2 * rate });
       if (res.t12_1) res.lines.push({ name: stockName + ', 1 м', art: stockArt + '/1', qty: res.t12_1, price: rate, sum: res.t12_1 * rate });
     } else {
-      if (res.t822) res.lines.push({ name: 'Шинопровод 2 м', art: '822', qty: res.t822, price: 2 * rate, sum: res.t822 * 2 * rate });
-      if (res.t15) res.lines.push({ name: 'Шинопровод 1,5 м', art: '821/5', qty: res.t15, price: 1.5 * rate, sum: res.t15 * 1.5 * rate });
-      if (res.t821) res.lines.push({ name: 'Шинопровод 1 м', art: '821', qty: res.t821, price: rate, sum: res.t821 * rate });
+      if (res.t822) res.lines.push({ name: 'Шинопровод для натяжного потолка, 2 м', art: '822', qty: res.t822, price: 2 * rate, sum: res.t822 * 2 * rate });
+      if (res.t15) res.lines.push({ name: 'Шинопровод для натяжного потолка, 1,5 м', art: '821/5', qty: res.t15, price: 1.5 * rate, sum: res.t15 * 1.5 * rate });
+      if (res.t821) res.lines.push({ name: 'Шинопровод для натяжного потолка, 1 м', art: '821', qty: res.t821, price: rate, sum: res.t821 * rate });
     }
     if (res.joints) {
       res.lines.push({ name: 'Комплект соединителей прямых', art: '790', qty: res.joints, price: PRICE.s790, sum: res.joints * PRICE.s790 });
@@ -437,7 +437,7 @@
       if (isNak) {
         res.lines.push({ name: 'Угол накладного трека', art: '789', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
       } else if (isGkl) {
-        res.lines.push({ name: 'Угол для ГКЛ', art: '788', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
+        res.lines.push({ name: 'Угол трека для ГКЛ', art: '788', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
       } else {
         res.lines.push({ name: 'Угол магнитного трека', art: '792', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
       }
@@ -701,7 +701,7 @@
       if (item && item.img) return asset(item.img);
     }
     var name = String(line.name || '');
-    if (/Шинопровод 2 м/.test(name)) return asset(res.ceiling === 'naklad' ? map.trek_nak : (res.ceiling === 'gkl' ? map.trek_gkl : map.trek_nat));
+    if (/Шинопровод.*,? 2 м/.test(name)) return asset(res.ceiling === 'naklad' ? map.trek_nak : (res.ceiling === 'gkl' ? map.trek_gkl : map.trek_nat));
     if (/Шинопровод/.test(name)) return asset(res.ceiling === 'naklad' ? map.trek_nak : (res.ceiling === 'gkl' ? map.trek_gkl : map.trek_nat));
     if (/рассеянного света/.test(name)) return asset(map.lamp);
     if (/Блок питания выносной|внешн/i.test(name)) return asset(map.psu_out);

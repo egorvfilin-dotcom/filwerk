@@ -32,7 +32,10 @@ body.d #home-end #o-kompanii{
    Light page: light-washed background, dark card. Dark page: dark background, light card. */
 @media(max-width:900px){
   body.d:not(.on) #home-end #o-kompanii{
-    background:linear-gradient(#f4f1ec12 8%,#f4f1ecc4 30%,#f4f1ec 49%),url(about-hall.webp) 3% top / auto 50% no-repeat,#f4f1ec;
+    background:linear-gradient(180deg,transparent 0 42%,rgba(244,241,236,.86) 50%,#f4f1ec 57%),url(about-hall.webp) 3% top / auto 50% no-repeat,#f4f1ec;
+  }
+  body.d:not(.on) #home-end #o-kompanii .certs__head{
+    display:table;padding:4px 8px;border-radius:8px;background:rgba(244,241,236,.88);color:#1a1a1a;
   }
   body.d:not(.on) #home-end #o-kompanii .about__text{
     --ink:#f4f1ec;--ink-2:#cbc8c4;--muted:#cbc8c4;

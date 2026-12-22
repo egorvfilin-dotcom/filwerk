@@ -62,7 +62,6 @@ async function loadHomeEnd(){
  for(const btn of end.querySelectorAll('[data-call]'))btn.onclick=()=>$('[data-call]').click()
  const form=end.querySelector('form')
  form.addEventListener('submit',event=>event.preventDefault())
- form.querySelector('button').insertAdjacentHTML('afterend','<p class="demo-note">Демо-форма. Для отправки проекта используйте Telegram.</p>')
  $('footer').remove()
  $('.compare').before(end)
  const target=location.hash.slice(1)

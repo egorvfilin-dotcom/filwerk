@@ -463,7 +463,6 @@ html body form.form__box label.file {
   border:1px dashed color-mix(in srgb,currentColor 32%,transparent);border-radius:14px;
 }
 html body form.form__box .file input {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-html body form.form__box .demo-note {text-align:center;color:var(--muted);font-size:13px!important}
 html body .q:has([data-q-consent]) {
   & .q__field input {color:var(--ink)!important;background:transparent!important}
   & .q__field input::placeholder {color:var(--muted)!important;opacity:1}

@@ -93,4 +93,12 @@ main{padding-bottom:48px}
  #details.product-details article.buy__specs{padding-bottom:24px}
 }
 
-#details .product-use img[src$="interior-lit0.webp"]{object-position:center bottom}
+#details .product-use > img {
+  height:100%;
+  max-height:none;
+  aspect-ratio:16/9;
+  object-position:center 45%;
+}
+#details .product-use > img[src$="interior-lit0.webp"]{object-position:center top}
+#details .product-use > img[src$="/static-lit.webp"]{object-position:center 24%}
+@media(max-width:760px){#details .product-use > img{height:auto}}

@@ -120,25 +120,30 @@ if (burger && nav) {
     const gap = parseFloat(getComputedStyle(track).columnGap) || 24;
     return card.getBoundingClientRect().width + gap;
   };
+  const cards = Array.from(track.querySelectorAll('.rev-card'));
+  const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
+  const perPage = () => {
+    if (isMobile()) return 1;
+    if (window.matchMedia('(max-width: 980px)').matches) return 2;
+    return 3;
+  };
   const update = () => {
     if (!prev || !next) return;
     prev.disabled = false;
     next.disabled = false;
   };
+  // Шаг одинаковый для «назад» и «вперёд»: 3 карточки на десктопе, 1 на мобилке.
   const go = (dir) => {
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    // у края возвращаемся на другой конец: галерея цикличная
-    if (dir > 0 && track.scrollLeft >= maxScroll - 4) {
-      track.scrollTo({ left: 0, behavior: 'smooth' });
-      return;
-    }
-    if (dir < 0 && track.scrollLeft <= 4) {
-      track.scrollTo({ left: maxScroll, behavior: 'smooth' });
-      return;
-    }
+    if (cards.length < 2) return;
     const step = stepSize();
-    const count = step >= track.clientWidth ? 1 : 2;
-    track.scrollBy({ left: dir * step * count, behavior: 'smooth' });
+    const per = perPage();
+    const lastStart = Math.max(0, cards.length - per);
+    const current = Math.min(lastStart, Math.round(track.scrollLeft / step));
+    let target = current + dir * per;
+    // У края возвращаемся на другой конец — в обе стороны одинаково.
+    if (target > lastStart) target = 0;
+    if (target < 0) target = lastStart;
+    track.scrollTo({ left: target * step, behavior: 'smooth' });
   };
 
   if (prev) prev.addEventListener('click', () => go(-1));

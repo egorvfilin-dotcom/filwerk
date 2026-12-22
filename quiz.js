@@ -1528,7 +1528,7 @@
           '<label class="q__field q__field--text"><input type="text" placeholder="Номер телефона" data-q-contact data-cm-input></label>' +
           '<label class="q__field q__field--text"><input type="text" placeholder="Комментарий, если нужно" data-q-comment></label>' +
         '</div>' +
-        '<label class="agree"><input type="checkbox" data-q-consent><i></i><span>Даю согласие на обработку персональных данных</span></label>' +
+        '<label class="agree"><input type="checkbox" data-q-consent><i></i><span>Я согласен на обработку персональных данных, с условиями и содержанием <a href="/filwerk/politika-konfidencialnosti/" target="_blank" rel="noopener">политики конфиденциальности</a></span></label>' +
         '<div class="q__res-actions">' +
           '<button class="btn btn--primary" type="button" data-q-done>Отправить заявку</button>' +
           '<button class="btn btn--soft" type="button" data-q-backres>Назад к расчёту</button>' +

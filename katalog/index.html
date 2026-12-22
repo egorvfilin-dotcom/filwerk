@@ -369,7 +369,7 @@
       </a>
         </div><div id="help" class="pick-note pick-note--help">
           <p class="pick-note__help">Не уверены, какое оборудование нужно для вашего пространства? Воспользуйтесь конструктором освещения.</p>
-          <a class="btn btn--primary" href="/filwerk/podbor/" data-podbor-open>Калькулятор комплекта</a>
+          <a class="btn btn--primary" href="/filwerk/podbor/">Калькулятор комплекта</a>
         </div></div></div></main><template id="root-filter-template-svetilniki" data-root-filters="svetilniki">
       <div class="ffilter is-open" data-group="kind" role="group" aria-label="По управлению"><button class="ffilter__head" type="button" aria-expanded="true">По управлению<span class="ffilter__value"></span><i></i></button><div class="ffilter__body"><button class="fchip is-active" data-group="kind" data-g="">Все светильники</button><button class="fchip" data-group="kind" data-g="staticheskie">Статичные</button><button class="fchip" data-group="kind" data-g="upravlyaemye">Управляемые Zigbee</button></div></div>
       <div class="ffilter" data-group="temp" role="group" aria-label="Температура света"><button class="ffilter__head" type="button" aria-expanded="false">Температура света<span class="ffilter__value"></span><i></i></button><div class="ffilter__body"><button class="fchip is-active" data-group="temp" data-g="">Любая</button><button class="fchip" data-group="temp" data-g="temp-4000">Нейтральный 4000 К</button><button class="fchip" data-group="temp" data-g="temp-3000">Тёплый 3000 К</button><button class="fchip" data-group="temp" data-g="temp-3000-6000">3000–6000 К · Zigbee</button></div></div>
@@ -391,18 +391,7 @@
       <div class="ffilter is-open" data-group="kind" role="group" aria-label="По назначению"><button class="ffilter__head" type="button" aria-expanded="true">По назначению<span class="ffilter__value"></span><i></i></button><div class="ffilter__body"><button class="fchip is-active" data-group="kind" data-g="">Все</button><button class="fchip" data-group="kind" data-g="k-elektricheskie">Электрические коннекторы</button><button class="fchip" data-group="kind" data-g="k-mehanicheskie">Механические коннекторы</button><button class="fchip" data-group="kind" data-g="umnyy-dom">Устройства умного дома</button></div></div>
         <button type="button" class="freset" data-filters-reset hidden>Сбросить фильтры</button>
       </template>
-<div class="catalog-dialogs"><div class="modal modal--wide" data-podbor-modal>
-  <div class="modal__overlay" data-podbor-close></div>
-  <div class="modal__panel modal__panel--wide" role="dialog" aria-modal="true" aria-labelledby="podborTitle">
-    <button class="modal__close" type="button" data-podbor-close aria-label="Закрыть">
-      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
-    </button>
-    <h2 class="modal__title" id="podborTitle">Калькулятор комплекта</h2>
-    <p class="modal__lead">Форма конструкции, длины сторон, монтаж и блок питания. На выходе — состав комплекта с ценами и предварительная стоимость.</p>
-    <div class="q-host" data-quiz="full" data-quiz-lazy></div>
-    <p class="quiz-note">Не хотите отвечать на вопросы? <button class="link link--call" type="button" data-call>Оставьте контакты</button>, перезвоним и соберём комплект за вас.</p>
-  </div>
-</div>
+<div class="catalog-dialogs">
 <div class="modal" data-call-modal>
   <div class="modal__overlay" data-call-close></div>
   <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="callTitle">

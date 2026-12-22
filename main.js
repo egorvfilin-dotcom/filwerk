@@ -415,21 +415,6 @@ document.querySelectorAll('form.form__box').forEach((form) => {
   });
 })();
 
-// приписка в модалке калькулятора: закрываем калькулятор, открываем окно заявки
-(function quizNoteCall() {
-  const modal = document.querySelector('[data-podbor-modal]');
-  if (!modal) return;
-  modal.addEventListener('click', (e) => {
-    if (!e.target.closest('.quiz-note [data-call]')) return;
-    modal.classList.remove('is-open');
-    document.body.classList.remove('is-locked');
-    setTimeout(() => {
-      const call = document.querySelector('[data-call-modal]');
-      if (call) call.classList.add('is-open');
-    }, 120);
-  });
-})();
-
 // ── фильтры категории: ряды чипов, параметры в адресе и история
 (function categoryFilters() {
   const grid = document.querySelector('[data-filter="cat"]');

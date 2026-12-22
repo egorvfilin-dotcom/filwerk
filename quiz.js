@@ -1708,53 +1708,6 @@
 
   try { initCallModal(); } catch (e) { if (window.console && console.error) console.error(e); }
 
-  // ── поп-ап калькулятора
-  function initPodborModal() {
-    var modal = document.querySelector('[data-podbor-modal]');
-    if (!modal) return;
-    var host = modal.querySelector('[data-quiz]');
-    var built = false;
-
-    var keepState = document.body.classList.contains('picker-page');
-
-    function open() {
-      if (!built) {
-        try {
-          initQuiz(host, { persist: keepState });
-          built = true;
-        } catch (e) {
-          host.innerHTML = '<p class="q__fallback">Калькулятор не загрузился. Напишите в ' +
-            '<a href="https://t.me/svetdomu_bot" target="_blank" rel="noopener">Telegram</a>: соберём вручную.</p>';
-        }
-      } else if (!keepState && host.__quizReset) {
-        host.__quizReset();
-      }
-      modal.classList.add('is-open');
-      document.body.classList.add('modal-open');
-      var focusable = modal.querySelector('button, input');
-      if (focusable) setTimeout(function () { focusable.focus({ preventScroll: true }); }, 60);
-    }
-
-    function close() {
-      modal.classList.remove('is-open');
-      document.body.classList.remove('modal-open');
-    }
-
-    document.addEventListener('click', function (e) {
-      var trigger = e.target.closest('[data-podbor-open]');
-      if (!trigger) return;
-      e.preventDefault();
-      open();
-    });
-
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal || e.target.closest('[data-podbor-close]')) close();
-    });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  }
-
-  try { initPodborModal(); } catch (e) { if (window.console && console.error) console.error(e); }
-
   var keepCalcState = document.body.classList.contains('picker-page');
   document.querySelectorAll('[data-quiz]').forEach(function (host) {
     if (host.hasAttribute('data-quiz-lazy')) return;

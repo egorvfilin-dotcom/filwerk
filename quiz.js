@@ -1252,9 +1252,16 @@
       groups.forEach(function (r) {
         var rows = r.lines.map(function (l) {
           var img = lineImage(l, r);
+          var lamp = /^Светильник рассеянного света (\d+) Вт/.exec(l.name);
+          if (lamp) {
+            var model = {10:426,15:429,20:427,30:428}[lamp[1]];
+            var article = room.light === 'smart' ? 'zb' + model : model + (room.light === 'warm' ? '-3000k' : '-4000k');
+            var sku = (LIGHT.img || {}).sku || {};
+            img = asset(sku[article]);
+          }
           return '<div class="q__res-row">' +
             '<span class="q__res-img">' + (img ? '<img src="' + img + '" alt="" loading="lazy">' : '') + '</span>' +
-            '<span>' + esc(nb(l.name)) + '</span>' +
+            '<span>' + esc(nb(l.name.replace('Комплект соединителей прямых','Комплект прямых соединителей'))) + '</span>' +
             '<span>' + l.qty + '&nbsp;шт</span><span>' + fmtMoney(l.sum) + '&nbsp;₽</span></div>';
         }).join('');
         var buildHtml = r.build.map(function (b) {
@@ -1291,25 +1298,24 @@
             '<div class="q__cards">' + inner + '</div></div>';
         }
 
-        html += '<div class="q__res-group">' +
-          '<p class="q__res-group-head">Конструкция ' + r.index +
+        html += '<div class="q__res-group' + (groups.length===1?' single':'') + '"><div class="estimate-table">' +
+          '<h4>Состав комплекта</h4><p class="q__res-group-head">Конструкция ' + r.index +
             ' · ' + esc(r.form ? r.form.title : '') +
             ' · ' + esc(r.dimensions) + '&nbsp;м</p>' +
           '<div class="q__res">' + rows +
             '<div class="q__res-sum"><span>По конструкции</span><span></span><span>' + fmtMoney(r.total) + '&nbsp;₽</span></div>' +
           '</div>' +
-          '<p class="q__res-sub">Как собираются стороны</p>' +
+          '</div><details class="estimate-build"><summary>Как собираются стороны</summary>' +
           '<ul class="q__build">' + buildHtml + '</ul>' +
-          groupNotesHtml(r) +
+          groupNotesHtml(r) + '</details>' +
           (r.overload
             ? '<p class="q__overload">Светильников слишком много: суммарная мощность ' + Math.round(r.watt) +
               ' Вт выше максимума блока питания 300 Вт. Уберите часть спотов или разделите конструкцию на две зоны.</p>'
             : '') +
           '<div class="q__spot-offer">' +
-            '<p class="q__res-sub">Добавить светильники для акцентов</p>' +
             '<button class="q__acc-toggle' + (accOpen[r.index] ? ' is-open' : '') +
               '" type="button" data-acc-toggle="' + r.index + '" aria-expanded="' + (accOpen[r.index] ? 'true' : 'false') + '">' +
-              '<span>Добавить споты для акцентов</span><i></i></button>' +
+              '<span>Добавить акцентный свет</span><i></i></button>' +
             '<div class="q__acc" data-acc="' + r.index + '"' + (accOpen[r.index] ? '' : ' hidden') + '>' +
               cards(LIGHT.spoty, r.index, '', '') +
             '</div>' +
@@ -1339,11 +1345,7 @@
 
       var notes = [];
       var totalLampCount = totalByWatt.reduce(function (a, n) { return a + n; }, 0);
-      var lampWords = lampCountsText(totalByWatt);
-      if (totalLampCount) {
-        notes.push('Поставили ' + totalLampCount + ' ' + plural(totalLampCount, 'светильник', 'светильника', 'светильников') +
-          ' (' + lampWords + '), итого ' + plan.totalW + ' Вт.');
-      } else {
+      if (!totalLampCount) {
         notes.push('Ни один светильник не помещается в свободные места.');
         notes.push('После блока питания и коннекторов не осталось участка под светильник. Измените стороны или выберите другой блок.');
       }
@@ -1361,21 +1363,61 @@
       el.hint.textContent = '';
       el.hint.hidden = true;
 
+      function diagram(r,i){
+        var sides=buildSides(ready[i]);
+        function modules(j,x,y,endX,endY){
+          var count=r.lampBySide[j].reduce(function(a,b){return a+b},0);
+          var parts='';
+          for(var n=0;n<count;n++){
+            var start=(n+.16)/count, end=(n+.84)/count;
+            parts+='<path stroke-linecap="butt" d="M'+(x+(endX-x)*start)+' '+(y+(endY-y)*start)+'L'+
+              (x+(endX-x)*end)+' '+(y+(endY-y)*end)+'"/>';
+          }
+          return parts;
+        }
+        if(r.form.id!=='g'){
+          var outlines={
+            line:[[32,89],[278,89]],
+            p:[[55,150],[55,28],[255,28],[255,150]],
+            z:[[28,32],[155,32],[155,146],[282,146]],
+            chain:[[32,150],[32,89],[155,89],[155,28],[278,28]],
+            rect:[[56,149],[56,29],[254,29],[254,149],[56,149]]
+          };
+          var points=outlines[r.form.id];
+          if(!points){
+            points=sides.map(function(_,j){return [28+254*j/sides.length,j%2?34:144];});
+            points.push([282,sides.length%2?34:144]);
+          }
+          var lamps=sides.map(function(_,j){
+            return modules(j,points[j][0],points[j][1],points[j+1][0],points[j+1][1]);
+          }).join('');
+          return '<svg viewBox="0 0 310 178" aria-hidden="true" fill="none" stroke="currentColor">'+
+            '<polyline stroke-width="6" points="'+points.join(' ')+'"/><g stroke="#c0392b" stroke-width="8">'+lamps+'</g></svg>';
+        }
+        var k=Math.min(206/sides[1],120/sides[0]), w=k*sides[1], h=k*sides[0];
+        return '<svg viewBox="0 0 310 178" aria-hidden="true" fill="none" stroke="currentColor">'+
+          '<path stroke-width="6" d="M56 '+(139-h)+'V139h'+w+'"/><g stroke="#c0392b" stroke-width="8">'+modules(0,56,139-h,56,139)+modules(1,56,139,56+w,139)+'</g>'+
+          '<path opacity=".3" d="M34 '+(139-h)+'H22m6 0v'+h+'m-6 0h12M56 153v10m0-5h'+w+'m0-5v10"/>'+
+          '<g fill="currentColor" opacity=".7" stroke="none" font-size="12"><text x="0" y="'+(143-h/2)+'">'+fmtM(sides[0])+' м</text><text x="'+(46+w/2)+'" y="174">'+fmtM(sides[1])+' м</text><text x="74" y="'+(156-h)+'">А</text><text x="'+(49+w)+'" y="124">Б</text></g></svg>';
+      }
+      var diagrams = groups.map(function(r,i){
+        var count=r.lampPlacement.counts.reduce(function(a,b){return a+b},0);
+
+        return '<div class="estimate-plan"><b>' + (groups.length>1 ? r.index + '. ' : '') +
+          esc(r.form.title) + ' · ' + esc(r.dimensions) + '&nbsp;м</b>' + diagram(r,i) +
+          '<p>'+count+' '+plural(count,'светильник','светильника','светильников')+' · '+Math.round(r.watt-(r.addonWatt||0))+' Вт · '+lightTemp.slice(2)+'</p></div>';
+      }).join('');
       el.body.innerHTML =
-        html +
-        (groups.length > 1
-          ? '<div class="q__res q__res--total"><div class="q__res-sum"><span>Итого по всем конструкциям</span><span></span><span>' +
-            fmtMoney(total) + '&nbsp;₽</span></div></div>'
-          : '') +
+        '<div class="estimate"><div class="estimate-lines">' + html +
+        '</div><div class="estimate-side">' + diagrams +
+        '<div class="estimate-price"><span>Предварительная стоимость</span><strong>' +
+        fmtMoney(total) + '&nbsp;₽</strong>' +
         (notes.length ? '<ul class="q__res-notes">' + notes.map(function (n) { return '<li>' + esc(nb(n)) + '</li>'; }).join('') + '</ul>' : '') +
         '<div class="q__res-actions">' +
           '<button class="btn btn--primary" type="button" data-q-send>Отправить менеджеру</button>' +
           '<button class="btn btn--soft" type="button" data-q-pdf>Сохранить себе</button>' +
-          '<button class="btn btn--soft" type="button" data-q-mail>Отправить на почту</button>' +
-        '</div>' +
-        '<div class="q__res-actions q__res-actions--add">' +
-          '<button class="link" type="button" data-q-edit>Изменить параметры</button>' +
-        '</div>';
+          '<button class="btn btn--soft" type="button" data-q-mail>На почту</button>' +
+        '</div></div></div></div>';
 
       el.nav.hidden = true;
       el.tools.hidden = false;

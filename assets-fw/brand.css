@@ -268,3 +268,83 @@ body:not(.on)>header #lamp i::before{background-size:100% 100%}
 body.on>header #lamp i::before{
  background-image:url("data:image/svg+xml,%3Csvg opacity=%27.78%27 xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235c5c5c'%3E%3Cpath d='M20.9 14.3A9.3 9.3 0 0 1 9.7 3.1a9.3 9.3 0 1 0 11.2 11.2Z'/%3E%3C/svg%3E")
 }
+
+/* Match the homepage project form without changing other room photos. */
+.form__text{--form-photo:url(reading-day.webp)}
+body.on .form__text{--form-photo:url(reading-lit.webp)}
+body.designers .form__text:after{background-image:var(--form-photo);background-position:center top;aspect-ratio:1.65}
+@media(min-width:851px){
+ body.request-page .form__text:after{display:block}
+}
+body.order-c .form__text{--room:var(--form-photo);background-position:center 73%}
+
+/* Смета */
+@media screen{
+#podbor:has(.estimate)>.calc-side,.q:has(.estimate)>.q__head,.q:has(.estimate) [data-q-reset],.estimate .single :is(.q__res-group-head,.q__res-sum),.estimate .q__res-group>.q__res-note:first-of-type{display:none!important}
+#podbor:has(.estimate)>.q{grid-column:1/-1;width:100%;max-width:none}
+body .modal--wide .modal__panel:has(.estimate){width:min(1280px,calc(100vw - 24px))}
+body .q:has(.estimate){container-type:inline-size;background:var(--paper);display:grid;grid-template-columns:1fr auto;align-content:start;align-items:center;gap:30px 0;padding:0!important;border:0;text-align:left;box-shadow:none}
+body .q:has(.estimate)>.q__title{grid-area:1/1;font:450 clamp(34px,4vw,54px)/1.2 GolosText;letter-spacing:-.06em!important;text-align:left;margin:0}
+body .q:has(.estimate)>.q__tools{grid-area:1/2;margin:0;position:static}
+body .q:has(.estimate) [data-q-edit]{border:1px solid #80808070;padding:12px 20px;font-size:14px;border-radius:50px}
+body .q:has(.estimate)>.q__body{grid-column:1/-1;margin:0;padding:0;width:100%;min-width:0}
+.estimate{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:22px;text-align:left;align-items:start;color:var(--ink);font:400 16px/normal GolosText;--sheet:#fbf9f6}
+.on .estimate{--sheet:#292929}
+.estimate-table,.estimate-plan,.estimate-price,.estimate-build,.estimate .q__spot-offer,.estimate .q__res-group--hub{padding:24px 28px;border-radius:20px;background:var(--sheet)}
+.estimate .estimate-table h4{font-size:25px;font-weight:500;letter-spacing:-.045em!important;margin:0 0 15px}
+.estimate .q__res-group{margin:0 0 12px}
+.estimate .q__res{margin:0;border:none;padding:0}
+.estimate .q__res-row{display:grid;grid-template-columns:40px 1fr 65px 100px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid #80808030;font-size:16px;line-height:20px}
+.estimate .q__res-row:nth-last-child(2){border-bottom:none}
+.estimate .q__res-img,.estimate .q__res-img img{width:40px;height:40px;display:block;grid-row:auto;object-fit:contain;border:0;border-radius:7px}
+.estimate .q__res-row span:nth-child(3){color:var(--muted);font-size:14px}
+.estimate .q__res-row span:last-child{text-align:right;font-weight:500}
+.estimate-plan{background:#eae6df;margin-bottom:16px;font-size:22px;letter-spacing:-.045em!important}
+.on .estimate-plan{background:#292929}
+.estimate-plan b{font-weight:500}
+.estimate-plan svg{display:block;width:100%;height:176px;margin:12px auto 22px}
+.estimate-plan svg:not([stroke]){stroke:currentColor;fill:none;stroke-width:2}
+body .estimate-plan p{margin:0!important;font:400 14px/normal GolosText!important;color:var(--muted)}
+.estimate-price{background:#1a1a1a;color:#f4f1ec;font-size:14px}
+.on .estimate-price{background:#333}
+.estimate-price strong{display:block;font:450 44px/1.2 GolosText;letter-spacing:-.06em!important;margin:4px 0}
+.estimate-price .q__res-notes,.estimate-price .q__res-notes li{color:inherit;padding-inline-start:0;margin-inline-start:0;list-style:none;text-align:left}
+body .estimate-price .q__res-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 0}
+body .estimate-price button.btn[data-q-send]{flex:0 0 100%;background:#c0392b;color:#f4f1ec;border-radius:60px;height:54px;font-size:16px;padding:0}
+body .estimate-price button.btn.btn--soft{flex:none;background:transparent!important;color:inherit!important;font-size:14px;border:0;padding:0;min-height:0;height:auto}
+body .estimate :is(.estimate-build,.q__spot-offer){margin:12px 0 0;padding:19px 28px}
+body .estimate :is(summary,button.q__acc-toggle){cursor:pointer;list-style:none;padding:0;margin:0;display:block;text-align:left;background:none;border:0;width:100%;color:inherit;font:500 16px/20px GolosText;min-height:0}
+.estimate .q__acc-toggle i{display:none}
+.estimate :is(summary,.q__acc-toggle):after{content:'+';float:right;color:#c0392b}
+.estimate details[open] summary:after,.estimate .is-open:after{content:'−'}
+@container(max-width:850px){
+ .estimate{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+ .estimate-side{display:contents}
+ .estimate-price{order:1}
+ .estimate-plan{order:-1;margin:0;font-size:18px}
+ .estimate-plan svg{height:115px}
+ .estimate-table,.estimate-plan,.estimate-price,body .estimate :is(.estimate-build,.q__spot-offer){padding:16px}
+ .estimate .q__res-row{grid-template-columns:40px minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+ .estimate .q__res-row span:nth-child(2){grid-column:2/-1}
+ .estimate .q__res-img{grid-row:1/3}
+ .estimate-price strong{font-size:36px}
+}
+@media(max-width:700px){body .q:has(.estimate){display:flex;align-items:stretch;gap:14px}body .q:has(.estimate)>.q__title{order:-1}}
+}
+@media print{.estimate-plan,.estimate-price .q__res-actions{display:none}}
+@media screen{
+html body :is(#podbor,[data-podbor-modal]) .q:has(.estimate){background:var(--paper)!important;border-radius:0!important}
+html body :is(#podbor,[data-podbor-modal]) .q:has(.estimate) :is(.q__title,.q__tool,.estimate,.estimate *){font-family:GolosText,sans-serif!important}
+html body :is(#podbor,[data-podbor-modal]) .estimate :is(button.btn--soft,button.q__acc-toggle){height:auto!important;min-height:0!important;padding:0!important;width:auto!important;font-size:14px!important}
+html body :is(#podbor,[data-podbor-modal]) .estimate button.q__acc-toggle{width:100%!important;text-align:left!important;font-size:16px!important;display:block!important;line-height:20px!important}
+html body :is(#podbor,[data-podbor-modal]) .estimate-price .q__res-actions{gap:12px 8px!important}
+html body :is(#podbor,[data-podbor-modal]) .estimate-price button.btn--primary{height:54px!important;min-height:0!important}
+html body :is(#podbor,[data-podbor-modal]) .estimate .q__spot-offer{padding:19px 28px!important;margin:12px 0 0!important}
+}
+@media screen{
+html body :is(#podbor,[data-podbor-modal]) .estimate-price .q__res-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important}
+html body :is(#podbor,[data-podbor-modal]) .estimate-price .q__res-actions button.btn--primary{flex:0 0 100%!important;min-height:54px!important;padding:0 6px!important}
+html body :is(#podbor,[data-podbor-modal]) .estimate-price .q__res-actions button.btn--soft{flex:1 1 0!important;min-width:0!important;height:38px!important;min-height:38px!important;line-height:16px!important;font-size:clamp(12px,4cqw,14px)!important;white-space:nowrap;border:1px solid #f4f1ec66!important;border-radius:99px;background:#f4f1ec0d!important}
+html body :is(#podbor,[data-podbor-modal]) .estimate-price .q__res-actions button.btn--soft:is(:hover,:focus-visible){background:#f4f1ec26!important;border-color:#f4f1ec!important}
+html body :is(#podbor,[data-podbor-modal]) .estimate .q__res-row span:last-child{min-width:0}
+}

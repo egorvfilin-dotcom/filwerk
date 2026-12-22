@@ -63,4 +63,4 @@ light.addEventListener('click',syncScene)
 syncScene()
 
 const storeReviews=document.querySelector('#reviews [data-revs-track]')
-if(storeReviews)import('./store-reviews.js?v=60220717e3a6').then(({prepareReviews})=>prepareReviews(storeReviews.closest('#reviews')))
+if(storeReviews)import('./store-reviews.js?v=revozon1').then(({prepareReviews})=>prepareReviews(storeReviews.closest('#reviews')))

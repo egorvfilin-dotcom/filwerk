@@ -217,3 +217,46 @@ html body .q-host.q .q__opt.is-active::after{
 /* Text actions only. Keep carousel and disclosure controls. */
 html body :is(.buy__cta .btn,.form__btn,.cart__btn,.contacts__btn,.jump,.cta-row a,.pick-note a,.sec__more,.dv__cta a,.calculate,.quote a,.q__next,.btn--primary,.range-more)::after{content:none!important;display:none!important}
 html body .links a svg:has(path[d^="M4 20"]),html body .sec__more i,html body .range-more svg{display:none!important}
+
+/* 23.12.2026 — мобильные правки страниц каталога, отзывов и подвала */
+
+/* Отзывы: ссылка на Ozon уходит под стрелки только на мобилке (класс ставит store-reviews.js). */
+@media (max-width:760px){
+  .revs-ozon.revs-ozon--after-nav{
+    display:flex!important;width:fit-content!important;
+    margin:18px auto 0!important;justify-self:auto!important;align-self:auto!important;
+  }
+}
+
+/* Фильтры категорий на узких экранах: компактная кнопка и сетка 2×N вместо полос во всю ширину. */
+@media (max-width:1100px){
+  .category .cat-filters-toggle{
+    width:auto!important;max-width:calc(100% - 32px)!important;
+    margin:0 0 12px 16px!important;padding:11px 16px!important;font-size:14px!important;
+  }
+  .category .cat-layout:has(.cat-filters .ffilter).filters-open > .cat-filters{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+    gap:8px 10px;margin:0 var(--gutter,16px) 20px!important;padding:0!important;
+  }
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .ffilter{display:block!important;width:100%;min-width:0}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .ffilter__head{width:100%;min-width:0;padding:11px 12px!important;font-size:14px!important}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .ffilter__body{gap:6px!important;padding:8px 0!important;min-width:0}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .fchip{font-size:13px!important;padding:8px 10px!important}
+  .category .cat-layout:has(.cat-filters .ffilter)>aside .freset{grid-column:1/-1;padding:6px 0 0!important}
+}
+
+/* Подвал на мобилке: больше воздуха между блоками, кнопки 44px вместо мелких. Десктоп не трогаем. */
+@media (max-width:760px){
+  html body #home-end #podval{padding-top:30px}
+  html body #home-end #podval .ftr__in{row-gap:26px;column-gap:18px;margin-bottom:24px}
+  html body #home-end #podval .ftr__col{gap:7px}
+  html body #home-end #podval .ftr__col:first-child{
+    display:flex!important;flex-direction:row!important;flex-wrap:wrap;
+    align-items:flex-start!important;justify-content:flex-start!important;gap:12px 8px;
+  }
+  html body #home-end #podval .ftr__col:first-child :is(.logo__text,p){flex:0 0 100%}
+  html body #home-end #podval .ftr__col:first-child p{margin:0;line-height:1.45}
+  html body #home-end #podval .ftr__col:first-child :is(.ftr__cta,.ftr__call){
+    height:44px!important;padding:0 16px!important;font-size:14px!important;
+  }
+}

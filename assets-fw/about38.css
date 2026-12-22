@@ -23,7 +23,7 @@ body.d #home-end #o-kompanii{
 #home-end #faq h2{position:static;top:auto}
 @media(min-width:901px){#home-end #faq .wrap{grid-template-columns:38% 57%}}
 @media(max-width:900px){
- body.d #home-end #o-kompanii{padding-block:clamp(220px,58vw,385px) 36px;background:linear-gradient(#1a1a1a12 8%,#1a1a1ac4 30%,#1a1a1a 49%),url(about-hall.webp) 3% top / auto 50% no-repeat,#1a1a1a}
+ body.d #home-end #o-kompanii{padding-block:clamp(220px,58vw,385px) 36px;background:url(about-hall.webp) 3% top / auto 50% no-repeat,#1a1a1a}
  #home-end #o-kompanii .about{display:flex;flex-direction:column;align-items:stretch}
  #home-end #o-kompanii .about__text{padding:32px 22px}
 }
@@ -47,4 +47,11 @@ body.d #home-end #o-kompanii{
     background:#f4f1ec;color:#1a1a1a;
   }
   body.d.on #home-end #o-kompanii .about__text .sec__more{background:#1a1a1a;color:#f4f1ec}
+}
+
+/* Dark mobile: photo stays clear; only a small bottom fade under it. */
+@media(max-width:900px){
+  body.d.on #home-end #o-kompanii{
+    background:linear-gradient(180deg,transparent 0 42%,rgba(26,26,26,.82) 50%,#1a1a1a 57%),url(about-hall.webp) 3% top / auto 50% no-repeat,#1a1a1a;
+  }
 }

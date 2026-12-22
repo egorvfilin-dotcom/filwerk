@@ -27,3 +27,24 @@ body.d #home-end #o-kompanii{
  #home-end #o-kompanii .about{display:flex;flex-direction:column;align-items:stretch}
  #home-end #o-kompanii .about__text{padding:32px 22px}
 }
+
+/* Mobile only: invert the О компании block by current theme.
+   Light page: light-washed background, dark card. Dark page: dark background, light card. */
+@media(max-width:900px){
+  body.d:not(.on) #home-end #o-kompanii{
+    background:linear-gradient(#f4f1ec12 8%,#f4f1ecc4 30%,#f4f1ec 49%),url(about-hall.webp) 3% top / auto 50% no-repeat,#f4f1ec;
+  }
+  body.d:not(.on) #home-end #o-kompanii .about__text{
+    --ink:#f4f1ec;--ink-2:#cbc8c4;--muted:#cbc8c4;
+    background:#1a1a1a;color:#f4f1ec;
+  }
+  body.d:not(.on) #home-end #o-kompanii .about__text .sec__more{background:#f4f1ec;color:#1a1a1a}
+  body.d:not(.on) #home-end #o-kompanii :is(.certs,.about__nums){color:#1a1a1a;--muted:#5c5c5c;--ink:#1a1a1a;text-shadow:none}
+  body.d:not(.on) #home-end #o-kompanii .cert--empty{background:#fbf9f6;color:#5c5c5c;border:1px solid #d8d2c8}
+
+  body.d.on #home-end #o-kompanii .about__text{
+    --ink:#1a1a1a;--ink-2:#5c5c5c;--muted:#5c5c5c;
+    background:#f4f1ec;color:#1a1a1a;
+  }
+  body.d.on #home-end #o-kompanii .about__text .sec__more{background:#1a1a1a;color:#f4f1ec}
+}

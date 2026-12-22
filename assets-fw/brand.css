@@ -372,3 +372,66 @@ html body #podval .ftr__col:first-child > :not(.ftr__cta,.ftr__call){grid-column
 @media(min-width:761px) and (max-width:1260px){
 html body #podval .ftr__col:first-child :is(.ftr__cta,.ftr__call){font-size:clamp(11px,1.15vw,14px)!important;padding:0 8px!important}
 }
+
+/* Shared callback and partnership dialog */
+body .modal[data-call-modal] {
+  --dialog-bg:#fbf9f6; --field-bg:#eae6df; --ink:#1a1a1a; --muted:#5c5c5c;
+  --pad:36px;
+  color:var(--ink);
+  z-index:10000;
+  & .modal__overlay {background:rgb(0 0 0 / 55%)}
+  & .modal__panel {
+    box-sizing:border-box; width:min(570px,calc(100vw - 24px))!important;
+    padding:var(--pad)!important; max-height:calc(100dvh - 24px)!important;
+    border:0; border-radius:24px!important; overflow:auto; overscroll-behavior:contain;
+    background:var(--dialog-bg)!important; color:var(--ink)!important;
+  }
+  & .modal__close {position:absolute;inset:12px 12px auto auto;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0!important;background:transparent!important;color:var(--ink)!important}
+  & .modal__close svg {width:17px;height:17px}
+  & .modal__title {margin:0 28px 0 0!important;padding:0;color:inherit;font-size:30px!important;line-height:1.08!important;letter-spacing:-.05em!important;font-weight:500}
+  & .modal__lead {margin:12px 0 22px!important;font:400 15px/1.4 GolosText,sans-serif;color:var(--muted)!important}
+  & form {display:grid;grid-template-columns:minmax(0,1fr);gap:18px!important;margin:0!important}
+  & form > * {margin:0!important;min-width:0}
+  & .field {display:grid;gap:4px;padding:12px 16px!important;background:var(--field-bg)!important;border:0;border-radius:14px!important}
+  & .field span, & .cm__label {position:static;display:block;padding:0;transform:none;color:var(--muted)!important;font-size:13px!important;line-height:18px!important}
+  & .field input {box-sizing:border-box;width:100%;height:26px!important;min-height:0!important;margin:0;padding:0!important;border:none!important;outline:none!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important;font-size:16px!important;line-height:24px}
+  & .field input::placeholder {color:var(--muted);opacity:.85}
+  & .field:focus-within {box-shadow:inset 0 0 0 1px var(--ink)}
+  & .cm {padding:0;border:none;display:block}
+  & .cm__label {margin:0 0 8px!important;color:inherit!important;font-size:15px!important}
+  & .cm__opts {display:grid!important;grid-template-columns:auto auto auto auto;gap:6px!important}
+  & .cm__opt {position:relative;display:block;padding:0!important;border:none!important;background:none!important;min-width:0;cursor:pointer}
+  & .cm__opt input {position:absolute;width:1px;height:1px;opacity:0}
+  & .cm__opt span {display:flex;align-items:center;justify-content:center;text-align:center;padding:4px!important;min-height:40px;box-sizing:border-box;font-size:13px!important;line-height:16px!important;border:none!important;background:var(--field-bg)!important;color:var(--ink)!important}
+  & .cm__opt input:checked + span {background:var(--ink)!important;color:var(--dialog-bg)!important}
+  & .cm__opt input:focus-visible + span {outline:2px solid var(--accent);outline-offset:1px}
+  & .agree {display:flex;align-items:center;gap:10px;padding:0;color:inherit!important;font-size:13px!important;line-height:18px!important}
+  & .agree input {appearance:none!important;-webkit-appearance:none!important;position:static!important;opacity:1!important;display:grid!important;place-items:center;flex:none;width:19px!important;height:19px!important;margin:0;padding:0!important;border:1px solid rgb(0 0 0 / 24%)!important;border-radius:5px!important;background:transparent!important;cursor:pointer;clip-path:none}
+  & .agree input:checked {background:#c0392b!important;border-color:transparent!important}
+  & .agree input:checked::after {content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+  & .agree a {color:inherit;text-decoration:underline;text-underline-offset:2px}
+  & .form__after:empty {display:none!important}
+  & .agree i {display:none!important}
+  & .form__btn {width:100%;height:54px!important;padding:0 12px!important;font-size:16px!important;background:var(--accent)!important;color:#fff!important}
+  & .form__btn:hover {background:#a22f24!important}
+  & .form__after {text-align:center;margin-top:-8px!important;color:var(--muted)!important;font-size:13px!important;line-height:18px!important}
+  & .field:has(.is-error), & .agree.is-err input {outline:2px solid var(--accent)}
+  & .form__error {color:var(--accent)}
+}
+body.on .modal[data-call-modal] {--dialog-bg:#1a1a1a;--field-bg:#292929;--ink:#f4f1ec;--muted:#cbc8c4}
+@media(max-width:580px){
+  body .modal[data-call-modal] {
+    --pad:20px;
+    & .modal__close {top:6px;right:6px}
+    & .modal__title {font-size:25px!important}
+    & .modal__lead {font-size:14px!important;margin:10px 0 16px!important}
+    & form {gap:14px!important}
+    & .cm__opts {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    & .cm__opt span {min-height:44px}
+    & .form__btn {height:48px!important}
+  }
+}
+html body .modal[data-call-modal] .modal__panel {max-width:calc(100vw - 24px)!important}
+html body .modal[data-call-modal] .modal__panel form .field input:focus {box-shadow:none!important}
+html body .modal[data-call-modal] .agree input:focus-visible {outline:2px solid var(--accent)!important;outline-offset:2px}
+body.on .modal[data-call-modal] .agree input:not(:checked) {border-color:rgb(255 255 255 / 28%)!important}

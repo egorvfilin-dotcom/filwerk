@@ -67,5 +67,5 @@ async function loadHomeEnd(){
  $('.compare').before(end)
  const target=location.hash.slice(1)
  if(target&&end.contains(document.getElementById(target)))document.getElementById(target).scrollIntoView()
- await import('/filwerk/main.js?v=60220717e3a6')
+ await import('/filwerk/main.js?v=rev15')
 }

@@ -348,3 +348,27 @@ html body :is(#podbor,[data-podbor-modal]) .estimate-price .q__res-actions butto
 html body :is(#podbor,[data-podbor-modal]) .estimate-price .q__res-actions button.btn--soft:is(:hover,:focus-visible){background:#f4f1ec26!important;border-color:#f4f1ec!important}
 html body :is(#podbor,[data-podbor-modal]) .estimate .q__res-row span:last-child{min-width:0}
 }
+
+/* Product reviews, calculator fields and footer */
+#reviews .revs-ozon{grid-column:2;grid-row:1/span 2;justify-self:end;align-self:end;margin:0}
+#reviews .revs-foot:empty{display:none}
+@media(max-width:760px){#reviews .revs-ozon{grid-column:auto;grid-row:auto;justify-self:start;margin-top:18px}}
+html body .q .estimate .q__res-group--hub .q__res-group-head{margin:0 0 10px!important}
+html body .q .estimate :is(.q__res-sum,.q__res-row:last-child,.q__build li:last-child){border-bottom:none!important;padding-bottom:0}
+html body .q .estimate .q__res{border-bottom:0!important}
+html body .q :is(.q__field,.qbuild__field,.field,.qty,input:not([type=checkbox],[type=radio])):not(.is-error){border:none!important;box-shadow:none!important}
+html body .q .q__card-body :is(.q__card-name,.q__card-price){text-align:left;justify-content:flex-start;align-self:stretch;padding:0!important;margin-inline:0;width:100%;height:auto!important;min-height:0!important}
+html body #podval .ftr__small,html body #podval .ftr__small a{border:none!important;box-shadow:none!important;text-decoration:none!important;padding:0!important;background:none!important}
+html body #podval .ftr__col:first-child :is(.ftr__cta,.ftr__call){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:fit-content;height:38px!important;min-height:0!important;padding:0 16px!important;border:none!important;border-radius:99px;background:var(--ink);color:var(--paper)!important;text-decoration:none!important;font-size:14px!important;white-space:nowrap;transition:background .2s,transform .2s}
+html body #podval .ftr__col:first-child .ftr__call{background:var(--tile);color:var(--ink)!important}
+@media(hover:hover){html body #podval .ftr__col:first-child :is(.ftr__cta,.ftr__call):hover{background:#c0392b;color:#f4f1ec!important;transform:translateY(-2px)}}
+@media(max-width:760px){
+html body #home-end #podval .ftr__col:first-child{grid-template-columns:auto 1fr}
+html body #podval .ftr__col:first-child :is(.ftr__cta,.ftr__call){font-size:clamp(11px,3.2vw,14px)!important;padding:0 10px!important}
+}
+@media(max-width:760px){body.product #reviews .revs-head h2{font-size:clamp(27px,7vw,39px)!important}}
+html body #home-end #podval .ftr__col:first-child{display:grid;grid-template-columns:max-content 1fr;column-gap:8px;align-content:start;min-width:0}
+html body #podval .ftr__col:first-child > :not(.ftr__cta,.ftr__call){grid-column:1/-1}
+@media(min-width:761px) and (max-width:1260px){
+html body #podval .ftr__col:first-child :is(.ftr__cta,.ftr__call){font-size:clamp(11px,1.15vw,14px)!important;padding:0 8px!important}
+}

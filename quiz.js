@@ -78,7 +78,7 @@
 
   // товар из каталога: /tovar/hab-zigbee/
   var SMART_HUB = {
-    name: 'Zigbee-хаб',
+    name: 'Filwerk Magnet Smart Zigbee-хаб',
     art: 'hub',
     price: 1990,
     img: '/img/p/hab-zigbee-1.jpg'
@@ -420,34 +420,34 @@
     res.ceiling = a.ceiling;
     var rate = PRICE.trek[a.ceiling] || PRICE.trek.natyazh;
     if (isCut) {
-      var stockName = isNak ? 'Трек накладной / подвесной' : 'Трек для ГКЛ';
+      var stockName = isNak ? 'Filwerk Magnet Трек накладной / подвесной' : 'Filwerk Magnet Трек для ГКЛ';
       var stockArt = isNak ? '417' : '418';
       if (res.t12_2) res.lines.push({ name: stockName + ', 2 м', art: stockArt + '/2', qty: res.t12_2, price: 2 * rate, sum: res.t12_2 * 2 * rate });
       if (res.t12_1) res.lines.push({ name: stockName + ', 1 м', art: stockArt + '/1', qty: res.t12_1, price: rate, sum: res.t12_1 * rate });
     } else {
-      if (res.t822) res.lines.push({ name: 'Шинопровод для натяжного потолка, 2 м', art: '822', qty: res.t822, price: 2 * rate, sum: res.t822 * 2 * rate });
-      if (res.t15) res.lines.push({ name: 'Шинопровод для натяжного потолка, 1,5 м', art: '821/5', qty: res.t15, price: 1.5 * rate, sum: res.t15 * 1.5 * rate });
-      if (res.t821) res.lines.push({ name: 'Шинопровод для натяжного потолка, 1 м', art: '821', qty: res.t821, price: rate, sum: res.t821 * rate });
+      if (res.t822) res.lines.push({ name: 'Filwerk Magnet Трек для натяжного потолка, 2 м', art: '822', qty: res.t822, price: 2 * rate, sum: res.t822 * 2 * rate });
+      if (res.t15) res.lines.push({ name: 'Filwerk Magnet Трек для натяжного потолка, 1,5 м', art: '821/5', qty: res.t15, price: 1.5 * rate, sum: res.t15 * 1.5 * rate });
+      if (res.t821) res.lines.push({ name: 'Filwerk Magnet Трек для натяжного потолка, 1 м', art: '821', qty: res.t821, price: rate, sum: res.t821 * rate });
     }
     if (res.joints) {
-      res.lines.push({ name: 'Комплект соединителей прямых', art: '790', qty: res.joints, price: PRICE.s790, sum: res.joints * PRICE.s790 });
-      res.lines.push({ name: 'Коннектор прямой', art: '421', qty: res.joints, price: PRICE.s421, sum: res.joints * PRICE.s421 });
+      res.lines.push({ name: 'Filwerk Magnet Комплект прямых соединителей, 2 шт', art: '790', qty: res.joints, price: PRICE.s790, sum: res.joints * PRICE.s790 });
+      res.lines.push({ name: 'Filwerk Magnet Коннектор прямой', art: '421', qty: res.joints, price: PRICE.s421, sum: res.joints * PRICE.s421 });
     }
     if (res.angles) {
       if (isNak) {
-        res.lines.push({ name: 'Угол накладного трека', art: '789', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
+        res.lines.push({ name: 'Filwerk Magnet Угол накладного трека', art: '789', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
       } else if (isGkl) {
-        res.lines.push({ name: 'Угол трека для ГКЛ', art: '788', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
+        res.lines.push({ name: 'Filwerk Magnet Угол трека для ГКЛ', art: '788', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
       } else {
-        res.lines.push({ name: 'Угол магнитного трека', art: '792', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
+        res.lines.push({ name: 'Filwerk Magnet Угол магнитного трека', art: '792', qty: res.angles, price: PRICE.s792, sum: res.angles * PRICE.s792 });
       }
-      res.lines.push({ name: 'Коннектор гибкий', art: '422', qty: res.angles, price: PRICE.s422, sum: res.angles * PRICE.s422 });
+      res.lines.push({ name: 'Filwerk Magnet Коннектор гибкий', art: '422', qty: res.angles, price: PRICE.s422, sum: res.angles * PRICE.s422 });
     }
     res.lightLine = { name: 'Светильник рассеянного света', art: '—', qty: 0, price: LAMP_PRICE, sum: 0 };
 
     var psuPrice = a.psu === 'out' ? PRICE.psuOut : PRICE.psuIn;
     res.psuLine = {
-      name: a.psu === 'out' ? 'Блок питания выносной' : 'Блок питания встраиваемый',
+      name: a.psu === 'out' ? 'Filwerk Блок питания выносной' : 'Filwerk Magnet Блок питания встраиваемый',
       art: '—', qty: 1, price: psuPrice, sum: psuPrice
     };
     res.lines.push(res.psuLine);

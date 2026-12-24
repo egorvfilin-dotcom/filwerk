@@ -293,3 +293,8 @@ html body .links a svg:has(path[d^="M4 20"]),html body .sec__more i,html body .r
 
 /* Карточки товаров: фото квадратные на всех ширинах. */
 body .prod .prod__img{aspect-ratio:1 / 1!important}
+
+/* Контакты: без Ozon в общем блоке остаётся 4 карточки — сетка на 4 колонки. */
+@media (min-width:981px){
+  #home-end #kontakty .contacts{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

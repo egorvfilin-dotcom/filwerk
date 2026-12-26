@@ -1,0 +1,32 @@
+#guide.light-guide .cover img{object-position:center 0}
+#guide.light-guide .cover{min-height:clamp(460px,46vw,840px)}
+#guide.light-guide .cover:after{background:linear-gradient(0deg,#100d0ae8,transparent 71%)}
+#guide.light-guide h1{max-width:18em}
+#guide.light-guide .modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#guide.light-guide .modes button{min-height:44px;background:var(--tile);border-radius:50px;color:var(--ink);border:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:0 20px;cursor:pointer;font-size:15px}
+#guide.light-guide .modes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#guide.light-guide .modes button:focus-visible{outline:2px solid #c0392b;outline-offset:3px}
+#guide.light-guide .data-table table{table-layout:fixed}
+#guide.light-guide .data-table th{width:auto}
+#guide.light-guide .data-table tr>:first-child{width:39%}
+#guide.light-guide .data-table tr:has(:nth-child(3))>:not(:first-child){text-align:right;padding-right:0}
+#guide.light-guide .enlarge img[src$="webp"]{aspect-ratio:5/4;object-fit:cover}
+@media(max-width:640px){
+ #guide.light-guide .cover{min-height:425px}
+ #guide.light-guide .modes{display:grid;grid-template-columns:1fr 1fr}
+ #guide.light-guide .modes button{padding:0 4px;font-size:14px}
+ #guide.light-guide .data-table table{font-size:14px;line-height:1.35}
+ #guide.light-guide .data-table thead{display:table-header-group}
+ #guide.light-guide .data-table tbody{display:table-row-group}
+ #guide.light-guide .data-table tr{display:table-row}
+ #guide.light-guide .data-table :is(td,th){display:table-cell;width:auto;font-size:inherit;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);padding:12px 4px 12px 0}
+ #guide.light-guide .data-table tr>:first-child{width:36%}
+ #guide.light-guide .data-table tr:has(:nth-child(3)) th{font-size:13px}
+}
+#guide.light-guide .modes button{transition:box-shadow .2s,transform .2s!important}
+#guide.light-guide .modes button[aria-pressed=true]{color:var(--paper)!important;background:var(--ink)!important}
+#guide.light-guide .modes button[aria-pressed=false]:hover{color:var(--ink)!important;background:var(--tile)!important}
+@media(min-width:901px){
+ #guide.light-guide .cover{min-height:clamp(410px,43vw,850px)}
+ #guide.light-guide h1{max-width:16.5em;font-size:clamp(40px,3.8vw,82px)}
+}

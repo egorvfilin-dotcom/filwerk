@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="676" viewBox="0 0 800 676" font-family="Arial,sans-serif" fill="#252422">
+<title>Г-образный трек и два способа соединения в одном стыке</title>
+<defs>
+ <linearGradient id="rail" x2="0" y2="1"><stop stop-color="#565451"/><stop offset=".18" stop-color="#272624"/><stop offset=".85" stop-color="#22211f"/><stop offset="1" stop-color="#111"/></linearGradient>
+ <g id="joint">
+  <path fill="url(#rail)" d="M0 0h150v40H0zM156 0h150v40H156z"/>
+  <path stroke="#141414" stroke-width="3" d="M0 8h150m6 0h150M0 32h150m6 0h150"/>
+ </g>
+</defs>
+<rect width="800" height="676" fill="#eeeae4"/>
+<text x="34" y="46" font-size="26" font-weight="bold">Г-образный трек</text>
+<text x="766" y="45" text-anchor="end" font-size="19" fill="#615d57">Вид со стороны комнаты</text>
+<path d="M98 95V341H704" stroke="#262523" fill="none" stroke-width="36"/>
+<path d="M98 95V341H704" stroke="#10100f" fill="none" stroke-width="25"/>
+<path d="M98 291V341H150" stroke="#c0392b" stroke-width="36" fill="none"/>
+<path d="M98 291V341H150" stroke="#94271d" stroke-width="23" fill="none"/>
+<path d="M80 285h36M156 323v36M358 323v36" stroke="#eeeae4" stroke-width="3"/>
+<path d="M77 91h42M708 320v42" stroke="#c0392b" stroke-width="9"/>
+<rect x="88" y="158" width="20" height="94" fill="#c0392b" rx="3"/>
+<path d="M98 170V135Q98 114 119 114H345" stroke="#c0392b" stroke-width="4" fill="none"/>
+<rect x="345" y="87" width="196" height="54" rx="8" fill="#363431"/>
+<text x="443" y="121" text-anchor="middle" fill="#fff" font-size="20">Внешний блок</text>
+<rect x="475" y="329" width="162" height="24" rx="2" fill="#fff9e6"/>
+<rect x="333" y="315" width="50" height="52" rx="9" stroke="#c0392b" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+<g fill="none" stroke="#736e68" stroke-width="1.8">
+ <path d="M119 91H148M108 206H148M117 310L148 280M358 314V248M554 328V248M708 316V285M358 370V392"/>
+</g>
+<g font-size="20">
+ <text x="157" y="98">Заглушка</text>
+ <text x="157" y="202">Вводной</text><text x="157" y="225">коннектор</text>
+ <text x="157" y="284">Угол 90°</text>
+ <text x="358" y="236" text-anchor="middle">Стык</text>
+ <text x="554" y="236" text-anchor="middle">Светильник</text>
+ <text x="708" y="274" text-anchor="middle">Заглушка</text>
+</g>
+<path d="M350 387l8 8 8-8" fill="none" stroke="#736e68" stroke-width="2"/>
+<rect x="18" y="402" width="764" height="256" rx="16" fill="#fbf9f6"/>
+<text x="400" y="444" text-anchor="middle" font-size="24" font-weight="bold">Один стык — две детали</text>
+<path d="M400 469v164" stroke="#d8d2ca"/>
+<g font-size="20" text-anchor="middle">
+ <text x="210" y="492">Механический соединитель</text>
+ <text x="590" y="492">Электрический коннектор</text>
+ <use href="#joint" x="57" y="518"/><use href="#joint" x="437" y="518"/>
+ <g fill="#c0392b">
+  <rect x="144" y="522" width="132" height="11" rx="3"/><rect x="144" y="543" width="132" height="11" rx="3"/>
+  <rect x="521" y="526" width="138" height="24" rx="4"/>
+ </g>
+ <path d="M160 527h100.5M160 548h100.5" stroke="#f4f1ec" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100"/>
+ <path d="M453 538h54m166 0h54" stroke="#d9a577" stroke-width="3"/>
+ <path d="M548 538h84m-9 -7 9 7-9 7" fill="none" stroke="#fff" stroke-width="2"/>
+ <text x="210" y="596">Удерживает два профиля</text><text x="210" y="621">на одной линии</text>
+ <text x="590" y="596">Передаёт питание</text><text x="590" y="621">между участками трека</text>
+</g>
+</svg>

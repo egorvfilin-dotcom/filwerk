@@ -58,3 +58,14 @@ body.d #home-end #o-kompanii{
     background:linear-gradient(180deg,transparent 0 42%,rgba(26,26,26,.82) 50%,#1a1a1a 57%),url(about-hall.webp) 3% top / auto 50% no-repeat,#1a1a1a;
   }
 }
+
+/* Independent FAQ columns */
+#home-end #faq .wrap{display:flex;flex-direction:column;align-items:stretch;gap:clamp(24px,3vw,56px)}
+#home-end #faq h2{margin:0;text-wrap:balance}
+#home-end #faq .faq--two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+#home-end #faq .faq__item a{text-decoration:underline;text-underline-offset:3px}
+#home-end #faq summary::after{flex:none}
+@media(max-width:900px){
+  #home-end #faq .faq--two{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(min-width:901px){#home-end #faq summary{box-sizing:border-box;min-height:4.4em;padding-block:.85em}}

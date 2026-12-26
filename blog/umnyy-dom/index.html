@@ -1,78 +1,44 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Хаб ZigBee, светильники с регулировкой 3000–6000 К и сценарии на каждый день."><link rel="canonical" href="https://filwerk.ru/blog/umnyy-dom"><title>Как подключить магнитный свет к умному дому | FILWERK</title><link rel="stylesheet" href="/filwerk/assets-fw/catalog.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/cards.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/end.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/catalog-dialogs.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/catalog-end.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/readable-catalog.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/readable-mobile.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/product.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/product-end.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/checkout.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/designers.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/article.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/navigation.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/brand.css?v=dialog95"><link rel="stylesheet" href="/filwerk/assets-fw/tweaks.css?v=tweak13"><body class="designers reading view-a"><link rel="stylesheet" href="/filwerk/assets-fw/inner-nav.css?v=60220717e3a6"><header>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Как настроить свет через Яндекс Станцию или отдельный шлюз, объединить светильники в группы и создать сценарии."><link rel="canonical" href="https://filwerk.ru/blog/umnyy-dom"><title>Интеграция магнитной трековой системы в умный дом | FILWERK</title><link rel="stylesheet" href="/filwerk/assets-fw/catalog.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/cards.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/end.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/catalog-dialogs.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/catalog-end.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/readable-catalog.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/readable-mobile.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/product.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/product-end.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/checkout.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/designers.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/article.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/navigation.css?v=60220717e3a6"><link rel="stylesheet" href="/filwerk/assets-fw/brand.css?v=dialog95"><link rel="stylesheet" href="/filwerk/assets-fw/tweaks.css?v=tweak13"><body class="designers reading view-a"><link rel="stylesheet" href="/filwerk/assets-fw/inner-nav.css?v=60220717e3a6"><header>
 <a class="brand" href="/filwerk/">FILWERK</a>
 <a id="menu" href="/filwerk/katalog/"><svg viewBox="0 0 20 20"><rect x="2.6" y="2.6" width="6.4" height="6.4" rx="1.85"/><rect x="11" y="2.6" width="6.4" height="6.4" rx="1.85"/><rect x="2.6" y="11" width="6.4" height="6.4" rx="1.85"/><rect x="11" y="11" width="6.4" height="6.4" rx="1.85"/></svg>Каталог</a>
 <nav id="internal-menu" class="inner-nav"><a href="/filwerk/podbor/">Подбор</a><a href="/filwerk/dostavka-i-oplata/">Доставка и оплата</a><a href="/filwerk/o-kompanii/">О компании</a><div class="cooperation"><button type="button" class="partners" aria-expanded="false" aria-controls="partner-links">Сотрудничество<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button><div class="partner-list" id="partner-links" hidden><a href="/filwerk/dlya-potolshchikov/">Потолочным компаниям</a><a href="/filwerk/dlya-dizaynerov/">Дизайнерам интерьера</a></div></div><a href="/filwerk/blog/">Блог</a><a href="/filwerk/kontakty/">Контакты</a></nav>
 <button id="lamp" role="switch" aria-label="Включить свет"><span></span><i></i></button>
 <a href="/filwerk/korzina/" aria-label="Корзина"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg><span data-cart-count class="is-empty"></span></a>
 <button type="button" class="nav-toggle" aria-label="Меню сайта" aria-controls="internal-menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button></header><script defer src="/filwerk/assets-fw/inner-nav.js?v=60220717e3a6"></script><script defer src="/filwerk/assets-fw/menu-data.js?v=60220717e3a6"></script><script defer src="/filwerk/assets-fw/menu-photos.js?v=60220717e3a6"></script><script defer src="/filwerk/assets-fw/navigation.js?v=60220717e3a6"></script>
-<main>
-<section class="sec art">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/filwerk/">Главная</a><i>/</i><a href="/filwerk/blog/">Блог</a><i>/</i><span>Как подключить магнитный свет к умному дому</span></nav>
-    <div class="opening"><div class="headline"><h1 class="page-h1">Как подключить магнитный свет к умному дому</h1>
-    <p class="sec__lead">Как настроить хаб ZigBee и сценарии света от 3000 до 6000 К.</p>
-    </div><div class="post-cover"><img src="/filwerk/img/blog/umnyy-dom.jpg" alt="Как подключить магнитный свет к умному дому"></div>
+<link rel="stylesheet" href="/filwerk/blog/iz-chego-sostoit-magnitnaya-trekovaya-sistema/guide.css"><link rel="stylesheet" href="../skolko-svetilnikov/lighting.css"><style>@media(max-width:600px){#guide.light-guide .cover img{object-position:58% top}}#guide.light-guide figure img[src^="scene"]{width:100%!important;min-height:0!important;height:auto!important;aspect-ratio:2/1!important;object-fit:contain!important}
+@media(max-width:600px){#guide.light-guide .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#guide.light-guide .modes:has(button:nth-child(4)){grid-template-columns:1fr 1fr}#guide.light-guide .modes button{min-width:0;width:100%;padding:0 3px;font-size:14px}}</style>
+<main id="guide" class="light-guide"><div class="wrap">
+<nav class="crumbs" aria-label="Хлебные крошки"><a href="/filwerk/">Главная</a><i>/</i><a href="/filwerk/blog/">Блог</a></nav>
+<article>
+<header class="cover">
+<img src="cover.webp" fetchpriority="high" alt="Вечерняя гостиная с магнитными светильниками и умной колонкой">
+<h1>Интеграция магнитной трековой системы в умный дом</h1>
+<div class="readtime"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>4 минуты чтения</div>
+</header>
+<div class="layout">
+<nav class="chapters" aria-label="В этой статье"><strong>В этой статье</strong><a href="#smart"><small>01</small>Как работает FILWERK Smart</a><a href="#remont"><small>02</small>Нужна ли специальная подготовка при ремонте</a><a href="#control"><small>03</small>Чем можно управлять</a><a href="#connect"><small>04</small>Как подключить светильники</a><a href="#pairing"><small>05</small>Как включить режим сопряжения</a><a href="#scenes"><small>06</small>Какие сценарии пригодятся дома</a><a href="#switch"><small>07</small>Можно ли пользоваться настенным выключателем</a><a class="to-kit" href="/filwerk/katalog/">Выбрать светильники</a></nav>
+<div class="story">
+<div class="intro"><p>Представьте, что на одном треке установлено десять светильников. Вы включаете два над столом, приглушаете третий у дивана, а остальные оставляете выключенными. Для этого не придётся проводить отдельный кабель к каждому светильнику.</p></div>
 
-    </div><div class="art-grid">
-      <div class="art-body">
-        <div class="art-facts smart-facts"><div><b>1 990 ₽</b><span>хаб ZigBee</span></div><div><b>3000–6000 К</b><span>регулировка света</span></div><div><b>1 сеть</b><span>все светильники</span></div></div>
-        <p>Для умного дома нужны управляемые светильники и хаб для подключения к сети.</p>
-      <h2>Что понадобится</h2>
-      <ul class="ticks">
-        <li>Управляемые светильники FILWERK с регулировкой от 3000 до 6000 К.</li>
-        <li>Хаб ZigBee за 1 990 ₽ подключается к роутеру и объединяет устройства в сеть.</li>
-        <li>Приложение или голосовой помощник, например Алиса.</li>
-      </ul>
-      <h2>Как подключить</h2>
-      <ol class="pick__steps">
-        <li>Ставите хаб и добавляете его в приложение.</li>
-        <li>Добавляете светильники в сеть хаба.</li>
-        <li>Собираете сценарии: утро, вечер, уборка, кино.</li>
-      </ol>
-      <h2>Что дают сценарии</h2>
-      <p>Настройте холодный свет на утро и тёплый на вечер. Один сценарий меняет освещение всей комнаты.</p>
-      <h2>Если сеть пропала</h2>
-      <p>Выключатель продолжит работать. Управление по сети вернётся, когда появится интернет.</p>
-        
-      </div>
-      <aside class="art-side">
-        <div class="art-side__card">
-          <b>Нужен комплект?</b>
-          <p>По плану или фото комнаты подберём комплект и назовём цену до оплаты.</p>
-          <a class="btn btn--primary" href="/filwerk/podbor/">Калькулятор комплекта</a>
-        </div>
-      </aside>
-    </div>
-
-    <div class="art-more">
-      <span class="art-more__head">Читайте также</span>
-      <div class="art-more__grid">
-        <a href="/filwerk/blog/skolko-svetilnikov/">
-          <span class="post__img"><img src="/filwerk/img/blog/skolko-svetilnikov.jpg" alt="Сколько светильников нужно на комнату" loading="lazy"></span>
-          <b>Сколько светильников нужно на комнату</b>
-        </a>
-        <a href="/filwerk/blog/48-ili-220/">
-          <span class="post__img"><img src="/filwerk/img/blog/48-ili-220.jpg" alt="48 В или 220 В: что выбрать для магнитного трека" loading="lazy"></span>
-          <b>48 В или 220 В: что выбрать для магнитного трека</b>
-        </a>
-        <a href="/filwerk/blog/chto-dokupit/">
-          <span class="post__img"><img src="/filwerk/img/blog/chto-dokupit.jpg" alt="Что докупить к магнитному треку: полный список" loading="lazy"></span>
-          <b>Что докупить к магнитному треку: полный список</b>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="sec cta-sec">
-  <div class="wrap cta-bar">
-    <div>
-      <h2 class="h2">Нужна помощь с расчётом?</h2>
-      <p class="sec__lead">Укажите параметры помещения в конструкторе. Он предложит комплект и рассчитает предварительную стоимость.</p>
-    </div>
-    <a class="btn btn--primary" href="/filwerk/podbor/">Калькулятор комплекта</a>
-  </div>
-</section>
-</main><script defer src="/filwerk/assets-fw/product.js?v=60220717e3a6"></script><div class="catalog-dialogs">
+<h2 id="smart" tabindex="-1">Как работает FILWERK Smart</h2><p>Каждый умный светильник FILWERK — самостоятельное устройство. Электроника для управления находится внутри корпуса. По шинопроводу светильник получает питание, а команды принимает по беспроводному протоколу Zigbee.</p><p>Связь с системой умного дома обеспечивает шлюз, который ещё называют хабом. Он может быть отдельным устройством или частью совместимой Яндекс Станции.</p>
+<h2 id="remont" tabindex="-1">Нужна ли специальная подготовка при ремонте</h2><p>Для обычных и умных светильников FILWERK подходят одни и те же магнитные шинопроводы, комплектующие и стандартные блоки питания 48 В. Специальный управляемый блок покупать не нужно.</p>
+<figure><a class="enlarge" href="compare.svg" aria-label="Увеличить. Один профиль и питание 48 В. У Smart электроника управления встроена в корпус."><img src="compare.svg" alt="Один профиль и питание 48 В. У Smart электроника управления встроена в корпус." loading="lazy"><span aria-hidden="true">＋</span></a><figcaption>Один профиль и питание 48 В. У Smart электроника управления встроена в корпус.</figcaption></figure>
+<div class="data-table"><table><thead><tr><th scope="col">Характеристика</th><th scope="col">Classic</th><th scope="col">Smart</th></tr></thead><tbody><tr><th scope="row">Питание</th><td>48 В</td><td>48 В</td></tr><tr><th scope="row">Цветовая температура</th><td>3000 или 4000 К</td><td>3000–6000 К</td></tr><tr><th scope="row">Регулировка яркости в приложении</th><td>Нет</td><td>Да</td></tr><tr><th scope="row">Управление каждым светильником в приложении</th><td>Нет</td><td>Да</td></tr></tbody></table></div>
+<p>Перейти на Smart можно и после ремонта. Достаточно заменить светильники и подключить их к совместимому хабу. Проверьте, хватает ли мощности установленного блока для выбранных моделей.</p><p>Светильники можно добавлять, снимать и переставлять вдоль трека, а поворотные модели — направлять на нужный участок. Перед установкой, снятием или перестановкой обесточьте систему.</p>
+<h2 id="control" tabindex="-1">Чем можно управлять</h2><h3>Яркость и оттенок света</h3><p>Можно плавно увеличить яркость во всей комнате или приглушить только свет над диваном. Цветовая температура регулируется от тёплого белого света 3000 К через нейтральный 4000 К до холодного 6000 К. Доступны и промежуточные оттенки.</p>
+<figure><div class="modes" role="group" aria-label="Яркость в приложении при 4000 К. Условная иллюстрация."><button type="button" aria-pressed="true" data-file="brightness0.svg" data-label="Яркость в приложении при 4000 К. Условная иллюстрация. · 20%">20%</button><button type="button" aria-pressed="false" data-file="brightness1.svg" data-label="Яркость в приложении при 4000 К. Условная иллюстрация. · 50%">50%</button><button type="button" aria-pressed="false" data-file="brightness2.svg" data-label="Яркость в приложении при 4000 К. Условная иллюстрация. · 100%">100%</button></div><a class="enlarge" href="brightness0.svg" aria-label="Увеличить. Яркость в приложении при 4000 К. Условная иллюстрация. · 20%"><img src="brightness0.svg" alt="Яркость в приложении при 4000 К. Условная иллюстрация. · 20%" loading="lazy"><span aria-hidden="true">＋</span></a><figcaption>Яркость в приложении при 4000 К. Условная иллюстрация.</figcaption></figure>
+<figure><div class="modes" role="group" aria-label="Оттенок света при одинаковой яркости."><button type="button" aria-pressed="true" data-file="tone0.svg" data-label="Оттенок света при одинаковой яркости. · 3000 К">3000 К</button><button type="button" aria-pressed="false" data-file="tone1.svg" data-label="Оттенок света при одинаковой яркости. · 4000 К">4000 К</button><button type="button" aria-pressed="false" data-file="tone2.svg" data-label="Оттенок света при одинаковой яркости. · 6000 К">6000 К</button></div><a class="enlarge" href="tone0.svg" aria-label="Увеличить. Оттенок света при одинаковой яркости. · 3000 К"><img src="tone0.svg" alt="Оттенок света при одинаковой яркости. · 3000 К" loading="lazy"><span aria-hidden="true">＋</span></a><figcaption>Оттенок света при одинаковой яркости.</figcaption></figure>
+<h3>Группы и голосовые команды</h3><p>В кухне-гостиной можно объединить светильники над столешницей в одну группу, над обеденным столом — в другую. Для зоны отдыха и декоративной подсветки создайте отдельные группы. При перестановке мебели их состав легко изменить в приложении.</p><figure><a class="enlarge" href="zones0.svg" aria-label="Увеличить. Четыре независимые группы на одном треке."><img src="zones0.svg" alt="Четыре независимые группы на одном треке." loading="lazy"><span aria-hidden="true">＋</span></a><figcaption>Четыре независимые группы на одном треке.</figcaption></figure><p>Дайте группам понятные названия. Если подключена Алиса, попробуйте сказать «Алиса, включи свет в гостиной» или «Алиса, установи яркость на кухне на 50 процентов».</p>
+<h2 id="connect" tabindex="-1">Как подключить светильники</h2><p>Для первоначальной настройки нужен интернет. Выберите один из двух способов подключения. Перед поиском устройств переведите светильники в режим сопряжения по инструкции ниже.</p><h3>Через Яндекс Станцию</h3><p>Уточните модель вашей Станции. Встроенный модуль Zigbee есть не у всех моделей. Если Станция поддерживает Zigbee и совместима с вашими светильниками, покупать отдельный шлюз не придётся.</p><figure><a class="enlarge" href="station.svg?v=2" aria-label="Увеличить. Станция со встроенным Zigbee управляет светильниками напрямую."><img src="station.svg?v=2" alt="Станция со встроенным Zigbee управляет светильниками напрямую." loading="lazy"><span aria-hidden="true">＋</span></a><figcaption>Станция со встроенным Zigbee управляет светильниками напрямую.</figcaption></figure><p>В приложении «Дом с Алисой» выберите Станцию и запустите поиск устройств Zigbee. Добавьте найденные светильники, дайте им названия и распределите по комнатам.</p>
+<h3>Через отдельный шлюз и Smart Life</h3><p>Совместимый Zigbee-шлюз можно приобрести в FILWERK. Установите приложение Smart Life на смартфон. Сначала подключите и добавьте в приложение сам шлюз. Затем откройте его в Smart Life и запустите поиск подключаемых устройств.</p><figure><a class="enlarge" href="hub.svg" aria-label="Увеличить. Smart Life управляет светом через отдельный шлюз. Алису можно подключить дополнительно."><img src="hub.svg" alt="Smart Life управляет светом через отдельный шлюз. Алису можно подключить дополнительно." loading="lazy"><span aria-hidden="true">＋</span></a><figcaption>Smart Life управляет светом через отдельный шлюз. Алису можно подключить дополнительно. Пример интерфейса из App Store.</figcaption></figure><p>Добавьте светильники и объедините их в группы. Для голосового управления свяжите учётную запись Smart Life с приложением «Дом с Алисой».</p>
+<h2 id="pairing" tabindex="-1">Как включить режим сопряжения</h2><p>При первом включении светильники FILWERK Smart начинают плавно мигать. Это значит, что они готовы к подключению. Если светильник уже мигает, сразу запускайте поиск в приложении.</p><p>Если он светит ровно, воспользуйтесь обычным выключателем.</p>
+<p>1. Включите питание на одну секунду. 2. Выключите питание на одну секунду. 3. Повторите цикл 5–7 раз.</p><p>При необходимости продолжайте до появления плавного мигания. Как только оно начнётся, оставьте питание включённым и запустите поиск устройств. Выполните сопряжение, пока светильник мигает.</p>
+<h2 id="scenes" tabindex="-1">Какие сценарии пригодятся дома</h2><p>Сценарий объединяет несколько действий в одну команду. Например, к ужину можно одновременно приглушить свет на кухне и включить тёплый свет над столом.</p><figure><div class="modes" role="group" aria-label="Примеры сценариев в одной кухне-гостиной."><button type="button" aria-pressed="true" data-file="scene0.webp" data-label="Примеры сценариев в одной кухне-гостиной. · Работа">Работа</button><button type="button" aria-pressed="false" data-file="scene1.webp" data-label="Примеры сценариев в одной кухне-гостиной. · Ужин">Ужин</button><button type="button" aria-pressed="false" data-file="scene2.webp?v=2" data-label="Примеры сценариев в одной кухне-гостиной. · Отдых">Отдых</button><button type="button" aria-pressed="false" data-file="scene3.webp" data-label="Примеры сценариев в одной кухне-гостиной. · Фильм">Фильм</button></div><a class="enlarge" href="scene0.webp" aria-label="Увеличить. Примеры сценариев в одной кухне-гостиной. · Работа"><img src="scene0.webp" alt="Примеры сценариев в одной кухне-гостиной. · Работа" loading="lazy"><span aria-hidden="true">＋</span></a><figcaption>Примеры сценариев в одной кухне-гостиной.</figcaption></figure>
+<div class="data-table"><table><thead><tr><th scope="col">Сценарий</th><th scope="col">Что включить</th></tr></thead><tbody><tr><th scope="row">Утро</th><td>Мягкий свет с постепенным увеличением яркости, если приложение поддерживает такую настройку.</td></tr><tr><th scope="row">Работа</th><td>Яркий нейтральный свет над столом.</td></tr><tr><th scope="row">Ужин</th><td>Тёплый свет над обеденной зоной.</td></tr><tr><th scope="row">Отдых</th><td>Приглушённый свет рядом с диваном.</td></tr><tr><th scope="row">Фильм</th><td>Декоративную подсветку при выключенном основном свете.</td></tr><tr><th scope="row">Уборка</th><td>Все нужные группы на полной яркости.</td></tr></tbody></table></div>
+<h2 id="switch" tabindex="-1">Можно ли пользоваться настенным выключателем</h2><p>Да. После отключения питания светильники сохраняют настройки яркости и цветовой температуры. При следующем включении они продолжат работать с прежними параметрами.</p><p>Пока настенный выключатель отключает питание, светильники не могут принимать команды. Если вы хотите включать свет голосом, со смартфона или по расписанию, оставляйте выключатель включённым и управляйте светом через систему умного дома.</p>
+<div class="finish"><a class="to-kit" href="/filwerk/katalog/">Выбрать светильники</a><a href="#guide">К началу статьи ↑</a></div></div></div></article></div><dialog aria-label="Просмотр иллюстрации"><div class="tools"><button type="button" aria-label="Уменьшить">−</button><button type="button" aria-label="Увеличить">+</button><button type="button" aria-label="Закрыть" autofocus>×</button></div><div class="pan" tabindex="0"><img alt=""></div></dialog>
+<script defer src="/filwerk/blog/iz-chego-sostoit-magnitnaya-trekovaya-sistema/guide.js"></script>
+<script defer src="../skolko-svetilnikov/lighting.js"></script></main><script defer src="/filwerk/assets-fw/product.js?v=60220717e3a6"></script><div class="catalog-dialogs">
 <div class="modal" data-call-modal>
   <div class="modal__overlay" data-call-close></div>
   <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="callTitle">

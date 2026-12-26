@@ -98,3 +98,10 @@ html:has(.catalog-host.opened){overflow:hidden}
 @media(min-width:1051px) and (max-width:1240px){
 .catalog-host .groups button{padding-inline:8px}
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  html:root { scroll-behavior:smooth; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html:root { scroll-behavior:auto!important; }
+}

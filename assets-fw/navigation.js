@@ -139,3 +139,38 @@ function setupNavigation(){
  mobile.addEventListener('change',()=>close())
  window.addEventListener('pagehide',()=>close())
 }
+
+// Smooth discrete mouse-wheel steps. Leave touchpads, overlays and nested scrollers native.
+;(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let target, frame, last
+  function stop() {
+    cancelAnimationFrame(frame)
+    frame = 0
+  }
+  function tick(now) {
+    const delta = target - scrollY
+    if (reduced.matches || Math.abs(delta) < 1 || Math.abs(scrollY-last)>1) return stop()
+    const before = scrollY
+    window.scrollTo({top: Math.abs(delta)<5 ? target : before + .23*delta, behavior:'instant'})
+    last = scrollY
+    if (last === before) return stop()
+    frame = requestAnimationFrame(tick)
+  }
+  window.addEventListener('wheel', e => {
+    if (reduced.matches || e.defaultPrevented || !e.cancelable || e.ctrlKey || e.metaKey || e.shiftKey || e.deltaX || !e.deltaY ||
+        (e.deltaMode===0 && (Math.abs(e.deltaY)<80 || !Number.isInteger(e.deltaY))) ||
+        e.deltaMode===2 || document.querySelector('dialog[open]')) return stop()
+    for (let el=e.target; el && el!==document.documentElement; el=el.parentElement) {
+      const flow=getComputedStyle(el).overflowY
+      if ((flow==='auto'||flow==='scroll') && el.scrollHeight>el.clientHeight || el===document.body && flow==='hidden') return stop()
+    }
+    const dy=e.deltaY*(e.deltaMode===1?32:1)
+    if (!frame || (target-scrollY)*dy<0) target=scrollY
+    target=Math.max(0,Math.min(document.scrollingElement.scrollHeight-innerHeight,target+dy))
+    e.preventDefault()
+    last=scrollY
+    if (!frame) frame=requestAnimationFrame(tick)
+  },{passive:false})
+  for (const type of ['pointerdown','touchstart','keydown','hashchange']) window.addEventListener(type,stop,{passive:true})
+})()

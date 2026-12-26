@@ -1,0 +1,12 @@
+{
+  "orders": 12200,
+  "reviews": 3218,
+  "rating": "4,9",
+  "updated": "2026-12-26",
+  "rating_value": 4.92,
+  "sources": {
+    "rating": "ozon-seller-api",
+    "orders": "manual",
+    "reviews": "manual"
+  }
+}

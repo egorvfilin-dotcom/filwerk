@@ -1,13 +1,13 @@
 {
-  "orders": 14422,
+  "orders": 14426,
   "reviews": 3218,
   "rating": "4,9",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "rating_value": 4.92,
   "sources": {
     "rating": "ozon-seller-api",
     "orders": "ozon-seller-api-fbs+fbo",
     "reviews": "manual"
   },
-  "orders_through": "2026-12-27T19:28:05Z"
+  "orders_through": "2026-12-27T23:22:39Z"
 }

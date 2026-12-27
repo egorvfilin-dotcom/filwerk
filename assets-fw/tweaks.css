@@ -298,3 +298,8 @@ body .prod .prod__img{aspect-ratio:1 / 1!important}
 @media (min-width:981px){
   #home-end #kontakty .contacts{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Square product photography and complete square catalog images. */
+body.product .buy__gallery :is(.product-reel,.buy__main,.thumb,img),
+body .prod .prod__img,body .prod .prod__img img{border-radius:0!important}
+body.vb .prod .prod__img img{object-fit:contain!important}

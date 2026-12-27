@@ -30,3 +30,5 @@
  #guide.light-guide .cover{min-height:clamp(410px,43vw,850px)}
  #guide.light-guide h1{max-width:16.5em;font-size:clamp(40px,3.8vw,82px)}
 }
+
+#guide.light-guide .enlarge img:is([src="all.webp"],[src="kitchen.webp"],[src="table.webp"],[src="lounge.webp"]){aspect-ratio:2/1;object-fit:contain}

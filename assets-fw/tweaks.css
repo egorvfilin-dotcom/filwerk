@@ -303,3 +303,154 @@ body .prod .prod__img{aspect-ratio:1 / 1!important}
 body.product .buy__gallery :is(.product-reel,.buy__main,.thumb,img),
 body .prod .prod__img,body .prod .prod__img img{border-radius:0!important}
 body.vb .prod .prod__img img{object-fit:contain!important}
+
+/* Rounded quantity selector on product pages */
+body.product .qty{border-radius:999px!important}
+
+/* Full-screen introductions on the partner and contact pages */
+body.photo-page > header.catalog-host {
+  position:fixed!important; inset:0 0 auto; width:100%; height:74px!important;
+  background:var(--paper)!important; color:var(--ink); margin:0!important;
+}
+body.photo-page > header.catalog-host:not(.compact) {
+  background:transparent!important; color:#f4f1ec!important; box-shadow:none; backdrop-filter:none;
+}
+body.photo-page > header.catalog-host:not(.compact) :is(.brand,#menu,#lamp,.nav-toggle,.bag),
+body.photo-page > header.catalog-host:not(.compact) .inner-nav:not(.expanded) > :is(a,.cooperation) {
+  color:#f4f1ec!important;
+}
+body.photo-page > header #menu {background:transparent!important}
+body.photo-page > main:is(#offers,main) {margin:0!important;padding:0!important;width:100%;max-width:none}
+body.photo-page :is(#offers .partner-hero,.reach-cover) {
+  position:relative; isolation:isolate; display:grid; align-items:end;
+  min-height:100svh; border-radius:0; overflow:hidden; box-sizing:border-box;
+  padding:clamp(170px,23svh,260px) var(--gutter) clamp(36px,6svh,88px);
+  color:#f4f1ec;
+}
+body.photo-page .reach-cover .showcase {display:contents}
+body.photo-page .reach-cover .interior {grid-area:auto;position:absolute;inset:0;min-height:0;border-radius:0;z-index:-2}
+body.photo-page .reach-cover .interior:after {content:none}
+body.photo-page :is(#offers .partner-hero,.reach-cover):before {
+  content:""; position:absolute; inset:0; z-index:-1;pointer-events:none;
+  background:linear-gradient(#100e0cd1,#100e0c88 110px,transparent 270px),linear-gradient(28deg,#100e0be8,transparent 76%);
+}
+body.photo-page :is(#offers,.reach-cover) .crumbs {
+  position:absolute;top:100px;left:var(--gutter);display:flex;align-items:center;
+  gap:10px;font-size:14px;color:#f4f1ec;margin:0;text-shadow:0 1px 5px #0008;
+}
+body.photo-page :is(#offers,.reach-cover) .crumbs > * {display:inline!important;color:inherit;opacity:1}
+body.photo-page :is(#offers,.reach-cover) .crumbs a {opacity:.78}
+body.photo-page :is(#offers,.reach-cover) .crumbs a:hover {opacity:1}
+body.photo-page .reach-cover .copy-intro {padding:0;max-width:760px;gap:22px}
+body.photo-page .reach-cover .copy-intro h1 {margin:0;font-size:clamp(42px,4.35vw,78px);line-height:1.04;letter-spacing:-.055em;text-wrap:balance}
+body.photo-page .reach-cover .copy-intro :is(h1,p) {color:inherit}
+body.photo-page .reach-cover .jump {background:var(--accent,#c0392b)!important;color:white!important;border-radius:60px;padding:0 25px;min-height:54px}
+body.photo-page .reach-cover .jump:hover {filter:brightness(.88)}
+body.photo-page .reach-cover .jump:after {content:none}
+@media(max-width:760px){
+ body.photo-page :is(#offers .partner-hero,.reach-cover){padding:146px var(--gutter) 32px}
+ body.photo-page :is(#offers,.reach-cover) .crumbs{top:88px;font-size:12px}
+ body.photo-page .reach-cover .copy-intro {gap:18px}
+ body.photo-page .reach-cover .copy-intro h1 {font-size:clamp(29px,8.5vw,42px)}
+ body.photo-page .reach-cover .jump {width:100%;min-height:48px}
+ body.photo-page :is(#offers .partner-hero,.reach-cover):before{
+  background:linear-gradient(#100e0cd1,#100e0c80 105px,transparent 205px),linear-gradient(transparent 22%,#100e0bf2 94%);
+ }
+}
+/* The first three shipping cards use the same surface in both themes. */
+body.delivery.ship-b .dv__card:nth-child(3){background:var(--tile)}
+
+/* Reduce only the glyphs inside the existing round card indicators. */
+body.d #kategorii .range-grid a b svg{width:14px;height:14px}
+body.journal .post::before{mask-size:18px 18px}
+@media(max-width:820px){
+  body.d #kategorii .range-grid a b svg{width:10px;height:10px}
+  body.journal .post::before{mask-size:16px 16px}
+}
+/* Shared contact list and dedicated contacts page. */
+#home-end #kontakty .contacts .contacts__card,
+#home-end #kontakty .contacts .contacts__card :is(.contacts__head,.contacts__val),
+.cv-b .cv-row :is(.cv-b__text,.cv-b__value) {
+  transform:none!important;
+  transition:none!important;
+  text-decoration:none!important;
+}
+#home-end #kontakty .contacts__card svg,
+.cv-b .cv-row .cv-icon svg {
+  color:var(--ink);
+  transition:transform .24s ease;
+}
+.cv-b .cv-row:is(:hover,:focus-visible) .cv-icon {background:var(--paper)}
+:is(.contacts__card,.cv-icon) svg path {
+  fill:var(--accent);
+  fill-rule:evenodd;
+  stroke:none;
+}
+:is(.contacts__card,.cv-icon) path[d^="M4 8h16"] {
+  d:path("M4 8h3V7a5 5 0 0 1 10 0v1h3l1 13H3ZM9 8h6V7a3 3 0 0 0-6 0Z");
+}
+:is(.contacts__card,.cv-icon) path[d^="M2 5h20"] {
+  d:path("M2 5h20v14H2ZM3 6.5l9 7 9-7v2l-9 7-9-7Z");
+}
+@media (prefers-reduced-motion:no-preference) {
+  #home-end #kontakty .contacts .contacts__card:is(:hover,:focus-visible) svg,
+  .cv-b .cv-row:is(:hover,:focus-visible) .cv-icon svg {transform:translateY(-3px)!important}
+}
+@media (prefers-reduced-motion:reduce) {
+  #home-end #kontakty .contacts__card svg {transform:none!important}
+}
+
+/* Only the photograph extends beyond the content grid. */
+body.photo-page.reach-page > main > .sec {
+  margin-inline:var(--gutter);
+  width:auto;
+  padding-inline:0;
+}
+body.photo-page.reach-page > main > .sec > .wrap {
+  width:100%; max-width:none; box-sizing:border-box; margin-inline:auto;
+}
+
+/* Mobile contact lighting and typography */
+@media (max-width:760px) {
+  body #home-end > #kontakty {
+    --rail-top:31px;
+    position:relative;
+    background:var(--paper);
+    padding-block:62px 36px;
+  }
+  body #home-end > #kontakty::before {
+    inset:calc(var(--rail-top) - 5px) 0 auto;
+    mask-image:linear-gradient(transparent,#000 10px);
+    height:clamp(154px,46vw,210px);
+    background:
+      radial-gradient(ellipse 42% 28% at 50% 0%,color-mix(in srgb,var(--beam) 22%,transparent),transparent),
+      radial-gradient(ellipse 52% 100% at 50% 0%,color-mix(in srgb,var(--beam) 30%,transparent),transparent);
+  }
+  body.on #home-end > #kontakty.lit::after {
+    box-shadow:0 -6px 0 3px #191919,0 1px 5px var(--beam),0 6px 16px 2px color-mix(in srgb,var(--beam) 62%,transparent);
+  }
+  body #home-end > #kontakty .contact-intro p {
+    text-wrap:balance;line-height:1.35;margin:12px auto 20px;
+  }
+  body #home-end > #kontakty .contacts {margin-top:24px}
+}
+
+@media (max-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference) {
+  body.about-d .benefit-stack:not([data-pinned]) .why__item {
+    position:relative; top:auto; transform:none;
+  }
+  body.about-d .benefit-stack[data-pinned] {
+    --title-top:74px;
+    --stack-top:calc(var(--title-top) + var(--intro-space));
+  }
+  body.about-d .benefit-stack .title-rail {
+    grid-area:1/1; align-self:stretch;
+  }
+  body.about-d .title-rail .ab-h2 {
+    position:sticky; top:var(--title-top);
+    margin:0; max-width:18em; line-height:1.12; font-size:clamp(25px,6.6vw,36px);
+  }
+  body.about-d .title-rail + .why {
+    grid-area:1/1; margin-top:var(--intro-space);
+  }
+}

@@ -17,3 +17,36 @@
  ]
  document.querySelectorAll('.about-d .ab-nums>div').forEach((el,i)=>el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'))
 })()
+
+;(() => {
+  const block = document.querySelector('body.about-d .benefit-stack')
+  if (!block) return
+  const title = block.querySelector('.ab-h2')
+  const card = block.querySelector('.why__item')
+  const mobile = matchMedia('(max-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference)')
+  const rail = document.createElement('div')
+  rail.className = 'title-rail'
+  function measure() {
+    const gap = parseFloat(getComputedStyle(block).rowGap)
+    block.style.setProperty('--intro-space', title.getBoundingClientRect().height + gap + 'px')
+    rail.style.marginBottom = card.getBoundingClientRect().height + gap + parseFloat(getComputedStyle(card.parentElement).marginBottom) + 'px'
+  }
+  const sizes = new ResizeObserver(measure)
+  function sync() {
+    if (mobile.matches) {
+      title.before(rail)
+      rail.append(title)
+      measure()
+      block.toggleAttribute("data-pinned", getComputedStyle(title).position === "sticky")
+      sizes.observe(title)
+      sizes.observe(card)
+    } else if (rail.isConnected) {
+      block.removeAttribute("data-pinned")
+      sizes.disconnect()
+      rail.replaceWith(title)
+      block.style.removeProperty('--intro-space')
+    }
+  }
+  mobile.addEventListener('change', sync)
+  sync()
+})()

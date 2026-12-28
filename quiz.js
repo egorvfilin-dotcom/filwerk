@@ -1060,7 +1060,10 @@
       var html = '<div class="q__opts">';
       list.forEach(function (o) {
         html += '<button class="q__opt' + (current === o.id ? ' is-active' : '') + '" type="button" data-opt="' +
-          o.id + '">' + esc(o.title) + '</button>';
+          o.id + '">' + (key === 'hub' ?
+            '<span aria-hidden="true" class="swatch"><svg viewBox="0 0 110 60" width="82" height="46" fill="none" stroke="currentColor" stroke-width="3.5">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="' + (o.id === 'yes' ? 'M39 30l11 11 22-23' : 'M43 18l24 24m0-24L43 42') + '"/></svg></span>' : '') +
+          esc(o.title) + '</button>';
       });
       return html + '</div>';
     }

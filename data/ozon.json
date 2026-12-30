@@ -1,5 +1,5 @@
 {
-  "orders": 14479,
+  "orders": 14485,
   "reviews": 3218,
   "rating": "4,9",
   "updated": "2026-12-30",
@@ -9,5 +9,5 @@
     "orders": "ozon-seller-api-fbs+fbo",
     "reviews": "manual"
   },
-  "orders_through": "2026-12-30T06:32:46Z"
+  "orders_through": "2026-12-30T12:48:20Z"
 }
